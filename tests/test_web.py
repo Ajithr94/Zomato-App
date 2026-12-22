@@ -68,9 +68,12 @@ def test_web_motion_matches_streamlit_motion():
 
 
 def test_web_gsap_files_are_the_vendored_ones():
+    def read(path):  # Git on Windows may check files out with CRLF line endings
+        return path.read_bytes().replace(b"\r\n", b"\n")
+
     for name in ("gsap.min.js", "ScrollTrigger.min.js", "SplitText.min.js"):
-        web = (PUBLIC / "vendor/gsap" / name).read_bytes()
-        assert web == (ROOT / "src/app/vendor/gsap" / name).read_bytes(), name
+        web = read(PUBLIC / "vendor/gsap" / name)
+        assert web == read(ROOT / "src/app/vendor/gsap" / name), name
 
 
 def test_vercel_bundle_keeps_what_the_api_needs():
