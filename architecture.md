@@ -74,9 +74,9 @@ This describes the system as built. `implementation plan.md` records why some ch
 ├── vercel.json               # files left out of the Vercel function
 ├── .env.example
 ├── .streamlit/config.toml    # local access only, no usage statistics, dark theme
-├── data/                     # not in Git
-│   ├── raw/                  # cached download
-│   └── processed/restaurants.parquet
+├── data/
+│   ├── raw/                  # cached download, not in Git
+│   └── processed/restaurants.parquet   # in Git, read by the deployed API
 ├── evaluation/               # quality results and review sheet
 ├── src/
 │   ├── config.py             # settings, model name, thresholds

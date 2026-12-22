@@ -2,7 +2,7 @@
 
 How to put the restaurant recommender online at a public Vercel URL.
 
-**Status (22 December 2026):** the code changes in section 5 are done (API, front end in `public/`, `main.py`, `vercel.json`, split requirements), and all tests pass on Python 3.11 and 3.12. Still open: the data file decision (5.1) and the Vercel dashboard steps (sections 6–8).
+**Status (22 December 2026):** the code changes in section 5 are done (API, front end in `public/`, `main.py`, `vercel.json`, split requirements), and all tests pass on Python 3.11 and 3.12. The processed data file is committed (the dataset declares no licence; the owner chose to publish it). Still open: the Vercel dashboard steps (sections 6–8).
 
 Vercel facts below were checked against Vercel's documentation on 22 December 2026. Items marked **(check)** could not be confirmed and should be verified in the Vercel dashboard before relying on them.
 
@@ -63,8 +63,8 @@ Groq API (openai/gpt-oss-120b)          GROQ_API_KEY from Vercel environment var
 
 The app needs `data/processed/restaurants.parquet` (0.8 MB), but `data/` is git-ignored, and Vercel builds from GitHub.
 
-- [ ] Check the licence of the Hugging Face dataset `ManikaSaini/zomato-restaurant-recommendation` allows redistribution, because the repository is public.
-- [ ] If it does, commit only the processed file. Add `!data/processed/restaurants.parquet` after `data/` in `.gitignore` (and change `data/` to `data/*` so the exception works).
+- [x] Check the licence of the Hugging Face dataset `ManikaSaini/zomato-restaurant-recommendation` allows redistribution, because the repository is public.
+- [x] If it does, commit only the processed file. Add `!data/processed/restaurants.parquet` after `data/` in `.gitignore` (and change `data/` to `data/*` so the exception works).
 - [ ] If it does not, make the repository private, or run `scripts/build_dataset.py` as the Vercel build command **(check that Vercel's build step can run a Python script and keep its output in the function bundle)**.
 
 ### 5.2 Dependencies
@@ -217,7 +217,7 @@ These still need the data file (section 5.1), `GROQ_API_KEY` as a secret, and th
 
 ## 13. Checklist
 
-- [ ] Dataset licence checked, parquet file available to the build
+- [x] Dataset licence checked, parquet file available to the build
 - [x] `requirements.txt` trimmed, `requirements-dev.txt` and `.python-version` added
 - [x] FastAPI app and `main.py` entrypoint, with tests passing on Python 3.12
 - [x] Static front end in `public/`, with GSAP and safe text insertion
