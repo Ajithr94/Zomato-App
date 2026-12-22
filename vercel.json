@@ -1,0 +1,7 @@
+{
+  "functions": {
+    "main.py": {
+      "excludeFiles": "{tests/**,evaluation/**,bangalore_bites_desktop/**,bangalore_bites_mobile/**,scripts/**,src/app/**,public/**,data/raw/**,.streamlit/**}"
+    }
+  }
+}

@@ -12,3 +12,6 @@ __pycache__/
 
 # Downloaded and generated data (rebuild with scripts/build_dataset.py)
 data/
+
+# Vercel CLI project link
+.vercel/

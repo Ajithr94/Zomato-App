@@ -6,13 +6,13 @@ Ordinary code filters about 12,400 restaurants down to at most 25. An LLM, reach
 
 ## Setup
 
-You need Windows, [Python 3.11](https://www.python.org/downloads/) or newer, and an internet connection. The commands are for PowerShell and run from the project folder. They call the project's own Python directly, so you don't need to activate the environment.
+You need Windows, [Python 3.11](https://www.python.org/downloads/) or newer (the online version runs on 3.12), and an internet connection. The commands are for PowerShell and run from the project folder. They call the project's own Python directly, so you don't need to activate the environment.
 
 1. **Install the packages.**
 
    ```powershell
    py -3.11 -m venv .venv
-   .venv\Scripts\python.exe -m pip install -r requirements.txt
+   .venv\Scripts\python.exe -m pip install -r requirements-dev.txt
    ```
 
 2. **Add a Groq key.** Create one at https://console.groq.com/keys, then copy the example file and replace the placeholder in `.env` with your key. Git ignores `.env`, so never put the key anywhere else.
@@ -41,6 +41,14 @@ You need Windows, [Python 3.11](https://www.python.org/downloads/) or newer, and
 ```
 
 Open http://localhost:8501 if it doesn't open by itself. Press Ctrl+C in PowerShell to stop the app.
+
+**The web version** (the one deployed to Vercel: a FastAPI backend plus the page in `public/`):
+
+```powershell
+.venv\Scripts\python.exe scripts\serve_web.py
+```
+
+Open http://127.0.0.1:8000. Both versions use the same recommendation code, data and `.env`.
 
 **From the command line:**
 
@@ -104,7 +112,10 @@ Set these in `.env`. The other settings, such as budget limits, are in `src/conf
 | `src/prompt.py`, `src/llm/`, `src/parser.py` | Ask Groq and check its answer |
 | `src/fallback.py`, `src/cache.py` | Rule-based results and reuse of earlier answers |
 | `src/recommender.py` | Runs the whole flow |
-| `src/app/` | Browser interface: `ui.py` (form and flow), `views.py` (result cards), `style.py` (dark theme CSS) |
+| `src/app/` | Streamlit interface: `ui.py` (form and flow), `views.py` (result cards), `style.py` (dark theme CSS) |
+| `src/api/server.py`, `main.py` | REST API for the web version; `main.py` is Vercel's entrypoint |
+| `public/` | Web version's page: `index.html`, `styles.css`, `app.js` (form and results), `motion.js` (GSAP animations) |
+| `vercel.json`, `requirements.txt` | Vercel setup and the packages deployed; `requirements-dev.txt` adds local tools |
 | `scripts/` | Commands to build, search and evaluate |
 
-[architecture.md](architecture.md) explains the design, and `implementation plan.md` records how it was built.
+[architecture.md](architecture.md) explains the design, `implementation plan.md` records how it was built, and `deployment plan.md` explains how to put it on Vercel.

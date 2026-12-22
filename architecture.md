@@ -55,7 +55,7 @@ This describes the system as built. `implementation plan.md` records why some ch
 | Local storage | Parquet file | Fast reload without re-downloading |
 | Validation / schemas | `pydantic` | Typed preferences, candidates and LLM output |
 | LLM | Groq API (`groq` SDK) with `openai/gpt-oss-120b` | Supports strict structured outputs. Behind an `LLMClient` interface so another provider can be swapped in. |
-| Backend API | FastAPI | Optional and not built. The UI calls the services directly. |
+| Backend API | FastAPI | Used by the Vercel web version (`src/api/server.py`). The Streamlit app calls the services directly. |
 | UI | Streamlit | Fastest route to a form plus result cards |
 | Config / secrets | `.env` + `python-dotenv` | API keys never committed |
 | Testing | `pytest` | Unit tests plus a mocked-LLM integration test |
@@ -68,7 +68,10 @@ This describes the system as built. `implementation plan.md` records why some ch
 ├── problem statement.md
 ├── implementation plan.md
 ├── edge cases.md
-├── requirements.txt
+├── requirements.txt          # packages deployed to Vercel
+├── requirements-dev.txt      # adds Streamlit, pytest and local tools
+├── main.py                   # Vercel entrypoint: exposes the FastAPI app
+├── vercel.json               # files left out of the Vercel function
 ├── .env.example
 ├── .streamlit/config.toml    # local access only, no usage statistics, dark theme
 ├── data/                     # not in Git
@@ -91,16 +94,19 @@ This describes the system as built. `implementation plan.md` records why some ch
 │   ├── fallback.py           # rule-based ranking and explanations
 │   ├── cache.py              # reuses answers to identical requests
 │   ├── recommender.py        # orchestrates the full pipeline
-│   └── app/
-│       ├── ui.py             # Streamlit form and page flow
-│       ├── views.py          # HTML for the top bar, notices and result cards
-│       ├── style.py          # CSS and icons from bangalore_bites_design_system.md
-│       ├── motion.js         # GSAP animations
-│       └── vendor/gsap/      # GSAP 3.15.1, unchanged
+│   ├── app/
+│   │   ├── ui.py             # Streamlit form and page flow
+│   │   ├── views.py          # HTML for the top bar, notices and result cards
+│   │   ├── style.py          # CSS and icons from bangalore_bites_design_system.md
+│   │   ├── motion.js         # GSAP animations
+│   │   └── vendor/gsap/      # GSAP 3.15.1, unchanged
+│   └── api/server.py         # FastAPI routes for the web version
+├── public/                   # web version: index.html, styles.css, app.js, motion.js, vendor/gsap
 ├── scripts/
 │   ├── build_dataset.py      # runs ingestion end to end
 │   ├── recommend_cli.py      # one search from the command line
-│   └── evaluate.py           # runs test profiles against Groq
+│   ├── evaluate.py           # runs test profiles against Groq
+│   └── serve_web.py          # runs the web version locally
 └── tests/                    # one file per part, no network calls
 ```
 
@@ -296,11 +302,13 @@ Above the cards are the search they belong to, the LLM's summary, and any notice
 
 Text from the data, the user or the LLM is always HTML-escaped (`views.text`), so it shows exactly as written and can never add markup, links or scripts. The look follows `bangalore_bites_design_system.md`: theme colours and font in `.streamlit/config.toml`, everything else in `src/app/style.py`. Animations use GSAP 3.15.1 (core, ScrollTrigger, SplitText), kept in `src/app/vendor/gsap/` so no CDN is contacted, with our timelines in `src/app/motion.js`. CSS animations are the fallback if the script fails, and visitors who ask their system for reduced motion get no animation at all. The page runs two fixed scripts and neither contains outside text: the GSAP bundle, sent base64-encoded because Streamlit's HTML cleaner deletes scripts containing `<` followed by a letter, and a short one in `views.py` that scrolls phones down to the results.
 
-## 6. API Contract (optional, not built)
+## 6. API Contract (built for the Vercel web version)
 
-`POST /recommendations`
+`src/api/server.py` holds the FastAPI app; `main.py` at the root exposes it as `app`, which is the entrypoint Vercel looks for. All routes sit under `/api/`, so the static page in `public/` can be served from the same domain with no CORS headers. Interactive docs are at `/api/docs`.
 
-Request:
+`POST /api/recommendations`
+
+Request (the `UserPreferences` model; `top_k` is optional, 1 to 10, default 5):
 ```json
 {
   "location": "Koramangala",
@@ -308,7 +316,7 @@ Request:
   "cuisines": ["Italian"],
   "min_rating": 4.0,
   "extra_preferences": "family-friendly, quick service",
-  "top_k": 5
+  "include_unrated": false
 }
 ```
 
@@ -317,22 +325,36 @@ Response:
 {
   "summary": "...",
   "relaxed_filters": [],
-  "notices": [],
+  "notices": [{"kind": "relaxed", "text": "..."}],
   "used_fallback": false,
   "recommendations": [
     {
       "rank": 1,
+      "id": "1234567890123456789",
       "name": "Pasta Street",
-      "cuisine": ["Italian", "Continental"],
+      "location": "Koramangala 5th Block",
+      "rest_type": "Casual Dining",
+      "cuisines": ["Italian", "Continental"],
       "rating": 4.3,
+      "votes": 812,
       "cost_for_two": 600,
-      "explanation": "..."
+      "explanation": "...",
+      "ai_explanation": true,
+      "unmet": []
     }
   ]
 }
 ```
 
-Supporting endpoints: `GET /meta/locations`, `GET /meta/cuisines` (populate the form), `GET /health`.
+- `id` is a string, because restaurant ids are larger than JavaScript can hold exactly as numbers.
+- `notices[].kind` is `relaxed`, `unconfirmed` or `fallback`, so the page can choose how to show each one.
+- `rating` and `cost_for_two` may be `null`. `unmet` lists the filters a near match misses.
+
+Errors: 422 for invalid input (Pydantic, or more than 20 cuisines), 400 with a readable `detail` for an unknown area or cuisine, 503 if the restaurant data is missing (the message never shows file paths). Vercel's firewall can add 429 for rate limiting, which the page explains.
+
+Supporting endpoints: `GET /api/meta/locations` (`{"city", "locations"}`), `GET /api/meta/cuisines` (`{"cuisines"}`), `GET /api/meta/budgets` (value, label and price range for each tier), `GET /api/health` (`{"status": "ok", "restaurants": N}`).
+
+The web page (`public/app.js`) builds every element with `createElement` and `textContent`, never by parsing strings as HTML, the same rule as `views.text` in the Streamlit app. `tests/test_web.py` checks this. `public/motion.js` is a copy of `src/app/motion.js` with the two Streamlit selectors swapped. Locally, `scripts/serve_web.py` serves the page and the API together.
 
 ## 7. Cross-Cutting Concerns
 

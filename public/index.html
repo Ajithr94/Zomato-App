@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Bangalore Bites</title>
+  <meta name="description" content="Restaurant suggestions for Bangalore that fit your area, budget, cuisine and rating, with a short reason for each.">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E🍽️%3C/text%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+  <header class="bb-topbar">
+    <div class="bb-topbar-inner">
+      <div class="bb-brand"><span class="bb-icon-slot bb-accent" data-icon="restaurant"></span>Bangalore Bites</div>
+      <span class="bb-pill"><span class="bb-icon-slot bb-accent" data-icon="location"></span><span id="city-only">Bangalore only</span></span>
+    </div>
+  </header>
+
+  <main class="bb-main">
+    <section class="bb-panel" aria-labelledby="find-a-place">
+      <div class="bb-panel-head">
+        <h1 class="bb-panel-title" id="find-a-place">Find a place to eat</h1>
+        <button type="button" class="bb-link-button" id="reset">Reset</button>
+      </div>
+
+      <form id="search-form" class="bb-form" novalidate>
+        <div class="bb-field">
+          <label class="bb-label" for="area-input">Area</label>
+          <div class="bb-combo">
+            <input id="area-input" class="bb-input" type="text" role="combobox" autocomplete="off"
+                   aria-autocomplete="list" aria-expanded="false" aria-controls="area-list"
+                   placeholder="Type to search areas">
+            <span class="bb-combo-caret bb-icon-slot" data-icon="expand"></span>
+            <ul id="area-list" class="bb-listbox" role="listbox" hidden></ul>
+          </div>
+        </div>
+
+        <fieldset class="bb-field">
+          <legend class="bb-label">Budget for two</legend>
+          <div id="budget-tiles" class="bb-tiles"></div>
+        </fieldset>
+
+        <div class="bb-field">
+          <label class="bb-label" for="cuisine-input">Cuisines</label>
+          <div class="bb-combo bb-chips-input">
+            <div id="cuisine-chips" class="bb-selected" aria-label="Selected cuisines"></div>
+            <input id="cuisine-input" class="bb-input bb-input-bare" type="text" role="combobox"
+                   autocomplete="off" aria-autocomplete="list" aria-expanded="false"
+                   aria-controls="cuisine-list" placeholder="Any cuisine">
+            <ul id="cuisine-list" class="bb-listbox" role="listbox" hidden></ul>
+          </div>
+        </div>
+
+        <div class="bb-field">
+          <div class="bb-label-row">
+            <label class="bb-label" for="rating">Minimum rating</label>
+            <span class="bb-rating-value"><span class="bb-icon-slot bb-accent" data-icon="star"></span><output id="rating-value" for="rating">3.5</output></span>
+          </div>
+          <input id="rating" class="bb-range" type="range" min="0" max="5" step="0.1" value="3.5">
+          <div class="bb-range-scale" aria-hidden="true"><span>0.0</span><span>2.5</span><span>5.0</span></div>
+        </div>
+
+        <label class="bb-check">
+          <input id="include-unrated" type="checkbox">
+          <span>Include restaurants with no rating yet</span>
+        </label>
+
+        <div class="bb-field">
+          <div class="bb-label-row">
+            <label class="bb-label" for="extra">Anything else?</label>
+            <span id="extra-count" class="bb-count">0 / 300</span>
+          </div>
+          <textarea id="extra" class="bb-input bb-textarea" rows="3" maxlength="300"
+                    placeholder="e.g. family-friendly, quiet, good for groups"
+                    aria-describedby="privacy-note"></textarea>
+          <p id="privacy-note" class="bb-caption">Sent to our AI provider, Groq. Please don't include personal details.</p>
+        </div>
+
+        <button id="submit" type="submit" class="bb-primary">Get recommendations</button>
+      </form>
+    </section>
+
+    <section id="results" class="bb-results" aria-live="polite"></section>
+  </main>
+
+  <noscript><p class="bb-noscript">This page needs JavaScript to search for restaurants.</p></noscript>
+
+  <script src="/vendor/gsap/gsap.min.js" defer></script>
+  <script src="/vendor/gsap/ScrollTrigger.min.js" defer></script>
+  <script src="/vendor/gsap/SplitText.min.js" defer></script>
+  <script src="/app.js" defer></script>
+  <script src="/motion.js" defer></script>
+</body>
+</html>
