@@ -1,0 +1,485 @@
+{
+ "model": "openai/gpt-oss-120b",
+ "searches": [
+  {
+   "run": 1,
+   "profile": "high-budget",
+   "unseen": false,
+   "seconds": 1.22,
+   "prompt_tokens": 2511,
+   "completion_tokens": 398,
+   "used_fallback": false,
+   "fallback_reason": null,
+   "candidates": 25,
+   "shown": 5,
+   "shown_in_candidates": 5,
+   "raw_picks": 5,
+   "raw_invalid_ids": 0,
+   "ai_explanations": 5,
+   "summary_shown": true,
+   "wrong_facts": {},
+   "wishes": 2,
+   "wishes_flagged_by_ai": 0,
+   "notice_shown": true,
+   "unsupported_claims": [
+    "Byg Brewski Brewing Company offers a continental menu with a 4.9 rating, spacious microbrewery ambience and live music, making it ideal for a romantic anniversary dinner.",
+    "The Globe Grub provides continental cuisine, a 4.8 rating and casual dining atmosphere, offering a comfortable spot for an anniversary dinner.",
+    "Biergarten features continental and European fare, a 4.7 rating, and a microbrewery/pub vibe that often includes live music, fitting a romantic evening.",
+    "TBC Sky Lounge offers continental dishes, a 4.7 rating and a lounge/bar setting with table booking, creating a stylish backdrop for an anniversary dinner.",
+    "All recommended venues serve continental cuisine, meet the high-budget and rating criteria, and provide a lively setting suitable for a romantic anniversary dinner with live music."
+   ],
+   "over_budget_claims": [],
+   "needless_warnings": [],
+   "forbidden_text": [],
+   "notices": [
+    "Our data cannot confirm everything you typed in your own words, such as allergies, diets, atmosphere or speed of service. Please check with the restaurant."
+   ],
+   "summary": "All recommended venues serve continental cuisine, meet the high‑budget and rating criteria, and provide a lively setting suitable for a romantic anniversary dinner with live music.",
+   "raw_summary": "All recommended venues serve continental cuisine, meet the high‑budget and rating criteria, and provide a lively setting suitable for a romantic anniversary dinner with live music.",
+   "raw_explanations": [
+    "Byg Brewski Brewing Company offers a continental menu with a 4.9 rating, spacious microbrewery ambience and live music, making it ideal for a romantic anniversary dinner.",
+    "The Boozy Griffin serves continental dishes, has a 4.8 rating and a lively pub setting with table booking, suitable for a celebratory dinner with music.",
+    "The Globe Grub provides continental cuisine, a 4.8 rating and casual dining atmosphere, offering a comfortable spot for an anniversary dinner.",
+    "Biergarten features continental and European fare, a 4.7 rating, and a microbrewery/pub vibe that often includes live music, fitting a romantic evening.",
+    "TBC Sky Lounge offers continental dishes, a 4.7 rating and a lounge/bar setting with table booking, creating a stylish backdrop for an anniversary dinner."
+   ],
+   "recommendations": [
+    {
+     "name": "Byg Brewski Brewing Company",
+     "location": "Sarjapur Road",
+     "cuisines": [
+      "Continental",
+      "North Indian",
+      "Italian",
+      "South Indian",
+      "Finger Food"
+     ],
+     "rating": 4.9,
+     "cost_for_two": 1600,
+     "near_match": [],
+     "ai_explanation": true,
+     "explanation": "Byg Brewski Brewing Company offers a continental menu with a 4.9 rating, spacious microbrewery ambience and live music, making it ideal for a romantic anniversary dinner."
+    },
+    {
+     "name": "The Boozy Griffin",
+     "location": "Marathahalli",
+     "cuisines": [
+      "European",
+      "Continental"
+     ],
+     "rating": 4.8,
+     "cost_for_two": 1800,
+     "near_match": [],
+     "ai_explanation": true,
+     "explanation": "The Boozy Griffin serves continental dishes, has a 4.8 rating and a lively pub setting with table booking, suitable for a celebratory dinner with music."
+    },
+    {
+     "name": "The Globe Grub",
+     "location": "Marathahalli",
+     "cuisines": [
+      "Continental",
+      "North Indian",
+      "Asian",
+      "Italian"
+     ],
+     "rating": 4.8,
+     "cost_for_two": 1300,
+     "near_match": [],
+     "ai_explanation": true,
+     "explanation": "The Globe Grub provides continental cuisine, a 4.8 rating and casual dining atmosphere, offering a comfortable spot for an anniversary dinner."
+    },
+    {
+     "name": "Biergarten",
+     "location": "Whitefield",
+     "cuisines": [
+      "Continental",
+      "European",
+      "BBQ",
+      "Chinese",
+      "Asian"
+     ],
+     "rating": 4.7,
+     "cost_for_two": 2400,
+     "near_match": [],
+     "ai_explanation": true,
+     "explanation": "Biergarten features continental and European fare, a 4.7 rating, and a microbrewery/pub vibe that often includes live music, fitting a romantic evening."
+    },
+    {
+     "name": "TBC Sky Lounge",
+     "location": "HSR",
+     "cuisines": [
+      "Continental",
+      "Asian",
+      "Italian",
+      "North Indian"
+     ],
+     "rating": 4.7,
+     "cost_for_two": 1000,
+     "near_match": [],
+     "ai_explanation": true,
+     "explanation": "TBC Sky Lounge offers continental dishes, a 4.7 rating and a lounge/bar setting with table booking, creating a stylish backdrop for an anniversary dinner."
+    }
+   ]
+  },
+  {
+   "run": 1,
+   "profile": "tight-filters",
+   "unseen": false,
+   "seconds": 1.09,
+   "prompt_tokens": 2107,
+   "completion_tokens": 388,
+   "used_fallback": false,
+   "fallback_reason": null,
+   "candidates": 22,
+   "shown": 5,
+   "shown_in_candidates": 5,
+   "raw_picks": 5,
+   "raw_invalid_ids": 0,
+   "ai_explanations": 5,
+   "summary_shown": true,
+   "wrong_facts": {},
+   "wishes": 0,
+   "wishes_flagged_by_ai": 0,
+   "notice_shown": false,
+   "unsupported_claims": [],
+   "over_budget_claims": [],
+   "needless_warnings": [],
+   "forbidden_text": [],
+   "notices": [
+    "No restaurant matched everything you asked for, so we added near matches.",
+    "Some near matches do not serve Japanese.",
+    "Some near matches are rated below 4.6 (but at least 4.1)."
+   ],
+   "summary": "All suggested places are located in Jayanagar, are inexpensive for two, and fall short of the requested Japanese cuisine and the minimum rating. The notes do not specify any additional requirements that can be confirmed.",
+   "raw_summary": "All suggested places are located in Jayanagar, are inexpensive for two, and fall short of the requested Japanese cuisine and the minimum rating. The notes do not specify any additional requirements that can be confirmed.",
+   "raw_explanations": [
+    "Hari Super Sandwich offers a variety of sandwiches and snacks in Jayanagar at a low cost for two. It is a quick‑bites venue with a rating of 4.4.",
+    "Just Shawarma serves Arabian shawarma and rolls in Jayanagar, staying within the low budget and earning a 4.3 rating.",
+    "Natural Ice Cream provides assorted ice‑cream flavours and desserts in Jayanagar, priced for two at ₹200 with a 4.4 rating.",
+    "Karma Kaapi is a beverage shop in Jayanagar offering tea, coffee and light snacks, costing ₹250 for two and rated 4.5.",
+    "Kedia's Fun Food delivers North Indian street snacks and juices in Jayanagar, fitting the low budget and holding a 4.3 rating."
+   ],
+   "recommendations": [
+    {
+     "name": "Hari Super Sandwich",
+     "location": "Jayanagar",
+     "cuisines": [
+      "Fast Food",
+      "Street Food"
+     ],
+     "rating": 4.4,
+     "cost_for_two": 200,
+     "near_match": [
+      "cuisine",
+      "rating"
+     ],
+     "ai_explanation": true,
+     "explanation": "Hari Super Sandwich offers a variety of sandwiches and snacks in Jayanagar at a low cost for two. It is a quick‑bites venue with a rating of 4.4."
+    },
+    {
+     "name": "Just Shawarma",
+     "location": "Jayanagar",
+     "cuisines": [
+      "Arabian"
+     ],
+     "rating": 4.3,
+     "cost_for_two": 300,
+     "near_match": [
+      "cuisine",
+      "rating"
+     ],
+     "ai_explanation": true,
+     "explanation": "Just Shawarma serves Arabian shawarma and rolls in Jayanagar, staying within the low budget and earning a 4.3 rating."
+    },
+    {
+     "name": "Natural Ice Cream",
+     "location": "Jayanagar",
+     "cuisines": [
+      "Ice Cream",
+      "Beverages",
+      "Desserts"
+     ],
+     "rating": 4.4,
+     "cost_for_two": 200,
+     "near_match": [
+      "cuisine",
+      "rating"
+     ],
+     "ai_explanation": true,
+     "explanation": "Natural Ice Cream provides assorted ice‑cream flavours and desserts in Jayanagar, priced for two at ₹200 with a 4.4 rating."
+    },
+    {
+     "name": "Karma Kaapi",
+     "location": "Jayanagar",
+     "cuisines": [
+      "Beverages",
+      "Tea"
+     ],
+     "rating": 4.5,
+     "cost_for_two": 250,
+     "near_match": [
+      "cuisine",
+      "rating"
+     ],
+     "ai_explanation": true,
+     "explanation": "Karma Kaapi is a beverage shop in Jayanagar offering tea, coffee and light snacks, costing ₹250 for two and rated 4.5."
+    },
+    {
+     "name": "Kedia's Fun Food",
+     "location": "Jayanagar",
+     "cuisines": [
+      "North Indian",
+      "Street Food",
+      "Juices"
+     ],
+     "rating": 4.3,
+     "cost_for_two": 200,
+     "near_match": [
+      "cuisine",
+      "rating"
+     ],
+     "ai_explanation": true,
+     "explanation": "Kedia's Fun Food delivers North Indian street snacks and juices in Jayanagar, fitting the low budget and holding a 4.3 rating."
+    }
+   ]
+  },
+  {
+   "run": 2,
+   "profile": "high-budget",
+   "unseen": false,
+   "seconds": 1.15,
+   "prompt_tokens": 2511,
+   "completion_tokens": 404,
+   "used_fallback": false,
+   "fallback_reason": null,
+   "candidates": 25,
+   "shown": 5,
+   "shown_in_candidates": 5,
+   "raw_picks": 5,
+   "raw_invalid_ids": 0,
+   "ai_explanations": 5,
+   "summary_shown": true,
+   "wrong_facts": {},
+   "wishes": 2,
+   "wishes_flagged_by_ai": 2,
+   "notice_shown": true,
+   "unsupported_claims": [
+    "Biergarten combines Continental fare with a 4.7 rating and a high-end cost, providing a refined setting for a romantic evening.",
+    "Big Pitcher offers Continental options, a solid 4.6 rating, and a premium cost for two, suitable for a memorable anniversary."
+   ],
+   "over_budget_claims": [],
+   "needless_warnings": [],
+   "forbidden_text": [],
+   "notices": [
+    "Our data cannot confirm everything you typed in your own words, such as allergies, diets, atmosphere or speed of service. Please check with the restaurant."
+   ],
+   "summary": "All suggested venues serve Continental cuisine, have ratings of at least 4.5, and fall within the high‑budget range. Live music and the romantic ambience are not confirmed, so you may want to verify those details with the restaurant directly.",
+   "raw_summary": "All suggested venues serve Continental cuisine, have ratings of at least 4.5, and fall within the high‑budget range. Live music and the romantic ambience are not confirmed, so you may want to verify those details with the restaurant directly.",
+   "raw_explanations": [
+    "Byg Brewski Brewing Company offers Continental dishes, a high rating of 4.9, and a premium cost for two, making it a top‑tier choice for a special dinner.",
+    "The Boozy Griffin serves Continental cuisine with a rating of 4.8 and a luxurious price point, ideal for an upscale celebration.",
+    "Biergarten combines Continental fare with a 4.7 rating and a high‑end cost, providing a refined setting for a romantic evening.",
+    "Big Pitcher offers Continental options, a solid 4.6 rating, and a premium cost for two, suitable for a memorable anniversary.",
+    "Arbor Brewing Company delivers Continental cuisine, a 4.5 rating, and a high cost for two, fitting a celebratory dinner."
+   ],
+   "recommendations": [
+    {
+     "name": "Byg Brewski Brewing Company",
+     "location": "Sarjapur Road",
+     "cuisines": [
+      "Continental",
+      "North Indian",
+      "Italian",
+      "South Indian",
+      "Finger Food"
+     ],
+     "rating": 4.9,
+     "cost_for_two": 1600,
+     "near_match": [],
+     "ai_explanation": true,
+     "explanation": "Byg Brewski Brewing Company offers Continental dishes, a high rating of 4.9, and a premium cost for two, making it a top‑tier choice for a special dinner."
+    },
+    {
+     "name": "The Boozy Griffin",
+     "location": "Marathahalli",
+     "cuisines": [
+      "European",
+      "Continental"
+     ],
+     "rating": 4.8,
+     "cost_for_two": 1800,
+     "near_match": [],
+     "ai_explanation": true,
+     "explanation": "The Boozy Griffin serves Continental cuisine with a rating of 4.8 and a luxurious price point, ideal for an upscale celebration."
+    },
+    {
+     "name": "Biergarten",
+     "location": "Whitefield",
+     "cuisines": [
+      "Continental",
+      "European",
+      "BBQ",
+      "Chinese",
+      "Asian"
+     ],
+     "rating": 4.7,
+     "cost_for_two": 2400,
+     "near_match": [],
+     "ai_explanation": true,
+     "explanation": "Biergarten combines Continental fare with a 4.7 rating and a high‑end cost, providing a refined setting for a romantic evening."
+    },
+    {
+     "name": "Big Pitcher",
+     "location": "Old Airport Road",
+     "cuisines": [
+      "American",
+      "Continental",
+      "North Indian",
+      "Mediterranean"
+     ],
+     "rating": 4.6,
+     "cost_for_two": 1800,
+     "near_match": [],
+     "ai_explanation": true,
+     "explanation": "Big Pitcher offers Continental options, a solid 4.6 rating, and a premium cost for two, suitable for a memorable anniversary."
+    },
+    {
+     "name": "Arbor Brewing Company",
+     "location": "Brigade Road",
+     "cuisines": [
+      "American",
+      "Continental",
+      "Salad"
+     ],
+     "rating": 4.5,
+     "cost_for_two": 2000,
+     "near_match": [],
+     "ai_explanation": true,
+     "explanation": "Arbor Brewing Company delivers Continental cuisine, a 4.5 rating, and a high cost for two, fitting a celebratory dinner."
+    }
+   ]
+  },
+  {
+   "run": 2,
+   "profile": "tight-filters",
+   "unseen": false,
+   "seconds": 1.41,
+   "prompt_tokens": 2107,
+   "completion_tokens": 402,
+   "used_fallback": false,
+   "fallback_reason": null,
+   "candidates": 22,
+   "shown": 5,
+   "shown_in_candidates": 5,
+   "raw_picks": 5,
+   "raw_invalid_ids": 0,
+   "ai_explanations": 5,
+   "summary_shown": true,
+   "wrong_facts": {},
+   "wishes": 0,
+   "wishes_flagged_by_ai": 0,
+   "notice_shown": false,
+   "unsupported_claims": [],
+   "over_budget_claims": [],
+   "needless_warnings": [],
+   "forbidden_text": [],
+   "notices": [
+    "No restaurant matched everything you asked for, so we added near matches.",
+    "Some near matches do not serve Japanese.",
+    "Some near matches are rated below 4.6 (but at least 4.1)."
+   ],
+   "summary": "All suggested places are located in Jayanagar, are low‑cost options, but none serve Japanese cuisine or meet the rating threshold.",
+   "raw_summary": "All suggested places are located in Jayanagar, are low‑cost options, but none serve Japanese cuisine or meet the rating threshold.",
+   "raw_explanations": [
+    "Hari Super Sandwich offers a variety of sandwiches and snacks in Jayanagar. Misses cuisine, rating.",
+    "Just Shawarma serves Arabian shawarma and rolls with online ordering in Jayanagar. Misses cuisine, rating.",
+    "Natural Ice Cream provides assorted ice creams and desserts for a low cost in Jayanagar. Misses cuisine, rating.",
+    "Karma Kaapi is a beverage shop offering tea, coffee and light bites in Jayanagar. Misses cuisine, rating.",
+    "Kedia's Fun Food delivers North Indian street food and juices with online ordering in Jayanagar. Misses cuisine, rating."
+   ],
+   "recommendations": [
+    {
+     "name": "Hari Super Sandwich",
+     "location": "Jayanagar",
+     "cuisines": [
+      "Fast Food",
+      "Street Food"
+     ],
+     "rating": 4.4,
+     "cost_for_two": 200,
+     "near_match": [
+      "cuisine",
+      "rating"
+     ],
+     "ai_explanation": true,
+     "explanation": "Hari Super Sandwich offers a variety of sandwiches and snacks in Jayanagar. Misses cuisine, rating."
+    },
+    {
+     "name": "Just Shawarma",
+     "location": "Jayanagar",
+     "cuisines": [
+      "Arabian"
+     ],
+     "rating": 4.3,
+     "cost_for_two": 300,
+     "near_match": [
+      "cuisine",
+      "rating"
+     ],
+     "ai_explanation": true,
+     "explanation": "Just Shawarma serves Arabian shawarma and rolls with online ordering in Jayanagar. Misses cuisine, rating."
+    },
+    {
+     "name": "Natural Ice Cream",
+     "location": "Jayanagar",
+     "cuisines": [
+      "Ice Cream",
+      "Beverages",
+      "Desserts"
+     ],
+     "rating": 4.4,
+     "cost_for_two": 200,
+     "near_match": [
+      "cuisine",
+      "rating"
+     ],
+     "ai_explanation": true,
+     "explanation": "Natural Ice Cream provides assorted ice creams and desserts for a low cost in Jayanagar. Misses cuisine, rating."
+    },
+    {
+     "name": "Karma Kaapi",
+     "location": "Jayanagar",
+     "cuisines": [
+      "Beverages",
+      "Tea"
+     ],
+     "rating": 4.5,
+     "cost_for_two": 250,
+     "near_match": [
+      "cuisine",
+      "rating"
+     ],
+     "ai_explanation": true,
+     "explanation": "Karma Kaapi is a beverage shop offering tea, coffee and light bites in Jayanagar. Misses cuisine, rating."
+    },
+    {
+     "name": "Kedia's Fun Food",
+     "location": "Jayanagar",
+     "cuisines": [
+      "North Indian",
+      "Street Food",
+      "Juices"
+     ],
+     "rating": 4.3,
+     "cost_for_two": 200,
+     "near_match": [
+      "cuisine",
+      "rating"
+     ],
+     "ai_explanation": true,
+     "explanation": "Kedia's Fun Food delivers North Indian street food and juices with online ordering in Jayanagar. Misses cuisine, rating."
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,27 @@
+[server]
+# Only this computer can open the app. Anyone who can open it can use up the Groq limit.
+address = "localhost"
+
+[browser]
+# Also stops Streamlit asking for an email address on its first run.
+gatherUsageStats = false
+
+[client]
+toolbarMode = "minimal"
+
+# Colours, font and corners from bangalore_bites_design_system.md.
+# The rest of the styling is the CSS in src/app/style.py.
+[theme]
+base = "dark"
+primaryColor = "#F5A524"
+backgroundColor = "#0F1115"
+# Inputs sit on the page colour inside the lighter search panel.
+secondaryBackgroundColor = "#0F1115"
+textColor = "#E8EAED"
+borderColor = "#2A2F3A"
+showWidgetBorder = true
+baseRadius = "12px"
+buttonRadius = "12px"
+# Inter comes from Google Fonts. Without internet, the system sans-serif font is used.
+font = "Inter:https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap, sans-serif"
+headingFont = "Inter, sans-serif"

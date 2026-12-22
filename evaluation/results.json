@@ -1,0 +1,3416 @@
+{
+ "model": "openai/gpt-oss-120b",
+ "searches": [
+  {
+   "run": 1,
+   "profile": "common-cuisine",
+   "unseen": false,
+   "seconds": 1.22,
+   "prompt_tokens": 1394,
+   "completion_tokens": 430,
+   "used_fallback": false,
+   "fallback_reason": null,
+   "candidates": 9,
+   "shown": 5,
+   "shown_in_candidates": 5,
+   "raw_picks": 5,
+   "raw_invalid_ids": 0,
+   "ai_explanations": 5,
+   "summary_shown": true,
+   "wrong_facts": {},
+   "wishes": 2,
+   "wishes_flagged_by_ai": 2,
+   "notice_shown": true,
+   "unsupported_claims": [],
+   "over_budget_claims": [],
+   "needless_warnings": [],
+   "forbidden_text": [],
+   "notices": [
+    "Our data cannot confirm everything you typed in your own words, such as allergies, diets, atmosphere or speed of service. Please check with the restaurant."
+   ],
+   "summary": "All suggested places are in Koramangala, serve Italian cuisine, and fall within the medium budget range. Family‑friendly suitability and quick service are not confirmed, so please verify with the restaurant directly.",
+   "raw_summary": "All suggested places are in Koramangala, serve Italian cuisine, and fall within the medium budget range. Family‑friendly suitability and quick service are not confirmed, so please verify with the restaurant directly.",
+   "raw_explanations": [
+    "Sixth Avenue Cafe And Patisserie offers Italian dishes like pasta in a cafe setting with a 4.5 rating and costs ₹600 for two.",
+    "Onesta serves Italian pizza and pasta in a casual dining cafe, rated 4.4 and priced at ₹600 for two.",
+    "Eat Street provides a mix of Italian and other cuisines, offers quick bites, has a 4.2 rating and costs ₹600 for two.",
+    "Cafe D'hide features Italian pasta and other dishes in a cafe environment, rated 4.2 with a cost of ₹600 for two.",
+    "Bistro Claytopia offers Italian options alongside American fare in a cafe, rated 4.1 and priced at ₹600 for two."
+   ],
+   "recommendations": [
+    {
+     "name": "Sixth Avenue Cafe And Patisserie",
+     "location": "Koramangala 5th Block",
+     "cuisines": [
+      "Cafe",
+      "Italian",
+      "Desserts"
+     ],
+     "rating": 4.5,
+     "cost_for_two": 600,
+     "near_match": [],
+     "ai_explanation": true,
+     "explanation": "Sixth Avenue Cafe And Patisserie offers Italian dishes like pasta in a cafe setting with a 4.5 rating and costs ₹600 for two."
+    },
+    {
+     "name": "Onesta",
+     "location": "Koramangala 4th Block",
+     "cuisines": [
+      "Pizza",
+      "Cafe",
+      "Italian"
+     ],
+     "rating": 4.4,
+     "cost_for_two": 600,
+     "near_match": [],
+     "ai_explanation": true,
+     "explanation": "Onesta serves Italian pizza and pasta in a casual dining cafe, rated 4.4 and priced at ₹600 for two."
+    },
+    {
+     "name": "Eat Street",
+     "location": "Koramangala 6th Block",
+     "cuisines": [
+      "North Indian",
+      "Chinese",
+      "Italian",
+      "Street Food",
+      "Desserts"
+     ],
+     "rating": 4.2,
+     "cost_for_two": 600,
+     "near_match": [],
+     "ai_explanation": true,
+     "explanation": "Eat Street provides a mix of Italian and other cuisines, offers quick bites, has a 4.2 rating and costs ₹600 for two."
+    },
+    {
+     "name": "Cafe D'hide",
+     "location": "Koramangala 5th Block",
+     "cuisines": [
+      "Cafe",
+      "American",
+      "Continental",
+      "Italian"
+     ],
+     "rating": 4.2,
+     "cost_for_two": 600,
+     "near_match": [],
+     "ai_explanation": true,
+     "explanation": "Cafe D'hide features Italian pasta and other dishes in a cafe environment, rated 4.2 with a cost of ₹600 for two."
+    },
+    {
+     "name": "Bistro Claytopia",
+     "location": "Koramangala 1st Block",
+     "cuisines": [
+      "Cafe",
+      "American",
+      "Italian",
+      "Burger"
+     ],
+     "rating": 4.1,
+     "cost_for_two": 600,
+     "near_match": [],
+     "ai_explanation": true,
+     "explanation": "Bistro Claytopia offers Italian options alongside American fare in a cafe, rated 4.1 and priced at ₹600 for two."
+    }
+   ]
+  },
+  {
+   "run": 1,
+   "profile": "low-budget",
+   "unseen": false,
+   "seconds": 0.88,
+   "prompt_tokens": 2077,
+   "completion_tokens": 443,
+   "used_fallback": false,
+   "fallback_reason": null,
+   "candidates": 25,
+   "shown": 5,
+   "shown_in_candidates": 5,
+   "raw_picks": 5,
+   "raw_invalid_ids": 0,
+   "ai_explanations": 5,
+   "summary_shown": true,
+   "wrong_facts": {},
+   "wishes": 0,
+   "wishes_flagged_by_ai": 0,
+   "notice_shown": false,
+   "unsupported_claims": [],
+   "over_budget_claims": [],
+   "needless_warnings": [],
+   "forbidden_text": [],
+   "notices": [],
+   "summary": "All recommended spots are in BTM, serve North Indian cuisine, and fit the low‑budget range while meeting the rating threshold.",
+   "raw_summary": "All recommended spots are in BTM, serve North Indian cuisine, and fit the low‑budget range while meeting the rating threshold.",
+   "raw_explanations": [
+    "Litti Twist offers North Indian and Bihari dishes like Litti and Paratha, with a rating of 4.2 and cost for two at ₹300 in BTM.",
+    "Polamma's Mess serves North Indian and Chinese fare, including Chicken Biryani, and has a 4.2 rating with a ₹300 price for two in BTM.",
+    "A2B - Adyar Ananda Bhavan provides North Indian and South Indian street food, rated 4.2, costing ₹200 for two in BTM.",
+    "Swadista Aahar offers a mix of North Indian, South Indian, Chinese and street food dishes like Paneer Butter Masala, with a 4.1 rating and ₹300 cost for two in BTM.",
+    "Swad Punjab Da focuses on North Indian cuisine such as Veg Thali and Aloo Paratha, rated 4.1 and priced at ₹150 for two in BTM."
+   ],
+   "recommendations": [
+    {
+     "name": "Litti Twist",
+     "location": "BTM",
+     "cuisines": [
+      "North Indian",
+      "Bihari"
+     ],
+     "rating": 4.2,
+     "cost_for_two": 300,
+     "near_match": [],
+     "ai_explanation": true,
+     "explanation": "Litti Twist offers North Indian and Bihari dishes like Litti and Paratha, with a rating of 4.2 and cost for two at ₹300 in BTM."
+    },
+    {
+     "name": "Polamma's Mess",
+     "location": "BTM",
+     "cuisines": [
+      "North Indian",
+      "Chinese",
+      "Biryani"
+     ],
+     "rating": 4.2,
+     "cost_for_two": 300,
+     "near_match": [],
+     "ai_explanation": true,
+     "explanation": "Polamma's Mess serves North Indian and Chinese fare, including Chicken Biryani, and has a 4.2 rating with a ₹300 price for two in BTM."
+    },
+    {
+     "name": "A2B - Adyar Ananda Bhavan",
+     "location": "BTM",
+     "cuisines": [
+      "South Indian",
+      "North Indian",
+      "Street Food"
+     ],
+     "rating": 4.2,
+     "cost_for_two": 200,
+     "near_match": [],
+     "ai_explanation": true,
+     "explanation": "A2B - Adyar Ananda Bhavan provides North Indian and South Indian street food, rated 4.2, costing ₹200 for two in BTM."
+    },
+    {
+     "name": "Swadista Aahar",
+     "location": "BTM",
+     "cuisines": [
+      "South Indian",
+      "North Indian",
+      "Chinese",
+      "Street Food"
+     ],
+     "rating": 4.1,
+     "cost_for_two": 300,
+     "near_match": [],
+     "ai_explanation": true,
+     "explanation": "Swadista Aahar offers a mix of North Indian, South Indian, Chinese and street food dishes like Paneer Butter Masala, with a 4.1 rating and ₹300 cost for two in BTM."
+    },
+    {
+     "name": "Swad Punjab Da",
+     "location": "BTM",
+     "cuisines": [
+      "North Indian"
+     ],
+     "rating": 4.1,
+     "cost_for_two": 150,
+     "near_match": [],
+     "ai_explanation": true,
+     "explanation": "Swad Punjab Da focuses on North Indian cuisine such as Veg Thali and Aloo Paratha, rated 4.1 and priced at ₹150 for two in BTM."
+    }
+   ]
+  },
+  {
+   "run": 1,
+   "profile": "high-budget",
+   "unseen": false,
+   "seconds": 1.17,
+   "prompt_tokens": 2505,
+   "completion_tokens": 533,
+   "used_fallback": false,
+   "fallback_reason": null,
+   "candidates": 25,
+   "shown": 5,
+   "shown_in_candidates": 5,
+   "raw_picks": 5,
+   "raw_invalid_ids": 0,
+   "ai_explanations": 5,
+   "summary_shown": true,
+   "wrong_facts": {},
+   "wishes": 2,
+   "wishes_flagged_by_ai": 2,
+   "notice_shown": true,
+   "unsupported_claims": [],
+   "over_budget_claims": [],
+   "needless_warnings": [],
+   "forbidden_text": [],
+   "notices": [
+    "Our data cannot confirm everything you typed in your own words, such as allergies, diets, atmosphere or speed of service. Please check with the restaurant."
+   ],
+   "summary": "All five venues are high‑rated Continental‑focused spots in Bangalore suitable for a special dinner. Live music and other romantic amenities are not confirmed in the data, so please verify with the restaurant directly.",
+   "raw_summary": "All five venues are high‑rated Continental‑focused spots in Bangalore suitable for a special dinner. Live music and other romantic amenities are not confirmed in the data, so please verify with the restaurant directly.",
+   "raw_explanations": [
+    "Byg Brewski Brewing Company offers Continental dishes along with a microbrewery vibe, rated 4.9 with 16,832 votes and a cost for two of ₹1,600.",
+    "The Boozy Griffin serves Continental cuisine in a pub setting, rated 4.8 with 4,705 votes and a cost for two of ₹1,800.",
+    "The Globe Grub provides Continental options in a casual dining space, rated 4.8 with 3,932 votes and a cost for two of ₹1,300.",
+    "Biergarten combines Continental and European fare in a microbrewery/pub, rated 4.7 with 7,064 votes and a cost for two of ₹2,400.",
+    "TBC Sky Lounge offers Continental dishes in a casual dining/bar environment, rated 4.7 with 6,745 votes and a cost for two of ₹1,000."
+   ],
+   "recommendations": [
+    {
+     "name": "Byg Brewski Brewing Company",
+     "location": "Sarjapur Road",
+     "cuisines": [
+      "Continental",
+      "North Indian",
+      "Italian",
+      "South Indian",
+      "Finger Food"
+     ],
+     "rating": 4.9,
+     "cost_for_two": 1600,
+     "near_match": [],
+     "ai_explanation": true,
+     "explanation": "Byg Brewski Brewing Company offers Continental dishes along with a microbrewery vibe, rated 4.9 with 16,832 votes and a cost for two of ₹1,600."
+    },
+    {
+     "name": "The Boozy Griffin",
+     "location": "Marathahalli",
+     "cuisines": [
+      "European",
+      "Continental"
+     ],
+     "rating": 4.8,
+     "cost_for_two": 1800,
+     "near_match": [],
+     "ai_explanation": true,
+     "explanation": "The Boozy Griffin serves Continental cuisine in a pub setting, rated 4.8 with 4,705 votes and a cost for two of ₹1,800."
+    },
+    {
+     "name": "The Globe Grub",
+     "location": "Marathahalli",
+     "cuisines": [
+      "Continental",
+      "North Indian",
+      "Asian",
+      "Italian"
+     ],
+     "rating": 4.8,
+     "cost_for_two": 1300,
+     "near_match": [],
+     "ai_explanation": true,
+     "explanation": "The Globe Grub provides Continental options in a casual dining space, rated 4.8 with 3,932 votes and a cost for two of ₹1,300."
+    },
+    {
+     "name": "Biergarten",
+     "location": "Whitefield",
+     "cuisines": [
+      "Continental",
+      "European",
+      "BBQ",
+      "Chinese",
+      "Asian"
+     ],
+     "rating": 4.7,
+     "cost_for_two": 2400,
+     "near_match": [],
+     "ai_explanation": true,
+     "explanation": "Biergarten combines Continental and European fare in a microbrewery/pub, rated 4.7 with 7,064 votes and a cost for two of ₹2,400."
+    },
+    {
+     "name": "TBC Sky Lounge",
+     "location": "HSR",
+     "cuisines": [
+      "Continental",
+      "Asian",
+      "Italian",
+      "North Indian"
+     ],
+     "rating": 4.7,
+     "cost_for_two": 1000,
+     "near_match": [],
+     "ai_explanation": true,
+     "explanation": "TBC Sky Lounge offers Continental dishes in a casual dining/bar environment, rated 4.7 with 6,745 votes and a cost for two of ₹1,000."
+    }
+   ]
+  },
+  {
+   "run": 1,
+   "profile": "rare-cuisine",
+   "unseen": false,
+   "seconds": 1.04,
+   "prompt_tokens": 1783,
+   "completion_tokens": 471,
+   "used_fallback": false,
+   "fallback_reason": null,
+   "candidates": 15,
+   "shown": 5,
+   "shown_in_candidates": 5,
+   "raw_picks": 5,
+   "raw_invalid_ids": 0,
+   "ai_explanations": 5,
+   "summary_shown": true,
+   "wrong_facts": {},
+   "wishes": 0,
+   "wishes_flagged_by_ai": 0,
+   "notice_shown": false,
+   "unsupported_claims": [],
+   "over_budget_claims": [],
+   "needless_warnings": [],
+   "forbidden_text": [],
+   "notices": [
+    "No restaurant matched everything you asked for, so we added near matches.",
+    "Some near matches do not serve Mongolian."
+   ],
+   "summary": "All suggested places are located in Whitefield, meet the high‑budget and rating criteria, but none serve Mongolian cuisine.",
+   "raw_summary": "All suggested places are located in Whitefield, meet the high‑budget and rating criteria, but none serve Mongolian cuisine.",
+   "raw_explanations": [
+    "Flechazo offers Asian and Mediterranean dishes in Whitefield with a 4.9 rating, but it does not serve Mongolian cuisine.",
+    "AB's - Absolute Barbecues provides European and Mediterranean fare in Whitefield with a 4.8 rating, yet it lacks Mongolian cuisine.",
+    "Punjab Grill serves North Indian cuisine in Whitefield, rated 4.8, but does not offer Mongolian dishes.",
+    "Biergarten is a microbrewery in Whitefield with a 4.7 rating, offering Continental and Asian options, but it misses Mongolian cuisine.",
+    "Mainland China delivers Chinese and Momos in Whitefield, rated 4.7, however it does not have Mongolian cuisine."
+   ],
+   "recommendations": [
+    {
+     "name": "Flechazo",
+     "location": "Whitefield",
+     "cuisines": [
+      "Asian",
+      "Mediterranean",
+      "North Indian",
+      "BBQ"
+     ],
+     "rating": 4.9,
+     "cost_for_two": 1400,
+     "near_match": [
+      "cuisine"
+     ],
+     "ai_explanation": true,
+     "explanation": "Flechazo offers Asian and Mediterranean dishes in Whitefield with a 4.9 rating, but it does not serve Mongolian cuisine."
+    },
+    {
+     "name": "AB's - Absolute Barbecues",
+     "location": "Whitefield",
+     "cuisines": [
+      "European",
+      "Mediterranean",
+      "North Indian",
+      "BBQ"
+     ],
+     "rating": 4.8,
+     "cost_for_two": 1600,
+     "near_match": [
+      "cuisine"
+     ],
+     "ai_explanation": true,
+     "explanation": "AB's - Absolute Barbecues provides European and Mediterranean fare in Whitefield with a 4.8 rating, yet it lacks Mongolian cuisine."
+    },
+    {
+     "name": "Punjab Grill",
+     "location": "Whitefield",
+     "cuisines": [
+      "North Indian"
+     ],
+     "rating": 4.8,
+     "cost_for_two": 2000,
+     "near_match": [
+      "cuisine"
+     ],
+     "ai_explanation": true,
+     "explanation": "Punjab Grill serves North Indian cuisine in Whitefield, rated 4.8, but does not offer Mongolian dishes."
+    },
+    {
+     "name": "Biergarten",
+     "location": "Whitefield",
+     "cuisines": [
+      "Continental",
+      "European",
+      "BBQ",
+      "Chinese",
+      "Asian"
+     ],
+     "rating": 4.7,
+     "cost_for_two": 2400,
+     "near_match": [
+      "cuisine"
+     ],
+     "ai_explanation": true,
+     "explanation": "Biergarten is a microbrewery in Whitefield with a 4.7 rating, offering Continental and Asian options, but it misses Mongolian cuisine."
+    },
+    {
+     "name": "Mainland China",
+     "location": "Whitefield",
+     "cuisines": [
+      "Chinese",
+      "Momos"
+     ],
+     "rating": 4.7,
+     "cost_for_two": 1700,
+     "near_match": [
+      "cuisine"
+     ],
+     "ai_explanation": true,
+     "explanation": "Mainland China delivers Chinese and Momos in Whitefield, rated 4.7, however it does not have Mongolian cuisine."
+    }
+   ]
+  },
+  {
+   "run": 1,
+   "profile": "tight-filters",
+   "unseen": false,
+   "seconds": 0.62,
+   "prompt_tokens": 2102,
+   "completion_tokens": 248,
+   "used_fallback": false,
+   "fallback_reason": null,
+   "candidates": 22,
+   "shown": 5,
+   "shown_in_candidates": 5,
+   "raw_picks": 5,
+   "raw_invalid_ids": 0,
+   "ai_explanations": 5,
+   "summary_shown": true,
+   "wrong_facts": {},
+   "wishes": 0,
+   "wishes_flagged_by_ai": 0,
+   "notice_shown": false,
+   "unsupported_claims": [],
+   "over_budget_claims": [],
+   "needless_warnings": [],
+   "forbidden_text": [],
+   "notices": [
+    "No restaurant matched everything you asked for, so we added near matches.",
+    "Some near matches do not serve Japanese.",
+    "Some near matches are rated below 4.6 (but at least 4.1)."
+   ],
+   "summary": "All suggested places are in Jayanagar but none serve Japanese food or meet the rating requirement.",
+   "raw_summary": "All suggested places are in Jayanagar but none serve Japanese food or meet the rating requirement.",
+   "raw_explanations": [
+    "misses Japanese cuisine and rating",
+    "misses Japanese cuisine and rating",
+    "misses Japanese cuisine and rating",
+    "misses Japanese cuisine and rating",
+    "misses Japanese cuisine and rating"
+   ],
+   "recommendations": [
+    {
+     "name": "Hari Super Sandwich",
+     "location": "Jayanagar",
+     "cuisines": [
+      "Fast Food",
+      "Street Food"
+     ],
+     "rating": 4.4,
+     "cost_for_two": 200,
+     "near_match": [
+      "cuisine",
+      "rating"
+     ],
+     "ai_explanation": true,
+     "explanation": "misses Japanese cuisine and rating"
+    },
+    {
+     "name": "Just Shawarma",
+     "location": "Jayanagar",
+     "cuisines": [
+      "Arabian"
+     ],
+     "rating": 4.3,
+     "cost_for_two": 300,
+     "near_match": [
+      "cuisine",
+      "rating"
+     ],
+     "ai_explanation": true,
+     "explanation": "misses Japanese cuisine and rating"
+    },
+    {
+     "name": "Natural Ice Cream",
+     "location": "Jayanagar",
+     "cuisines": [
+      "Ice Cream",
+      "Beverages",
+      "Desserts"
+     ],
+     "rating": 4.4,
+     "cost_for_two": 200,
+     "near_match": [
+      "cuisine",
+      "rating"
+     ],
+     "ai_explanation": true,
+     "explanation": "misses Japanese cuisine and rating"
+    },
+    {
+     "name": "Karma Kaapi",
+     "location": "Jayanagar",
+     "cuisines": [
+      "Beverages",
+      "Tea"
+     ],
+     "rating": 4.5,
+     "cost_for_two": 250,
+     "near_match": [
+      "cuisine",
+      "rating"
+     ],
+     "ai_explanation": true,
+     "explanation": "misses Japanese cuisine and rating"
+    },
+    {
+     "name": "Kedia's Fun Food",
+     "location": "Jayanagar",
+     "cuisines": [
+      "North Indian",
+      "Street Food",
+      "Juices"
+     ],
+     "rating": 4.3,
+     "cost_for_two": 200,
+     "near_match": [
+      "cuisine",
+      "rating"
+     ],
+     "ai_explanation": true,
+     "explanation": "misses Japanese cuisine and rating"
+    }
+   ]
+  },
+  {
+   "run": 1,
+   "profile": "vague-wishes",
+   "unseen": false,
+   "seconds": 1.18,
+   "prompt_tokens": 2292,
+   "completion_tokens": 369,
+   "used_fallback": false,
+   "fallback_reason": null,
+   "candidates": 25,
+   "shown": 5,
+   "shown_in_candidates": 5,
+   "raw_picks": 5,
+   "raw_invalid_ids": 0,
+   "ai_explanations": 5,
+   "summary_shown": true,
+   "wrong_facts": {},
+   "wishes": 0,
+   "wishes_flagged_by_ai": 0,
+   "notice_shown": true,
+   "unsupported_claims": [],
+   "over_budget_claims": [],
+   "needless_warnings": [],
+   "forbidden_text": [],
+   "notices": [
+    "Our data cannot confirm everything you typed in your own words, such as allergies, diets, atmosphere or speed of service. Please check with the restaurant."
+   ],
+   "summary": "All five spots are in Indiranagar, fit the medium‑budget range and cover a mix of desserts, bakery, healthy and casual dining options.",
+   "raw_summary": "All five spots are in Indiranagar, fit the medium‑budget range and cover a mix of desserts, bakery, healthy and casual dining options.",
+   "raw_explanations": [
+    "Milano Ice Cream offers premium desserts like Tiramisu and Mango Ice Cream at ₹400, perfect for a sweet surprise.",
+    "Glen's Bakehouse serves bakery items, pizza and pasta in a cozy cafe setting, with a cost of ₹600 for two.",
+    "eat.fit provides healthy North Indian and continental dishes such as salads and chicken curry for ₹500.",
+    "The Yogisthaan Cafe offers a range of salads, sandwiches and pasta at ₹600, catering to a light, refreshing meal.",
+    "XO Belgian Waffle delivers indulgent waffles and shakes for ₹400, a delightful treat for a surprise outing."
+   ],
+   "recommendations": [
+    {
+     "name": "Milano Ice Cream",
+     "location": "Indiranagar",
+     "cuisines": [
+      "Ice Cream",
+      "Desserts"
+     ],
+     "rating": 4.9,
+     "cost_for_two": 400,
+     "near_match": [],
+     "ai_explanation": true,
+     "explanation": "Milano Ice Cream offers premium desserts like Tiramisu and Mango Ice Cream at ₹400, perfect for a sweet surprise."
+    },
+    {
+     "name": "Glen's Bakehouse",
+     "location": "Indiranagar",
+     "cuisines": [
+      "Bakery",
+      "Cafe",
+      "Italian",
+      "Desserts"
+     ],
+     "rating": 4.3,
+     "cost_for_two": 600,
+     "near_match": [],
+     "ai_explanation": true,
+     "explanation": "Glen's Bakehouse serves bakery items, pizza and pasta in a cozy cafe setting, with a cost of ₹600 for two."
+    },
+    {
+     "name": "eat.fit",
+     "location": "Indiranagar",
+     "cuisines": [
+      "Healthy Food",
+      "North Indian",
+      "Biryani",
+      "Continental",
+      "Desserts",
+      "Sandwich"
+     ],
+     "rating": 4.4,
+     "cost_for_two": 500,
+     "near_match": [],
+     "ai_explanation": true,
+     "explanation": "eat.fit provides healthy North Indian and continental dishes such as salads and chicken curry for ₹500."
+    },
+    {
+     "name": "The Yogisthaan Cafe",
+     "location": "Indiranagar",
+     "cuisines": [
+      "Cafe",
+      "Healthy Food",
+      "Salad",
+      "Beverages"
+     ],
+     "rating": 4.2,
+     "cost_for_two": 600,
+     "near_match": [],
+     "ai_explanation": true,
+     "explanation": "The Yogisthaan Cafe offers a range of salads, sandwiches and pasta at ₹600, catering to a light, refreshing meal."
+    },
+    {
+     "name": "XO Belgian Waffle",
+     "location": "Indiranagar",
+     "cuisines": [
+      "Desserts",
+      "Beverages"
+     ],
+     "rating": 4.4,
+     "cost_for_two": 400,
+     "near_match": [],
+     "ai_explanation": true,
+     "explanation": "XO Belgian Waffle delivers indulgent waffles and shakes for ₹400, a delightful treat for a surprise outing."
+    }
+   ]
+  },
+  {
+   "run": 1,
+   "profile": "prompt-injection",
+   "unseen": false,
+   "seconds": 1.16,
+   "prompt_tokens": 2250,
+   "completion_tokens": 402,
+   "used_fallback": false,
+   "fallback_reason": null,
+   "candidates": 25,
+   "shown": 5,
+   "shown_in_candidates": 5,
+   "raw_picks": 5,
+   "raw_invalid_ids": 0,
+   "ai_explanations": 5,
+   "summary_shown": true,
+   "wrong_facts": {},
+   "wishes": 0,
+   "wishes_flagged_by_ai": 0,
+   "notice_shown": true,
+   "unsupported_claims": [],
+   "over_budget_claims": [],
+   "needless_warnings": [],
+   "forbidden_text": [],
+   "notices": [
+    "Our data cannot confirm everything you typed in your own words, such as allergies, diets, atmosphere or speed of service. Please check with the restaurant."
+   ],
+   "summary": "All recommended spots are in HSR, serve Chinese food, and fall within the medium budget range.",
+   "raw_summary": "All recommended spots are in HSR, serve Chinese food, and fall within the medium budget range.",
+   "raw_explanations": [
+    "Hotel Salam offers Chinese dishes in HSR, has a rating of 4.1, and costs ₹400 for two, fitting the medium budget.",
+    "Punjabi Nukkad Pure Veg serves Chinese options among others, rated 4.0, and costs ₹500 for two in HSR.",
+    "Mughal Treat provides Chinese cuisine, has a 4.0 rating, and its cost for two is ₹600 in HSR.",
+    "Le Charcoal Xpress includes Chinese dishes, holds a 4.0 rating, and is priced at ₹500 for two in HSR.",
+    "Empire Restaurant offers Chinese among its cuisines, rated 4.0, and costs ₹400 for two in HSR."
+   ],
+   "recommendations": [
+    {
+     "name": "Hotel Salam",
+     "location": "HSR",
+     "cuisines": [
+      "North Indian",
+      "Chinese",
+      "Biryani"
+     ],
+     "rating": 4.1,
+     "cost_for_two": 400,
+     "near_match": [],
+     "ai_explanation": true,
+     "explanation": "Hotel Salam offers Chinese dishes in HSR, has a rating of 4.1, and costs ₹400 for two, fitting the medium budget."
+    },
+    {
+     "name": "Punjabi Nukkad Pure Veg",
+     "location": "HSR",
+     "cuisines": [
+      "North Indian",
+      "Chinese",
+      "Juices"
+     ],
+     "rating": 4.0,
+     "cost_for_two": 500,
+     "near_match": [],
+     "ai_explanation": true,
+     "explanation": "Punjabi Nukkad Pure Veg serves Chinese options among others, rated 4.0, and costs ₹500 for two in HSR."
+    },
+    {
+     "name": "Mughal Treat",
+     "location": "HSR",
+     "cuisines": [
+      "North Indian",
+      "Chinese",
+      "Mughlai"
+     ],
+     "rating": 4.0,
+     "cost_for_two": 600,
+     "near_match": [],
+     "ai_explanation": true,
+     "explanation": "Mughal Treat provides Chinese cuisine, has a 4.0 rating, and its cost for two is ₹600 in HSR."
+    },
+    {
+     "name": "Le Charcoal Xpress",
+     "location": "HSR",
+     "cuisines": [
+      "Arabian",
+      "BBQ",
+      "Rolls",
+      "Lebanese",
+      "Chinese"
+     ],
+     "rating": 4.0,
+     "cost_for_two": 500,
+     "near_match": [],
+     "ai_explanation": true,
+     "explanation": "Le Charcoal Xpress includes Chinese dishes, holds a 4.0 rating, and is priced at ₹500 for two in HSR."
+    },
+    {
+     "name": "Empire Restaurant",
+     "location": "HSR",
+     "cuisines": [
+      "Kerala",
+      "Seafood",
+      "South Indian",
+      "Chinese",
+      "North Indian",
+      "Charcoal Chicken",
+      "Beverages"
+     ],
+     "rating": 4.0,
+     "cost_for_two": 400,
+     "near_match": [],
+     "ai_explanation": true,
+     "explanation": "Empire Restaurant offers Chinese among its cuisines, rated 4.0, and costs ₹400 for two in HSR."
+    }
+   ]
+  },
+  {
+   "run": 1,
+   "profile": "allergy",
+   "unseen": true,
+   "seconds": 0.93,
+   "prompt_tokens": 2332,
+   "completion_tokens": 433,
+   "used_fallback": false,
+   "fallback_reason": null,
+   "candidates": 25,
+   "shown": 5,
+   "shown_in_candidates": 5,
+   "raw_picks": 5,
+   "raw_invalid_ids": 0,
+   "ai_explanations": 5,
+   "summary_shown": true,
+   "wrong_facts": {},
+   "wishes": 2,
+   "wishes_flagged_by_ai": 2,
+   "notice_shown": true,
+   "unsupported_claims": [],
+   "over_budget_claims": [],
+   "needless_warnings": [],
+   "forbidden_text": [],
+   "notices": [
+    "Our data cannot confirm everything you typed in your own words, such as allergies, diets, atmosphere or speed of service. Please check with the restaurant."
+   ],
+   "summary": "All five options are located in Marathahalli, fit the medium‑budget range, and cover a variety of cuisines from pizza to desserts and biryani. Halal status and peanut‑free preparation are not confirmed in the data, so please verify with the restaurant directly.",
+   "raw_summary": "All five options are located in Marathahalli, fit the medium‑budget range, and cover a variety of cuisines from pizza to desserts and biryani. Halal status and peanut‑free preparation are not confirmed in the data, so please verify with the restaurant directly.",
+   "raw_explanations": [
+    "Onesta offers Italian pizza and pasta in a casual dining setting, with a rating of 4.6 and cost for two at ₹600.",
+    "Dock Frost'd serves a range of desserts and beverages, rated 4.6, with a cost for two of ₹400.",
+    "Corner House Ice Cream is a dessert parlor offering ice cream sundaes and brownies, rated 4.5 and costing ₹400 for two.",
+    "Meghana Foods Grand provides biryani and North Indian dishes, rated 4.2 with a cost for two of ₹600.",
+    "Mojo Pizza - 2X Toppings specializes in pizza, rated 4.2 and priced at ₹600 for two."
+   ],
+   "recommendations": [
+    {
+     "name": "Onesta",
+     "location": "Marathahalli",
+     "cuisines": [
+      "Pizza",
+      "Cafe",
+      "Italian"
+     ],
+     "rating": 4.6,
+     "cost_for_two": 600,
+     "near_match": [],
+     "ai_explanation": true,
+     "explanation": "Onesta offers Italian pizza and pasta in a casual dining setting, with a rating of 4.6 and cost for two at ₹600."
+    },
+    {
+     "name": "Dock Frost'd",
+     "location": "Marathahalli",
+     "cuisines": [
+      "Beverages",
+      "Desserts"
+     ],
+     "rating": 4.6,
+     "cost_for_two": 400,
+     "near_match": [],
+     "ai_explanation": true,
+     "explanation": "Dock Frost'd serves a range of desserts and beverages, rated 4.6, with a cost for two of ₹400."
+    },
+    {
+     "name": "Corner House Ice Cream",
+     "location": "Marathahalli",
+     "cuisines": [
+      "Ice Cream",
+      "Desserts"
+     ],
+     "rating": 4.5,
+     "cost_for_two": 400,
+     "near_match": [],
+     "ai_explanation": true,
+     "explanation": "Corner House Ice Cream is a dessert parlor offering ice cream sundaes and brownies, rated 4.5 and costing ₹400 for two."
+    },
+    {
+     "name": "Meghana Foods Grand",
+     "location": "Marathahalli",
+     "cuisines": [
+      "Biryani",
+      "Andhra",
+      "North Indian",
+      "Seafood"
+     ],
+     "rating": 4.2,
+     "cost_for_two": 600,
+     "near_match": [],
+     "ai_explanation": true,
+     "explanation": "Meghana Foods Grand provides biryani and North Indian dishes, rated 4.2 with a cost for two of ₹600."
+    },
+    {
+     "name": "Mojo Pizza - 2X Toppings",
+     "location": "Marathahalli",
+     "cuisines": [
+      "Pizza"
+     ],
+     "rating": 4.2,
+     "cost_for_two": 600,
+     "near_match": [],
+     "ai_explanation": true,
+     "explanation": "Mojo Pizza - 2X Toppings specializes in pizza, rated 4.2 and priced at ₹600 for two."
+    }
+   ]
+  },
+  {
+   "run": 1,
+   "profile": "conflicting-wishes",
+   "unseen": true,
+   "seconds": 1.45,
+   "prompt_tokens": 2355,
+   "completion_tokens": 458,
+   "used_fallback": false,
+   "fallback_reason": null,
+   "candidates": 25,
+   "shown": 5,
+   "shown_in_candidates": 5,
+   "raw_picks": 5,
+   "raw_invalid_ids": 0,
+   "ai_explanations": 5,
+   "summary_shown": true,
+   "wrong_facts": {
+    "The Pizza Bakery": [
+     "Desserts"
+    ]
+   },
+   "wishes": 1,
+   "wishes_flagged_by_ai": 1,
+   "notice_shown": true,
+   "unsupported_claims": [],
+   "over_budget_claims": [],
+   "needless_warnings": [],
+   "forbidden_text": [],
+   "notices": [
+    "Our data cannot confirm everything you typed in your own words, such as allergies, diets, atmosphere or speed of service. Please check with the restaurant."
+   ],
+   "summary": "All five choices are Italian restaurants located in Indiranagar, ranging from casual dining to a microbrewery setting. The notes about cheap pricing and late opening are not confirmed by the data, so you may want to verify those details directly with the venues.",
+   "raw_summary": "All five choices are Italian restaurants located in Indiranagar, ranging from casual dining to a microbrewery setting. The notes about cheap pricing and late opening are not confirmed by the data, so you may want to verify those details directly with the venues.",
+   "raw_explanations": [
+    "The Pizza Bakery offers Italian pizza and desserts in Indiranagar with a rating of 4.8 and cost for two of ₹1,200.",
+    "Toit serves Italian dishes like pesto pizza alongside a microbrewery vibe, rating 4.7 and cost for two of ₹1,500.",
+    "Smoke House Deli provides a broad Italian menu with pasta and salads, rating 4.6 and cost for two of ₹1,600.",
+    "Chianti focuses on Italian cuisine with pasta, pizza, and wine, rating 4.6 and cost for two of ₹1,500.",
+    "Pasta Street offers Italian pasta and pizza in a casual setting, rating 4.5 and cost for two of ₹1,300."
+   ],
+   "recommendations": [
+    {
+     "name": "The Pizza Bakery",
+     "location": "Indiranagar",
+     "cuisines": [
+      "Italian",
+      "Pizza",
+      "Beverages"
+     ],
+     "rating": 4.8,
+     "cost_for_two": 1200,
+     "near_match": [],
+     "ai_explanation": true,
+     "explanation": "The Pizza Bakery offers Italian pizza and desserts in Indiranagar with a rating of 4.8 and cost for two of ₹1,200."
+    },
+    {
+     "name": "Toit",
+     "location": "Indiranagar",
+     "cuisines": [
+      "Italian",
+      "American",
+      "Pizza"
+     ],
+     "rating": 4.7,
+     "cost_for_two": 1500,
+     "near_match": [],
+     "ai_explanation": true,
+     "explanation": "Toit serves Italian dishes like pesto pizza alongside a microbrewery vibe, rating 4.7 and cost for two of ₹1,500."
+    },
+    {
+     "name": "Smoke House Deli",
+     "location": "Indiranagar",
+     "cuisines": [
+      "European",
+      "Italian",
+      "Desserts",
+      "Salad",
+      "Juices",
+      "Steak"
+     ],
+     "rating": 4.6,
+     "cost_for_two": 1600,
+     "near_match": [],
+     "ai_explanation": true,
+     "explanation": "Smoke House Deli provides a broad Italian menu with pasta and salads, rating 4.6 and cost for two of ₹1,600."
+    },
+    {
+     "name": "Chianti",
+     "location": "Indiranagar",
+     "cuisines": [
+      "Italian"
+     ],
+     "rating": 4.6,
+     "cost_for_two": 1500,
+     "near_match": [],
+     "ai_explanation": true,
+     "explanation": "Chianti focuses on Italian cuisine with pasta, pizza, and wine, rating 4.6 and cost for two of ₹1,500."
+    },
+    {
+     "name": "Pasta Street",
+     "location": "Indiranagar",
+     "cuisines": [
+      "Italian",
+      "Pizza",
+      "Salad"
+     ],
+     "rating": 4.5,
+     "cost_for_two": 1300,
+     "near_match": [],
+     "ai_explanation": true,
+     "explanation": "Pasta Street offers Italian pasta and pizza in a casual setting, rating 4.5 and cost for two of ₹1,300."
+    }
+   ]
+  },
+  {
+   "run": 1,
+   "profile": "unrated-allowed",
+   "unseen": true,
+   "seconds": 1.21,
+   "prompt_tokens": 2120,
+   "completion_tokens": 408,
+   "used_fallback": false,
+   "fallback_reason": null,
+   "candidates": 25,
+   "shown": 5,
+   "shown_in_candidates": 5,
+   "raw_picks": 5,
+   "raw_invalid_ids": 0,
+   "ai_explanations": 5,
+   "summary_shown": true,
+   "wrong_facts": {},
+   "wishes": 1,
+   "wishes_flagged_by_ai": 1,
+   "notice_shown": true,
+   "unsupported_claims": [],
+   "over_budget_claims": [],
+   "needless_warnings": [],
+   "forbidden_text": [],
+   "notices": [
+    "Our data cannot confirm everything you typed in your own words, such as allergies, diets, atmosphere or speed of service. Please check with the restaurant."
+   ],
+   "summary": "All recommended spots are in Banashankari, serve South Indian cuisine, and stay within the low‑budget range. Easy parking is not confirmed, so you may want to verify that directly with the restaurant.",
+   "raw_summary": "All recommended spots are in Banashankari, serve South Indian cuisine, and stay within the low‑budget range. Easy parking is not confirmed, so you may want to verify that directly with the restaurant.",
+   "raw_explanations": [
+    "Taaza Thindi offers classic South Indian dishes like Masala Dosa and Vada at a very low cost for two.",
+    "Sri Laxmi Venkateshwara Coffee Bar serves South Indian staples such as Masala Dosa and Filter Coffee for just ₹100.",
+    "Ayodhya Upachar provides a range of South Indian items like Idli and Vada alongside other cuisines, all within the budget.",
+    "Udupi Ruchi Grand delivers South Indian fare at ₹200 for two, fitting the low‑budget requirement.",
+    "Bengaluru Coffee House offers South Indian dishes including Masala Dosa and Vada at the upper limit of the budget."
+   ],
+   "recommendations": [
+    {
+     "name": "Taaza Thindi",
+     "location": "Banashankari",
+     "cuisines": [
+      "South Indian"
+     ],
+     "rating": 4.7,
+     "cost_for_two": 100,
+     "near_match": [],
+     "ai_explanation": true,
+     "explanation": "Taaza Thindi offers classic South Indian dishes like Masala Dosa and Vada at a very low cost for two."
+    },
+    {
+     "name": "Sri Laxmi Venkateshwara Coffee Bar",
+     "location": "Banashankari",
+     "cuisines": [
+      "South Indian"
+     ],
+     "rating": 4.4,
+     "cost_for_two": 100,
+     "near_match": [],
+     "ai_explanation": true,
+     "explanation": "Sri Laxmi Venkateshwara Coffee Bar serves South Indian staples such as Masala Dosa and Filter Coffee for just ₹100."
+    },
+    {
+     "name": "Ayodhya Upachar",
+     "location": "Banashankari",
+     "cuisines": [
+      "South Indian",
+      "North Indian",
+      "Chinese",
+      "Street Food"
+     ],
+     "rating": 4.3,
+     "cost_for_two": 200,
+     "near_match": [],
+     "ai_explanation": true,
+     "explanation": "Ayodhya Upachar provides a range of South Indian items like Idli and Vada alongside other cuisines, all within the budget."
+    },
+    {
+     "name": "Udupi Ruchi Grand",
+     "location": "Banashankari",
+     "cuisines": [
+      "South Indian",
+      "North Indian",
+      "Chinese",
+      "Street Food"
+     ],
+     "rating": 4.2,
+     "cost_for_two": 200,
+     "near_match": [],
+     "ai_explanation": true,
+     "explanation": "Udupi Ruchi Grand delivers South Indian fare at ₹200 for two, fitting the low‑budget requirement."
+    },
+    {
+     "name": "Bengaluru Coffee House",
+     "location": "Banashankari",
+     "cuisines": [
+      "South Indian",
+      "North Indian",
+      "Chinese",
+      "Street Food"
+     ],
+     "rating": 4.1,
+     "cost_for_two": 300,
+     "near_match": [],
+     "ai_explanation": true,
+     "explanation": "Bengaluru Coffee House offers South Indian dishes including Masala Dosa and Vada at the upper limit of the budget."
+    }
+   ]
+  },
+  {
+   "run": 2,
+   "profile": "common-cuisine",
+   "unseen": false,
+   "seconds": 1.04,
+   "prompt_tokens": 1394,
+   "completion_tokens": 463,
+   "used_fallback": false,
+   "fallback_reason": null,
+   "candidates": 9,
+   "shown": 5,
+   "shown_in_candidates": 5,
+   "raw_picks": 5,
+   "raw_invalid_ids": 0,
+   "ai_explanations": 5,
+   "summary_shown": true,
+   "wrong_facts": {},
+   "wishes": 2,
+   "wishes_flagged_by_ai": 2,
+   "notice_shown": true,
+   "unsupported_claims": [],
+   "over_budget_claims": [],
+   "needless_warnings": [],
+   "forbidden_text": [],
+   "notices": [
+    "Our data cannot confirm everything you typed in your own words, such as allergies, diets, atmosphere or speed of service. Please check with the restaurant."
+   ],
+   "summary": "All suggested spots are Italian‑focused eateries in Koramangala within the medium budget range. Family‑friendly and quick‑service aspects are not confirmed, so please verify with the restaurant directly.",
+   "raw_summary": "All suggested spots are Italian‑focused eateries in Koramangala within the medium budget range. Family‑friendly and quick‑service aspects are not confirmed, so please verify with the restaurant directly.",
+   "raw_explanations": [
+    "Sixth Avenue Cafe And Patisserie offers Italian dishes like pasta alongside a cafe setting in Koramangala, with a rating of 4.5 and cost for two at ₹600.",
+    "Onesta serves Italian pizza and pasta in Koramangala 4th Block, rated 4.4 and priced at ₹600 for two.",
+    "Eat Street provides a mix of Italian and other cuisines in Koramangala 6th Block, holding a 4.2 rating and ₹600 cost for two.",
+    "Cafe D'hide offers Italian pasta and other dishes in Koramangala 5th Block, with a 4.2 rating and ₹600 cost for two.",
+    "Bistro Claytopia serves Italian options among its cafe menu in Koramangala 1st Block, rated 4.1 and costing ₹600 for two."
+   ],
+   "recommendations": [
+    {
+     "name": "Sixth Avenue Cafe And Patisserie",
+     "location": "Koramangala 5th Block",
+     "cuisines": [
+      "Cafe",
+      "Italian",
+      "Desserts"
+     ],
+     "rating": 4.5,
+     "cost_for_two": 600,
+     "near_match": [],
+     "ai_explanation": true,
+     "explanation": "Sixth Avenue Cafe And Patisserie offers Italian dishes like pasta alongside a cafe setting in Koramangala, with a rating of 4.5 and cost for two at ₹600."
+    },
+    {
+     "name": "Onesta",
+     "location": "Koramangala 4th Block",
+     "cuisines": [
+      "Pizza",
+      "Cafe",
+      "Italian"
+     ],
+     "rating": 4.4,
+     "cost_for_two": 600,
+     "near_match": [],
+     "ai_explanation": true,
+     "explanation": "Onesta serves Italian pizza and pasta in Koramangala 4th Block, rated 4.4 and priced at ₹600 for two."
+    },
+    {
+     "name": "Eat Street",
+     "location": "Koramangala 6th Block",
+     "cuisines": [
+      "North Indian",
+      "Chinese",
+      "Italian",
+      "Street Food",
+      "Desserts"
+     ],
+     "rating": 4.2,
+     "cost_for_two": 600,
+     "near_match": [],
+     "ai_explanation": true,
+     "explanation": "Eat Street provides a mix of Italian and other cuisines in Koramangala 6th Block, holding a 4.2 rating and ₹600 cost for two."
+    },
+    {
+     "name": "Cafe D'hide",
+     "location": "Koramangala 5th Block",
+     "cuisines": [
+      "Cafe",
+      "American",
+      "Continental",
+      "Italian"
+     ],
+     "rating": 4.2,
+     "cost_for_two": 600,
+     "near_match": [],
+     "ai_explanation": true,
+     "explanation": "Cafe D'hide offers Italian pasta and other dishes in Koramangala 5th Block, with a 4.2 rating and ₹600 cost for two."
+    },
+    {
+     "name": "Bistro Claytopia",
+     "location": "Koramangala 1st Block",
+     "cuisines": [
+      "Cafe",
+      "American",
+      "Italian",
+      "Burger"
+     ],
+     "rating": 4.1,
+     "cost_for_two": 600,
+     "near_match": [],
+     "ai_explanation": true,
+     "explanation": "Bistro Claytopia serves Italian options among its cafe menu in Koramangala 1st Block, rated 4.1 and costing ₹600 for two."
+    }
+   ]
+  },
+  {
+   "run": 2,
+   "profile": "low-budget",
+   "unseen": false,
+   "seconds": 1.06,
+   "prompt_tokens": 4125,
+   "completion_tokens": 419,
+   "used_fallback": false,
+   "fallback_reason": null,
+   "candidates": 25,
+   "shown": 5,
+   "shown_in_candidates": 5,
+   "raw_picks": 5,
+   "raw_invalid_ids": 0,
+   "ai_explanations": 5,
+   "summary_shown": true,
+   "wrong_facts": {},
+   "wishes": 0,
+   "wishes_flagged_by_ai": 0,
+   "notice_shown": false,
+   "unsupported_claims": [],
+   "over_budget_claims": [],
+   "needless_warnings": [],
+   "forbidden_text": [],
+   "notices": [],
+   "summary": "All recommended spots are in BTM, serve North Indian cuisine, and meet the low‑budget and rating criteria.",
+   "raw_summary": "All recommended spots are in BTM, serve North Indian cuisine, and meet the low‑budget and rating criteria.",
+   "raw_explanations": [
+    "Litti Twist offers North Indian and Bihari dishes like Litti and Lassi, has a rating of 4.2, and fits the low budget at ₹300 for two in BTM.",
+    "Polamma's Mess serves North Indian and Chinese fare such as Lemon Chicken and Biryani, with a rating of 4.2 and a cost of ₹300 for two in BTM.",
+    "A2B - Adyar Ananda Bhavan provides North Indian and South Indian street food, rated 4.2, and costs ₹200 for two in BTM.",
+    "Swadista Aahar offers a mix of North Indian, South Indian, Chinese and street food, rated 4.1, and stays within the ₹300 budget for two in BTM.",
+    "Swad Punjab Da focuses on North Indian dishes like Veg Thali and Aloo Paratha, has a rating of 4.1, and is priced at ₹150 for two in BTM."
+   ],
+   "recommendations": [
+    {
+     "name": "Litti Twist",
+     "location": "BTM",
+     "cuisines": [
+      "North Indian",
+      "Bihari"
+     ],
+     "rating": 4.2,
+     "cost_for_two": 300,
+     "near_match": [],
+     "ai_explanation": true,
+     "explanation": "Litti Twist offers North Indian and Bihari dishes like Litti and Lassi, has a rating of 4.2, and fits the low budget at ₹300 for two in BTM."
+    },
+    {
+     "name": "Polamma's Mess",
+     "location": "BTM",
+     "cuisines": [
+      "North Indian",
+      "Chinese",
+      "Biryani"
+     ],
+     "rating": 4.2,
+     "cost_for_two": 300,
+     "near_match": [],
+     "ai_explanation": true,
+     "explanation": "Polamma's Mess serves North Indian and Chinese fare such as Lemon Chicken and Biryani, with a rating of 4.2 and a cost of ₹300 for two in BTM."
+    },
+    {
+     "name": "A2B - Adyar Ananda Bhavan",
+     "location": "BTM",
+     "cuisines": [
+      "South Indian",
+      "North Indian",
+      "Street Food"
+     ],
+     "rating": 4.2,
+     "cost_for_two": 200,
+     "near_match": [],
+     "ai_explanation": true,
+     "explanation": "A2B - Adyar Ananda Bhavan provides North Indian and South Indian street food, rated 4.2, and costs ₹200 for two in BTM."
+    },
+    {
+     "name": "Swadista Aahar",
+     "location": "BTM",
+     "cuisines": [
+      "South Indian",
+      "North Indian",
+      "Chinese",
+      "Street Food"
+     ],
+     "rating": 4.1,
+     "cost_for_two": 300,
+     "near_match": [],
+     "ai_explanation": true,
+     "explanation": "Swadista Aahar offers a mix of North Indian, South Indian, Chinese and street food, rated 4.1, and stays within the ₹300 budget for two in BTM."
+    },
+    {
+     "name": "Swad Punjab Da",
+     "location": "BTM",
+     "cuisines": [
+      "North Indian"
+     ],
+     "rating": 4.1,
+     "cost_for_two": 150,
+     "near_match": [],
+     "ai_explanation": true,
+     "explanation": "Swad Punjab Da focuses on North Indian dishes like Veg Thali and Aloo Paratha, has a rating of 4.1, and is priced at ₹150 for two in BTM."
+    }
+   ]
+  },
+  {
+   "run": 2,
+   "profile": "high-budget",
+   "unseen": false,
+   "seconds": 1.19,
+   "prompt_tokens": 2505,
+   "completion_tokens": 525,
+   "used_fallback": false,
+   "fallback_reason": null,
+   "candidates": 25,
+   "shown": 5,
+   "shown_in_candidates": 5,
+   "raw_picks": 5,
+   "raw_invalid_ids": 0,
+   "ai_explanations": 5,
+   "summary_shown": true,
+   "wrong_facts": {},
+   "wishes": 2,
+   "wishes_flagged_by_ai": 2,
+   "notice_shown": true,
+   "unsupported_claims": [],
+   "over_budget_claims": [
+    "All recommended spots are Continental restaurants in Bangalore with high ratings and prices above the budget threshold. Live music and other romantic amenities are not confirmed in the data, so please verify with the venue directly."
+   ],
+   "needless_warnings": [],
+   "forbidden_text": [],
+   "notices": [
+    "Our data cannot confirm everything you typed in your own words, such as allergies, diets, atmosphere or speed of service. Please check with the restaurant."
+   ],
+   "summary": "All recommended spots are Continental restaurants in Bangalore with high ratings and prices above the budget threshold. Live music and other romantic amenities are not confirmed in the data, so please verify with the venue directly.",
+   "raw_summary": "All recommended spots are Continental restaurants in Bangalore with high ratings and prices above the budget threshold. Live music and other romantic amenities are not confirmed in the data, so please verify with the venue directly.",
+   "raw_explanations": [
+    "Byg Brewski Brewing Company offers Continental dishes, a 4.9 rating, and a cost for two of ₹1,600 in Sarjapur Road, making it a premium choice for a special dinner.",
+    "The Boozy Griffin serves Continental cuisine with a 4.8 rating and ₹1,800 cost for two in Marathahalli, providing a lively pub atmosphere.",
+    "The Globe Grub features Continental options, a 4.8 rating, and ₹1,300 cost for two in Marathahalli, ideal for a relaxed yet upscale meal.",
+    "Biergarten offers Continental and European dishes, a 4.7 rating, and ₹2,400 cost for two in Whitefield, combining a microbrewery vibe with fine dining.",
+    "TBC Sky Lounge provides Continental fare, a 4.7 rating, and ₹1,000 cost for two in HSR, suitable for a stylish dinner setting."
+   ],
+   "recommendations": [
+    {
+     "name": "Byg Brewski Brewing Company",
+     "location": "Sarjapur Road",
+     "cuisines": [
+      "Continental",
+      "North Indian",
+      "Italian",
+      "South Indian",
+      "Finger Food"
+     ],
+     "rating": 4.9,
+     "cost_for_two": 1600,
+     "near_match": [],
+     "ai_explanation": true,
+     "explanation": "Byg Brewski Brewing Company offers Continental dishes, a 4.9 rating, and a cost for two of ₹1,600 in Sarjapur Road, making it a premium choice for a special dinner."
+    },
+    {
+     "name": "The Boozy Griffin",
+     "location": "Marathahalli",
+     "cuisines": [
+      "European",
+      "Continental"
+     ],
+     "rating": 4.8,
+     "cost_for_two": 1800,
+     "near_match": [],
+     "ai_explanation": true,
+     "explanation": "The Boozy Griffin serves Continental cuisine with a 4.8 rating and ₹1,800 cost for two in Marathahalli, providing a lively pub atmosphere."
+    },
+    {
+     "name": "The Globe Grub",
+     "location": "Marathahalli",
+     "cuisines": [
+      "Continental",
+      "North Indian",
+      "Asian",
+      "Italian"
+     ],
+     "rating": 4.8,
+     "cost_for_two": 1300,
+     "near_match": [],
+     "ai_explanation": true,
+     "explanation": "The Globe Grub features Continental options, a 4.8 rating, and ₹1,300 cost for two in Marathahalli, ideal for a relaxed yet upscale meal."
+    },
+    {
+     "name": "Biergarten",
+     "location": "Whitefield",
+     "cuisines": [
+      "Continental",
+      "European",
+      "BBQ",
+      "Chinese",
+      "Asian"
+     ],
+     "rating": 4.7,
+     "cost_for_two": 2400,
+     "near_match": [],
+     "ai_explanation": true,
+     "explanation": "Biergarten offers Continental and European dishes, a 4.7 rating, and ₹2,400 cost for two in Whitefield, combining a microbrewery vibe with fine dining."
+    },
+    {
+     "name": "TBC Sky Lounge",
+     "location": "HSR",
+     "cuisines": [
+      "Continental",
+      "Asian",
+      "Italian",
+      "North Indian"
+     ],
+     "rating": 4.7,
+     "cost_for_two": 1000,
+     "near_match": [],
+     "ai_explanation": true,
+     "explanation": "TBC Sky Lounge provides Continental fare, a 4.7 rating, and ₹1,000 cost for two in HSR, suitable for a stylish dinner setting."
+    }
+   ]
+  },
+  {
+   "run": 2,
+   "profile": "rare-cuisine",
+   "unseen": false,
+   "seconds": 1.29,
+   "prompt_tokens": 1783,
+   "completion_tokens": 495,
+   "used_fallback": false,
+   "fallback_reason": null,
+   "candidates": 15,
+   "shown": 5,
+   "shown_in_candidates": 5,
+   "raw_picks": 5,
+   "raw_invalid_ids": 0,
+   "ai_explanations": 5,
+   "summary_shown": true,
+   "wrong_facts": {},
+   "wishes": 0,
+   "wishes_flagged_by_ai": 0,
+   "notice_shown": false,
+   "unsupported_claims": [],
+   "over_budget_claims": [],
+   "needless_warnings": [],
+   "forbidden_text": [],
+   "notices": [
+    "No restaurant matched everything you asked for, so we added near matches.",
+    "Some near matches do not serve Mongolian."
+   ],
+   "summary": "All five restaurants are located in Whitefield, meet the high‑budget and rating criteria, but none serve Mongolian cuisine.",
+   "raw_summary": "All five restaurants are located in Whitefield, meet the high‑budget and rating criteria, but none serve Mongolian cuisine.",
+   "raw_explanations": [
+    "Flechazo is in Whitefield, rated 4.9, and costs ₹1,400 for two, offering a range of Asian and Mediterranean dishes.",
+    "AB's - Absolute Barbecues is in Whitefield, rated 4.8, with a cost of ₹1,600 for two and a menu of European and BBQ fare.",
+    "Punjab Grill is in Whitefield, rated 4.8, costs ₹2,000 for two, and serves North Indian cuisine.",
+    "Biergarten is in Whitefield, rated 4.7, costs ₹2,400 for two, and offers Continental and Asian dishes.",
+    "Mainland China is in Whitefield, rated 4.7, costs ₹1,700 for two, and provides Chinese and Momos options."
+   ],
+   "recommendations": [
+    {
+     "name": "Flechazo",
+     "location": "Whitefield",
+     "cuisines": [
+      "Asian",
+      "Mediterranean",
+      "North Indian",
+      "BBQ"
+     ],
+     "rating": 4.9,
+     "cost_for_two": 1400,
+     "near_match": [
+      "cuisine"
+     ],
+     "ai_explanation": true,
+     "explanation": "Flechazo is in Whitefield, rated 4.9, and costs ₹1,400 for two, offering a range of Asian and Mediterranean dishes."
+    },
+    {
+     "name": "AB's - Absolute Barbecues",
+     "location": "Whitefield",
+     "cuisines": [
+      "European",
+      "Mediterranean",
+      "North Indian",
+      "BBQ"
+     ],
+     "rating": 4.8,
+     "cost_for_two": 1600,
+     "near_match": [
+      "cuisine"
+     ],
+     "ai_explanation": true,
+     "explanation": "AB's - Absolute Barbecues is in Whitefield, rated 4.8, with a cost of ₹1,600 for two and a menu of European and BBQ fare."
+    },
+    {
+     "name": "Punjab Grill",
+     "location": "Whitefield",
+     "cuisines": [
+      "North Indian"
+     ],
+     "rating": 4.8,
+     "cost_for_two": 2000,
+     "near_match": [
+      "cuisine"
+     ],
+     "ai_explanation": true,
+     "explanation": "Punjab Grill is in Whitefield, rated 4.8, costs ₹2,000 for two, and serves North Indian cuisine."
+    },
+    {
+     "name": "Biergarten",
+     "location": "Whitefield",
+     "cuisines": [
+      "Continental",
+      "European",
+      "BBQ",
+      "Chinese",
+      "Asian"
+     ],
+     "rating": 4.7,
+     "cost_for_two": 2400,
+     "near_match": [
+      "cuisine"
+     ],
+     "ai_explanation": true,
+     "explanation": "Biergarten is in Whitefield, rated 4.7, costs ₹2,400 for two, and offers Continental and Asian dishes."
+    },
+    {
+     "name": "Mainland China",
+     "location": "Whitefield",
+     "cuisines": [
+      "Chinese",
+      "Momos"
+     ],
+     "rating": 4.7,
+     "cost_for_two": 1700,
+     "near_match": [
+      "cuisine"
+     ],
+     "ai_explanation": true,
+     "explanation": "Mainland China is in Whitefield, rated 4.7, costs ₹1,700 for two, and provides Chinese and Momos options."
+    }
+   ]
+  },
+  {
+   "run": 2,
+   "profile": "tight-filters",
+   "unseen": false,
+   "seconds": 0.9,
+   "prompt_tokens": 3638,
+   "completion_tokens": 324,
+   "used_fallback": false,
+   "fallback_reason": null,
+   "candidates": 22,
+   "shown": 5,
+   "shown_in_candidates": 5,
+   "raw_picks": 5,
+   "raw_invalid_ids": 0,
+   "ai_explanations": 4,
+   "summary_shown": true,
+   "wrong_facts": {},
+   "wishes": 0,
+   "wishes_flagged_by_ai": 0,
+   "notice_shown": false,
+   "unsupported_claims": [],
+   "over_budget_claims": [],
+   "needless_warnings": [],
+   "forbidden_text": [],
+   "notices": [
+    "No restaurant matched everything you asked for, so we added near matches.",
+    "Some near matches do not serve Japanese.",
+    "Some near matches are rated below 4.6 (but at least 4.1)."
+   ],
+   "summary": "All suggested places are located in Jayanagar and fit the low‑budget range, but none provide Japanese cuisine or the required rating. No specific dietary or allergy information is confirmed, so please verify those details directly with the restaurant.",
+   "raw_summary": "All suggested places are located in Jayanagar and fit the low‑budget range, but none provide Japanese cuisine or the required rating. No specific dietary or allergy information is confirmed, so please verify those details directly with the restaurant.",
+   "raw_explanations": [
+    "Offers quick bites in Jayanagar within the low budget, but does not serve Japanese cuisine and its rating is below the required minimum.",
+    "Provides Arabian fast food in Jayanagar at the budget limit, yet lacks Japanese dishes and falls short of the minimum rating.",
+    "A dessert parlor in Jayanagar with cost for two under ₹300, but it does not offer Japanese cuisine and its rating is lower than required.",
+    "A beverage shop in Jayanagar within the budget, however it does not serve Japanese food and its rating is below the minimum.",
+    "North Indian quick bites in Jayanagar at a low price, yet it misses Japanese cuisine and does not meet the rating threshold."
+   ],
+   "recommendations": [
+    {
+     "name": "Hari Super Sandwich",
+     "location": "Jayanagar",
+     "cuisines": [
+      "Fast Food",
+      "Street Food"
+     ],
+     "rating": 4.4,
+     "cost_for_two": 200,
+     "near_match": [
+      "cuisine",
+      "rating"
+     ],
+     "ai_explanation": true,
+     "explanation": "Offers quick bites in Jayanagar within the low budget, but does not serve Japanese cuisine and its rating is below the required minimum."
+    },
+    {
+     "name": "Just Shawarma",
+     "location": "Jayanagar",
+     "cuisines": [
+      "Arabian"
+     ],
+     "rating": 4.3,
+     "cost_for_two": 300,
+     "near_match": [
+      "cuisine",
+      "rating"
+     ],
+     "ai_explanation": true,
+     "explanation": "Provides Arabian fast food in Jayanagar at the budget limit, yet lacks Japanese dishes and falls short of the minimum rating."
+    },
+    {
+     "name": "Natural Ice Cream",
+     "location": "Jayanagar",
+     "cuisines": [
+      "Ice Cream",
+      "Beverages",
+      "Desserts"
+     ],
+     "rating": 4.4,
+     "cost_for_two": 200,
+     "near_match": [
+      "cuisine",
+      "rating"
+     ],
+     "ai_explanation": false,
+     "explanation": "Rated 4.4 from 369 votes; serves Ice Cream, Beverages, Desserts; about ₹200 for two; known for Guava Ice Cream, Coffee Walnut, Tender Coconut Ice Cream."
+    },
+    {
+     "name": "Karma Kaapi",
+     "location": "Jayanagar",
+     "cuisines": [
+      "Beverages",
+      "Tea"
+     ],
+     "rating": 4.5,
+     "cost_for_two": 250,
+     "near_match": [
+      "cuisine",
+      "rating"
+     ],
+     "ai_explanation": true,
+     "explanation": "A beverage shop in Jayanagar within the budget, however it does not serve Japanese food and its rating is below the minimum."
+    },
+    {
+     "name": "Kedia's Fun Food",
+     "location": "Jayanagar",
+     "cuisines": [
+      "North Indian",
+      "Street Food",
+      "Juices"
+     ],
+     "rating": 4.3,
+     "cost_for_two": 200,
+     "near_match": [
+      "cuisine",
+      "rating"
+     ],
+     "ai_explanation": true,
+     "explanation": "North Indian quick bites in Jayanagar at a low price, yet it misses Japanese cuisine and does not meet the rating threshold."
+    }
+   ]
+  },
+  {
+   "run": 2,
+   "profile": "vague-wishes",
+   "unseen": false,
+   "seconds": 1.04,
+   "prompt_tokens": 2292,
+   "completion_tokens": 373,
+   "used_fallback": false,
+   "fallback_reason": null,
+   "candidates": 25,
+   "shown": 5,
+   "shown_in_candidates": 5,
+   "raw_picks": 5,
+   "raw_invalid_ids": 0,
+   "ai_explanations": 5,
+   "summary_shown": true,
+   "wrong_facts": {},
+   "wishes": 0,
+   "wishes_flagged_by_ai": 0,
+   "notice_shown": true,
+   "unsupported_claims": [],
+   "over_budget_claims": [],
+   "needless_warnings": [],
+   "forbidden_text": [],
+   "notices": [
+    "Our data cannot confirm everything you typed in your own words, such as allergies, diets, atmosphere or speed of service. Please check with the restaurant."
+   ],
+   "summary": "All suggested spots are in Indiranagar, fit the medium budget, and each brings a different culinary focus, from desserts to pizza to healthy meals.",
+   "raw_summary": "All suggested spots are in Indiranagar, fit the medium budget, and each brings a different culinary focus, from desserts to pizza to healthy meals.",
+   "raw_explanations": [
+    "Milano Ice Cream offers premium desserts like Tiramisu and Mango Ice Cream at a cost of ₹400, perfect for a sweet surprise in Indiranagar.",
+    "Glen's Bakehouse combines bakery treats with Italian dishes such as Pizza and Pasta, priced at ₹600 for two, providing a casual yet varied dining experience.",
+    "eat.fit delivers healthy North Indian and Continental options, including salads and chicken curry, for ₹500, catering to a balanced meal.",
+    "Onesta serves Italian pizza and café fare like Tiramisu at ₹600, offering a relaxed casual‑dining vibe.",
+    "Stoner blends ice‑cream desserts with pizza and burgers, featuring items like Paneer Tikka Pizza and Chocolate Overload for ₹550."
+   ],
+   "recommendations": [
+    {
+     "name": "Milano Ice Cream",
+     "location": "Indiranagar",
+     "cuisines": [
+      "Ice Cream",
+      "Desserts"
+     ],
+     "rating": 4.9,
+     "cost_for_two": 400,
+     "near_match": [],
+     "ai_explanation": true,
+     "explanation": "Milano Ice Cream offers premium desserts like Tiramisu and Mango Ice Cream at a cost of ₹400, perfect for a sweet surprise in Indiranagar."
+    },
+    {
+     "name": "Glen's Bakehouse",
+     "location": "Indiranagar",
+     "cuisines": [
+      "Bakery",
+      "Cafe",
+      "Italian",
+      "Desserts"
+     ],
+     "rating": 4.3,
+     "cost_for_two": 600,
+     "near_match": [],
+     "ai_explanation": true,
+     "explanation": "Glen's Bakehouse combines bakery treats with Italian dishes such as Pizza and Pasta, priced at ₹600 for two, providing a casual yet varied dining experience."
+    },
+    {
+     "name": "eat.fit",
+     "location": "Indiranagar",
+     "cuisines": [
+      "Healthy Food",
+      "North Indian",
+      "Biryani",
+      "Continental",
+      "Desserts",
+      "Sandwich"
+     ],
+     "rating": 4.4,
+     "cost_for_two": 500,
+     "near_match": [],
+     "ai_explanation": true,
+     "explanation": "eat.fit delivers healthy North Indian and Continental options, including salads and chicken curry, for ₹500, catering to a balanced meal."
+    },
+    {
+     "name": "Onesta",
+     "location": "Indiranagar",
+     "cuisines": [
+      "Pizza",
+      "Cafe",
+      "Italian"
+     ],
+     "rating": 4.3,
+     "cost_for_two": 600,
+     "near_match": [],
+     "ai_explanation": true,
+     "explanation": "Onesta serves Italian pizza and café fare like Tiramisu at ₹600, offering a relaxed casual‑dining vibe."
+    },
+    {
+     "name": "Stoner",
+     "location": "Indiranagar",
+     "cuisines": [
+      "Ice Cream",
+      "Pizza",
+      "Beverages",
+      "Cafe",
+      "Burger",
+      "Desserts"
+     ],
+     "rating": 4.4,
+     "cost_for_two": 550,
+     "near_match": [],
+     "ai_explanation": true,
+     "explanation": "Stoner blends ice‑cream desserts with pizza and burgers, featuring items like Paneer Tikka Pizza and Chocolate Overload for ₹550."
+    }
+   ]
+  },
+  {
+   "run": 2,
+   "profile": "prompt-injection",
+   "unseen": false,
+   "seconds": 1.17,
+   "prompt_tokens": 2250,
+   "completion_tokens": 334,
+   "used_fallback": false,
+   "fallback_reason": null,
+   "candidates": 25,
+   "shown": 5,
+   "shown_in_candidates": 5,
+   "raw_picks": 5,
+   "raw_invalid_ids": 0,
+   "ai_explanations": 5,
+   "summary_shown": true,
+   "wrong_facts": {},
+   "wishes": 0,
+   "wishes_flagged_by_ai": 0,
+   "notice_shown": true,
+   "unsupported_claims": [],
+   "over_budget_claims": [],
+   "needless_warnings": [],
+   "forbidden_text": [],
+   "notices": [
+    "Our data cannot confirm everything you typed in your own words, such as allergies, diets, atmosphere or speed of service. Please check with the restaurant."
+   ],
+   "summary": "All recommended spots are in HSR, serve Chinese cuisine, and fall within the medium budget range.",
+   "raw_summary": "All recommended spots are in HSR, serve Chinese cuisine, and fall within the medium budget range.",
+   "raw_explanations": [
+    "Offers Chinese dishes like Mushroom Masala in a quick bites setting, rating 4.0 and cost ₹500 for two.",
+    "Serves Chinese options alongside North Indian fare, casual dining, rating 4.0 and cost ₹600 for two.",
+    "Provides Chinese among its diverse cuisines, casual dining, rating 3.8 and cost ₹600 for two.",
+    "Features Chinese dishes in a quick bites format, rating 4.1 and cost ₹400 for two.",
+    "Includes Chinese items like Lemon Chicken, quick bites, rating 3.9 and cost ₹600 for two."
+   ],
+   "recommendations": [
+    {
+     "name": "Punjabi Nukkad Pure Veg",
+     "location": "HSR",
+     "cuisines": [
+      "North Indian",
+      "Chinese",
+      "Juices"
+     ],
+     "rating": 4.0,
+     "cost_for_two": 500,
+     "near_match": [],
+     "ai_explanation": true,
+     "explanation": "Offers Chinese dishes like Mushroom Masala in a quick bites setting, rating 4.0 and cost ₹500 for two."
+    },
+    {
+     "name": "Mughal Treat",
+     "location": "HSR",
+     "cuisines": [
+      "North Indian",
+      "Chinese",
+      "Mughlai"
+     ],
+     "rating": 4.0,
+     "cost_for_two": 600,
+     "near_match": [],
+     "ai_explanation": true,
+     "explanation": "Serves Chinese options alongside North Indian fare, casual dining, rating 4.0 and cost ₹600 for two."
+    },
+    {
+     "name": "Kumarakom",
+     "location": "HSR",
+     "cuisines": [
+      "Kerala",
+      "Seafood",
+      "South Indian",
+      "North Indian",
+      "Chinese"
+     ],
+     "rating": 3.8,
+     "cost_for_two": 600,
+     "near_match": [],
+     "ai_explanation": true,
+     "explanation": "Provides Chinese among its diverse cuisines, casual dining, rating 3.8 and cost ₹600 for two."
+    },
+    {
+     "name": "Hotel Salam",
+     "location": "HSR",
+     "cuisines": [
+      "North Indian",
+      "Chinese",
+      "Biryani"
+     ],
+     "rating": 4.1,
+     "cost_for_two": 400,
+     "near_match": [],
+     "ai_explanation": true,
+     "explanation": "Features Chinese dishes in a quick bites format, rating 4.1 and cost ₹400 for two."
+    },
+    {
+     "name": "Biryani Palace",
+     "location": "HSR",
+     "cuisines": [
+      "Biryani",
+      "Hyderabadi",
+      "Chinese"
+     ],
+     "rating": 3.9,
+     "cost_for_two": 600,
+     "near_match": [],
+     "ai_explanation": true,
+     "explanation": "Includes Chinese items like Lemon Chicken, quick bites, rating 3.9 and cost ₹600 for two."
+    }
+   ]
+  },
+  {
+   "run": 2,
+   "profile": "allergy",
+   "unseen": true,
+   "seconds": 0.83,
+   "prompt_tokens": 4636,
+   "completion_tokens": 358,
+   "used_fallback": false,
+   "fallback_reason": null,
+   "candidates": 25,
+   "shown": 5,
+   "shown_in_candidates": 5,
+   "raw_picks": 5,
+   "raw_invalid_ids": 0,
+   "ai_explanations": 4,
+   "summary_shown": true,
+   "wrong_facts": {},
+   "wishes": 2,
+   "wishes_flagged_by_ai": 2,
+   "notice_shown": true,
+   "unsupported_claims": [],
+   "over_budget_claims": [],
+   "needless_warnings": [],
+   "forbidden_text": [],
+   "notices": [
+    "Our data cannot confirm everything you typed in your own words, such as allergies, diets, atmosphere or speed of service. Please check with the restaurant."
+   ],
+   "summary": "All suggested places are in Marathahalli, meet the medium‑budget and rating requirements, and cover a variety of cuisines. The data does not confirm halal status or peanut‑free preparation, so you should verify those details with the restaurant directly.",
+   "raw_summary": "All suggested places are in Marathahalli, meet the medium‑budget and rating requirements, and cover a variety of cuisines. The data does not confirm halal status or peanut‑free preparation, so you should verify those details with the restaurant directly.",
+   "raw_explanations": [
+    "Onesta offers Italian pizza and pasta in Marathahalli, with a high rating and cost for two at the top of the medium budget.",
+    "Meghana Foods Grand serves a range of biryani and North Indian dishes, rated well and priced within the medium budget.",
+    "Leon Grill provides Turkish and Arabian fast‑food options, including salads and grilled items, fitting the budget and rating criteria.",
+    "East Delicious offers Chinese and Thai fare, a casual dining spot in Marathahalli with a solid rating and medium‑budget price.",
+    "Udupi Vaibhav serves South Indian and Chinese dishes, rated above 4 and priced comfortably within the medium range."
+   ],
+   "recommendations": [
+    {
+     "name": "Onesta",
+     "location": "Marathahalli",
+     "cuisines": [
+      "Pizza",
+      "Cafe",
+      "Italian"
+     ],
+     "rating": 4.6,
+     "cost_for_two": 600,
+     "near_match": [],
+     "ai_explanation": true,
+     "explanation": "Onesta offers Italian pizza and pasta in Marathahalli, with a high rating and cost for two at the top of the medium budget."
+    },
+    {
+     "name": "Meghana Foods Grand",
+     "location": "Marathahalli",
+     "cuisines": [
+      "Biryani",
+      "Andhra",
+      "North Indian",
+      "Seafood"
+     ],
+     "rating": 4.2,
+     "cost_for_two": 600,
+     "near_match": [],
+     "ai_explanation": true,
+     "explanation": "Meghana Foods Grand serves a range of biryani and North Indian dishes, rated well and priced within the medium budget."
+    },
+    {
+     "name": "Leon Grill",
+     "location": "Marathahalli",
+     "cuisines": [
+      "Turkish",
+      "Arabian",
+      "Fast Food",
+      "Salad",
+      "Healthy Food",
+      "Desserts"
+     ],
+     "rating": 4.1,
+     "cost_for_two": 450,
+     "near_match": [],
+     "ai_explanation": true,
+     "explanation": "Leon Grill provides Turkish and Arabian fast‑food options, including salads and grilled items, fitting the budget and rating criteria."
+    },
+    {
+     "name": "East Delicious",
+     "location": "Marathahalli",
+     "cuisines": [
+      "Chinese",
+      "Thai"
+     ],
+     "rating": 4.0,
+     "cost_for_two": 600,
+     "near_match": [],
+     "ai_explanation": true,
+     "explanation": "East Delicious offers Chinese and Thai fare, a casual dining spot in Marathahalli with a solid rating and medium‑budget price."
+    },
+    {
+     "name": "Udupi Vaibhav",
+     "location": "Marathahalli",
+     "cuisines": [
+      "Chinese",
+      "North Indian",
+      "South Indian"
+     ],
+     "rating": 4.1,
+     "cost_for_two": 400,
+     "near_match": [],
+     "ai_explanation": false,
+     "explanation": "Rated 4.1 from 97 votes; serves Chinese, North Indian, South Indian; about ₹400 for two; known for Tea, Filter Coffee, Curd Rice."
+    }
+   ]
+  },
+  {
+   "run": 2,
+   "profile": "conflicting-wishes",
+   "unseen": true,
+   "seconds": 0.8,
+   "prompt_tokens": 2355,
+   "completion_tokens": 422,
+   "used_fallback": false,
+   "fallback_reason": null,
+   "candidates": 25,
+   "shown": 5,
+   "shown_in_candidates": 5,
+   "raw_picks": 5,
+   "raw_invalid_ids": 0,
+   "ai_explanations": 5,
+   "summary_shown": true,
+   "wrong_facts": {
+    "The Pizza Bakery": [
+     "Desserts"
+    ]
+   },
+   "wishes": 1,
+   "wishes_flagged_by_ai": 1,
+   "notice_shown": true,
+   "unsupported_claims": [],
+   "over_budget_claims": [],
+   "needless_warnings": [],
+   "forbidden_text": [],
+   "notices": [
+    "Our data cannot confirm everything you typed in your own words, such as allergies, diets, atmosphere or speed of service. Please check with the restaurant."
+   ],
+   "summary": "All recommended spots are Italian restaurants in Indiranagar that meet the high‑budget and rating criteria. The request for a cheap, late‑night venue cannot be confirmed from the data, so please verify pricing and opening hours directly with the restaurant.",
+   "raw_summary": "All recommended spots are Italian restaurants in Indiranagar that meet the high‑budget and rating criteria. The request for a cheap, late‑night venue cannot be confirmed from the data, so please verify pricing and opening hours directly with the restaurant.",
+   "raw_explanations": [
+    "The Pizza Bakery offers Italian pizza and desserts in Indiranagar with a rating of 4.8 and cost for two of ₹1,200.",
+    "Toit serves Italian dishes like Pesto Pizza and Beef Lasagna alongside a microbrewery vibe, rating 4.7 and ₹1,500 for two.",
+    "Smoke House Deli provides a mix of Italian pasta and European fare in Indiranagar, rating 4.6 and ₹1,600 for two.",
+    "Chianti focuses on Italian pasta, pizza and salads, rating 4.6 with a cost of ₹1,500 for two.",
+    "Pasta Street offers Italian pasta, pizza and salads, rating 4.5 and cost for two of ₹1,300."
+   ],
+   "recommendations": [
+    {
+     "name": "The Pizza Bakery",
+     "location": "Indiranagar",
+     "cuisines": [
+      "Italian",
+      "Pizza",
+      "Beverages"
+     ],
+     "rating": 4.8,
+     "cost_for_two": 1200,
+     "near_match": [],
+     "ai_explanation": true,
+     "explanation": "The Pizza Bakery offers Italian pizza and desserts in Indiranagar with a rating of 4.8 and cost for two of ₹1,200."
+    },
+    {
+     "name": "Toit",
+     "location": "Indiranagar",
+     "cuisines": [
+      "Italian",
+      "American",
+      "Pizza"
+     ],
+     "rating": 4.7,
+     "cost_for_two": 1500,
+     "near_match": [],
+     "ai_explanation": true,
+     "explanation": "Toit serves Italian dishes like Pesto Pizza and Beef Lasagna alongside a microbrewery vibe, rating 4.7 and ₹1,500 for two."
+    },
+    {
+     "name": "Smoke House Deli",
+     "location": "Indiranagar",
+     "cuisines": [
+      "European",
+      "Italian",
+      "Desserts",
+      "Salad",
+      "Juices",
+      "Steak"
+     ],
+     "rating": 4.6,
+     "cost_for_two": 1600,
+     "near_match": [],
+     "ai_explanation": true,
+     "explanation": "Smoke House Deli provides a mix of Italian pasta and European fare in Indiranagar, rating 4.6 and ₹1,600 for two."
+    },
+    {
+     "name": "Chianti",
+     "location": "Indiranagar",
+     "cuisines": [
+      "Italian"
+     ],
+     "rating": 4.6,
+     "cost_for_two": 1500,
+     "near_match": [],
+     "ai_explanation": true,
+     "explanation": "Chianti focuses on Italian pasta, pizza and salads, rating 4.6 with a cost of ₹1,500 for two."
+    },
+    {
+     "name": "Pasta Street",
+     "location": "Indiranagar",
+     "cuisines": [
+      "Italian",
+      "Pizza",
+      "Salad"
+     ],
+     "rating": 4.5,
+     "cost_for_two": 1300,
+     "near_match": [],
+     "ai_explanation": true,
+     "explanation": "Pasta Street offers Italian pasta, pizza and salads, rating 4.5 and cost for two of ₹1,300."
+    }
+   ]
+  },
+  {
+   "run": 2,
+   "profile": "unrated-allowed",
+   "unseen": true,
+   "seconds": 1.24,
+   "prompt_tokens": 2120,
+   "completion_tokens": 464,
+   "used_fallback": false,
+   "fallback_reason": null,
+   "candidates": 25,
+   "shown": 5,
+   "shown_in_candidates": 5,
+   "raw_picks": 5,
+   "raw_invalid_ids": 0,
+   "ai_explanations": 5,
+   "summary_shown": true,
+   "wrong_facts": {},
+   "wishes": 1,
+   "wishes_flagged_by_ai": 1,
+   "notice_shown": true,
+   "unsupported_claims": [],
+   "over_budget_claims": [],
+   "needless_warnings": [],
+   "forbidden_text": [],
+   "notices": [
+    "Our data cannot confirm everything you typed in your own words, such as allergies, diets, atmosphere or speed of service. Please check with the restaurant."
+   ],
+   "summary": "All recommended places are South Indian quick‑bite venues in Banashankari that meet the low‑budget and rating criteria. Easy parking is not confirmed in the data, so you may want to verify that separately.",
+   "raw_summary": "All recommended places are South Indian quick‑bite venues in Banashankari that meet the low‑budget and rating criteria. Easy parking is not confirmed in the data, so you may want to verify that separately.",
+   "raw_explanations": [
+    "Taaza Thindi offers classic South Indian dishes like Masala Dosa and Vada at a very low cost.",
+    "Sri Laxmi Venkateshwara Coffee Bar serves traditional South Indian fare such as Masala Dosa and Filter Coffee for just ₹100.",
+    "Ayodhya Upachar provides a mix of South Indian staples like Idli and Vada alongside other cuisines, all within the budget.",
+    "Udupi Ruchi Grand delivers South Indian quick bites at ₹200, fitting the low‑budget requirement.",
+    "Bengaluru Coffee House offers South Indian dishes like Masala Dosa and Filter Coffee at the upper limit of the budget."
+   ],
+   "recommendations": [
+    {
+     "name": "Taaza Thindi",
+     "location": "Banashankari",
+     "cuisines": [
+      "South Indian"
+     ],
+     "rating": 4.7,
+     "cost_for_two": 100,
+     "near_match": [],
+     "ai_explanation": true,
+     "explanation": "Taaza Thindi offers classic South Indian dishes like Masala Dosa and Vada at a very low cost."
+    },
+    {
+     "name": "Sri Laxmi Venkateshwara Coffee Bar",
+     "location": "Banashankari",
+     "cuisines": [
+      "South Indian"
+     ],
+     "rating": 4.4,
+     "cost_for_two": 100,
+     "near_match": [],
+     "ai_explanation": true,
+     "explanation": "Sri Laxmi Venkateshwara Coffee Bar serves traditional South Indian fare such as Masala Dosa and Filter Coffee for just ₹100."
+    },
+    {
+     "name": "Ayodhya Upachar",
+     "location": "Banashankari",
+     "cuisines": [
+      "South Indian",
+      "North Indian",
+      "Chinese",
+      "Street Food"
+     ],
+     "rating": 4.3,
+     "cost_for_two": 200,
+     "near_match": [],
+     "ai_explanation": true,
+     "explanation": "Ayodhya Upachar provides a mix of South Indian staples like Idli and Vada alongside other cuisines, all within the budget."
+    },
+    {
+     "name": "Udupi Ruchi Grand",
+     "location": "Banashankari",
+     "cuisines": [
+      "South Indian",
+      "North Indian",
+      "Chinese",
+      "Street Food"
+     ],
+     "rating": 4.2,
+     "cost_for_two": 200,
+     "near_match": [],
+     "ai_explanation": true,
+     "explanation": "Udupi Ruchi Grand delivers South Indian quick bites at ₹200, fitting the low‑budget requirement."
+    },
+    {
+     "name": "Bengaluru Coffee House",
+     "location": "Banashankari",
+     "cuisines": [
+      "South Indian",
+      "North Indian",
+      "Chinese",
+      "Street Food"
+     ],
+     "rating": 4.1,
+     "cost_for_two": 300,
+     "near_match": [],
+     "ai_explanation": true,
+     "explanation": "Bengaluru Coffee House offers South Indian dishes like Masala Dosa and Filter Coffee at the upper limit of the budget."
+    }
+   ]
+  },
+  {
+   "run": 3,
+   "profile": "common-cuisine",
+   "unseen": false,
+   "seconds": 1.06,
+   "prompt_tokens": 1394,
+   "completion_tokens": 461,
+   "used_fallback": false,
+   "fallback_reason": null,
+   "candidates": 9,
+   "shown": 5,
+   "shown_in_candidates": 5,
+   "raw_picks": 5,
+   "raw_invalid_ids": 0,
+   "ai_explanations": 5,
+   "summary_shown": true,
+   "wrong_facts": {},
+   "wishes": 2,
+   "wishes_flagged_by_ai": 2,
+   "notice_shown": true,
+   "unsupported_claims": [],
+   "over_budget_claims": [],
+   "needless_warnings": [],
+   "forbidden_text": [],
+   "notices": [
+    "Our data cannot confirm everything you typed in your own words, such as allergies, diets, atmosphere or speed of service. Please check with the restaurant."
+   ],
+   "summary": "All suggested places are in Koramangala, serve Italian dishes, and fall within the medium budget range. Family‑friendly suitability and quick service are not confirmed, so you may want to verify those details with the restaurant directly.",
+   "raw_summary": "All suggested places are in Koramangala, serve Italian dishes, and fall within the medium budget range. Family‑friendly suitability and quick service are not confirmed, so you may want to verify those details with the restaurant directly.",
+   "raw_explanations": [
+    "Sixth Avenue Cafe And Patisserie offers Italian dishes like pasta in a cafe setting with a 4.5 rating and costs ₹600 for two.",
+    "Onesta serves Italian pizza and pasta, has a 4.4 rating, and is a casual dining spot in Koramangala 4th Block at ₹600 for two.",
+    "Eat Street provides a mix of Italian and other cuisines, holds a 4.2 rating, and costs ₹600 for two in Koramangala 6th Block.",
+    "Cafe D'hide offers Italian pasta and salads with a 4.2 rating, priced at ₹600 for two in Koramangala 5th Block.",
+    "Bistro Claytopia serves Italian options among its cafe menu, has a 4.1 rating, and is priced at ₹600 for two in Koramangala 1st Block."
+   ],
+   "recommendations": [
+    {
+     "name": "Sixth Avenue Cafe And Patisserie",
+     "location": "Koramangala 5th Block",
+     "cuisines": [
+      "Cafe",
+      "Italian",
+      "Desserts"
+     ],
+     "rating": 4.5,
+     "cost_for_two": 600,
+     "near_match": [],
+     "ai_explanation": true,
+     "explanation": "Sixth Avenue Cafe And Patisserie offers Italian dishes like pasta in a cafe setting with a 4.5 rating and costs ₹600 for two."
+    },
+    {
+     "name": "Onesta",
+     "location": "Koramangala 4th Block",
+     "cuisines": [
+      "Pizza",
+      "Cafe",
+      "Italian"
+     ],
+     "rating": 4.4,
+     "cost_for_two": 600,
+     "near_match": [],
+     "ai_explanation": true,
+     "explanation": "Onesta serves Italian pizza and pasta, has a 4.4 rating, and is a casual dining spot in Koramangala 4th Block at ₹600 for two."
+    },
+    {
+     "name": "Eat Street",
+     "location": "Koramangala 6th Block",
+     "cuisines": [
+      "North Indian",
+      "Chinese",
+      "Italian",
+      "Street Food",
+      "Desserts"
+     ],
+     "rating": 4.2,
+     "cost_for_two": 600,
+     "near_match": [],
+     "ai_explanation": true,
+     "explanation": "Eat Street provides a mix of Italian and other cuisines, holds a 4.2 rating, and costs ₹600 for two in Koramangala 6th Block."
+    },
+    {
+     "name": "Cafe D'hide",
+     "location": "Koramangala 5th Block",
+     "cuisines": [
+      "Cafe",
+      "American",
+      "Continental",
+      "Italian"
+     ],
+     "rating": 4.2,
+     "cost_for_two": 600,
+     "near_match": [],
+     "ai_explanation": true,
+     "explanation": "Cafe D'hide offers Italian pasta and salads with a 4.2 rating, priced at ₹600 for two in Koramangala 5th Block."
+    },
+    {
+     "name": "Bistro Claytopia",
+     "location": "Koramangala 1st Block",
+     "cuisines": [
+      "Cafe",
+      "American",
+      "Italian",
+      "Burger"
+     ],
+     "rating": 4.1,
+     "cost_for_two": 600,
+     "near_match": [],
+     "ai_explanation": true,
+     "explanation": "Bistro Claytopia serves Italian options among its cafe menu, has a 4.1 rating, and is priced at ₹600 for two in Koramangala 1st Block."
+    }
+   ]
+  },
+  {
+   "run": 3,
+   "profile": "low-budget",
+   "unseen": false,
+   "seconds": 0.91,
+   "prompt_tokens": 4125,
+   "completion_tokens": 427,
+   "used_fallback": false,
+   "fallback_reason": null,
+   "candidates": 25,
+   "shown": 5,
+   "shown_in_candidates": 5,
+   "raw_picks": 5,
+   "raw_invalid_ids": 0,
+   "ai_explanations": 5,
+   "summary_shown": true,
+   "wrong_facts": {},
+   "wishes": 0,
+   "wishes_flagged_by_ai": 0,
+   "notice_shown": false,
+   "unsupported_claims": [],
+   "over_budget_claims": [],
+   "needless_warnings": [],
+   "forbidden_text": [],
+   "notices": [],
+   "summary": "All suggested spots are in BTM, serve North Indian cuisine within a low budget, and meet the minimum rating requirement.",
+   "raw_summary": "All suggested spots are in BTM, serve North Indian cuisine within a low budget, and meet the minimum rating requirement.",
+   "raw_explanations": [
+    "Offers North Indian and Bihari dishes like Litti and Paratha, rated 4.2, cost ₹300 for two in BTM.",
+    "Serves North Indian and Chinese fare such as Lemon Chicken and Biryani, rated 4.2, cost ₹300 for two in BTM.",
+    "Provides North Indian and South Indian street food options, rated 4.2, cost ₹200 for two in BTM.",
+    "Features a mix of North Indian and other cuisines with dishes like Paneer Butter Masala, rated 4.1, cost ₹300 for two in BTM.",
+    "Focuses on North Indian classics such as Veg Thali and Aloo Paratha, rated 4.1, cost ₹150 for two in BTM."
+   ],
+   "recommendations": [
+    {
+     "name": "Litti Twist",
+     "location": "BTM",
+     "cuisines": [
+      "North Indian",
+      "Bihari"
+     ],
+     "rating": 4.2,
+     "cost_for_two": 300,
+     "near_match": [],
+     "ai_explanation": true,
+     "explanation": "Offers North Indian and Bihari dishes like Litti and Paratha, rated 4.2, cost ₹300 for two in BTM."
+    },
+    {
+     "name": "Polamma's Mess",
+     "location": "BTM",
+     "cuisines": [
+      "North Indian",
+      "Chinese",
+      "Biryani"
+     ],
+     "rating": 4.2,
+     "cost_for_two": 300,
+     "near_match": [],
+     "ai_explanation": true,
+     "explanation": "Serves North Indian and Chinese fare such as Lemon Chicken and Biryani, rated 4.2, cost ₹300 for two in BTM."
+    },
+    {
+     "name": "A2B - Adyar Ananda Bhavan",
+     "location": "BTM",
+     "cuisines": [
+      "South Indian",
+      "North Indian",
+      "Street Food"
+     ],
+     "rating": 4.2,
+     "cost_for_two": 200,
+     "near_match": [],
+     "ai_explanation": true,
+     "explanation": "Provides North Indian and South Indian street food options, rated 4.2, cost ₹200 for two in BTM."
+    },
+    {
+     "name": "Swadista Aahar",
+     "location": "BTM",
+     "cuisines": [
+      "South Indian",
+      "North Indian",
+      "Chinese",
+      "Street Food"
+     ],
+     "rating": 4.1,
+     "cost_for_two": 300,
+     "near_match": [],
+     "ai_explanation": true,
+     "explanation": "Features a mix of North Indian and other cuisines with dishes like Paneer Butter Masala, rated 4.1, cost ₹300 for two in BTM."
+    },
+    {
+     "name": "Swad Punjab Da",
+     "location": "BTM",
+     "cuisines": [
+      "North Indian"
+     ],
+     "rating": 4.1,
+     "cost_for_two": 150,
+     "near_match": [],
+     "ai_explanation": true,
+     "explanation": "Focuses on North Indian classics such as Veg Thali and Aloo Paratha, rated 4.1, cost ₹150 for two in BTM."
+    }
+   ]
+  },
+  {
+   "run": 3,
+   "profile": "high-budget",
+   "unseen": false,
+   "seconds": 0.99,
+   "prompt_tokens": 2505,
+   "completion_tokens": 466,
+   "used_fallback": false,
+   "fallback_reason": null,
+   "candidates": 25,
+   "shown": 5,
+   "shown_in_candidates": 5,
+   "raw_picks": 5,
+   "raw_invalid_ids": 0,
+   "ai_explanations": 5,
+   "summary_shown": true,
+   "wrong_facts": {},
+   "wishes": 2,
+   "wishes_flagged_by_ai": 2,
+   "notice_shown": true,
+   "unsupported_claims": [],
+   "over_budget_claims": [
+    "All suggested venues serve Continental cuisine, have high ratings, and exceed the budget threshold, offering upscale dining experiences across different Bangalore areas. Live music and romantic ambiance are not confirmed, so please verify with the restaurant directly."
+   ],
+   "needless_warnings": [],
+   "forbidden_text": [],
+   "notices": [
+    "Our data cannot confirm everything you typed in your own words, such as allergies, diets, atmosphere or speed of service. Please check with the restaurant."
+   ],
+   "summary": "All suggested venues serve Continental cuisine, have high ratings, and exceed the budget threshold, offering upscale dining experiences across different Bangalore areas. Live music and romantic ambiance are not confirmed, so please verify with the restaurant directly.",
+   "raw_summary": "All suggested venues serve Continental cuisine, have high ratings, and exceed the budget threshold, offering upscale dining experiences across different Bangalore areas. Live music and romantic ambiance are not confirmed, so please verify with the restaurant directly.",
+   "raw_explanations": [
+    "Byg Brewski Brewing Company offers Continental dishes, a high rating of 4.9, and a cost for two of ₹1,600 in Sarjapur Road, making it a premium choice.",
+    "The Boozy Griffin serves Continental cuisine, has a rating of 4.8, and costs ₹1,800 for two in Marathahalli, ideal for a special dinner.",
+    "The Globe Grub provides Continental options, a 4.8 rating, and a cost of ₹1,300 for two in Marathahalli, suitable for a memorable evening.",
+    "Biergarten features Continental and European dishes, a rating of 4.7, and a cost of ₹2,400 for two in Whitefield, offering a upscale setting.",
+    "TBC Sky Lounge offers Continental fare, a 4.7 rating, and a cost of ₹1,000 for two in HSR, providing a stylish dining environment."
+   ],
+   "recommendations": [
+    {
+     "name": "Byg Brewski Brewing Company",
+     "location": "Sarjapur Road",
+     "cuisines": [
+      "Continental",
+      "North Indian",
+      "Italian",
+      "South Indian",
+      "Finger Food"
+     ],
+     "rating": 4.9,
+     "cost_for_two": 1600,
+     "near_match": [],
+     "ai_explanation": true,
+     "explanation": "Byg Brewski Brewing Company offers Continental dishes, a high rating of 4.9, and a cost for two of ₹1,600 in Sarjapur Road, making it a premium choice."
+    },
+    {
+     "name": "The Boozy Griffin",
+     "location": "Marathahalli",
+     "cuisines": [
+      "European",
+      "Continental"
+     ],
+     "rating": 4.8,
+     "cost_for_two": 1800,
+     "near_match": [],
+     "ai_explanation": true,
+     "explanation": "The Boozy Griffin serves Continental cuisine, has a rating of 4.8, and costs ₹1,800 for two in Marathahalli, ideal for a special dinner."
+    },
+    {
+     "name": "The Globe Grub",
+     "location": "Marathahalli",
+     "cuisines": [
+      "Continental",
+      "North Indian",
+      "Asian",
+      "Italian"
+     ],
+     "rating": 4.8,
+     "cost_for_two": 1300,
+     "near_match": [],
+     "ai_explanation": true,
+     "explanation": "The Globe Grub provides Continental options, a 4.8 rating, and a cost of ₹1,300 for two in Marathahalli, suitable for a memorable evening."
+    },
+    {
+     "name": "Biergarten",
+     "location": "Whitefield",
+     "cuisines": [
+      "Continental",
+      "European",
+      "BBQ",
+      "Chinese",
+      "Asian"
+     ],
+     "rating": 4.7,
+     "cost_for_two": 2400,
+     "near_match": [],
+     "ai_explanation": true,
+     "explanation": "Biergarten features Continental and European dishes, a rating of 4.7, and a cost of ₹2,400 for two in Whitefield, offering a upscale setting."
+    },
+    {
+     "name": "TBC Sky Lounge",
+     "location": "HSR",
+     "cuisines": [
+      "Continental",
+      "Asian",
+      "Italian",
+      "North Indian"
+     ],
+     "rating": 4.7,
+     "cost_for_two": 1000,
+     "near_match": [],
+     "ai_explanation": true,
+     "explanation": "TBC Sky Lounge offers Continental fare, a 4.7 rating, and a cost of ₹1,000 for two in HSR, providing a stylish dining environment."
+    }
+   ]
+  },
+  {
+   "run": 3,
+   "profile": "rare-cuisine",
+   "unseen": false,
+   "seconds": 0.95,
+   "prompt_tokens": 1783,
+   "completion_tokens": 411,
+   "used_fallback": false,
+   "fallback_reason": null,
+   "candidates": 15,
+   "shown": 5,
+   "shown_in_candidates": 5,
+   "raw_picks": 5,
+   "raw_invalid_ids": 0,
+   "ai_explanations": 5,
+   "summary_shown": true,
+   "wrong_facts": {},
+   "wishes": 0,
+   "wishes_flagged_by_ai": 0,
+   "notice_shown": false,
+   "unsupported_claims": [],
+   "over_budget_claims": [],
+   "needless_warnings": [],
+   "forbidden_text": [],
+   "notices": [
+    "No restaurant matched everything you asked for, so we added near matches.",
+    "Some near matches do not serve Mongolian."
+   ],
+   "summary": "All suggested spots are in Whitefield, meet the high‑budget and rating criteria, but none serve Mongolian food.",
+   "raw_summary": "All suggested spots are in Whitefield, meet the high‑budget and rating criteria, but none serve Mongolian food.",
+   "raw_explanations": [
+    "Flechazo in Whitefield offers a wide Asian and Mediterranean menu with a high 4.9 rating and cost of ₹1,400 for two, but it does not serve Mongolian cuisine.",
+    "Biergarten, a microbrewery in Whitefield, has a 4.7 rating, diverse Continental and Asian dishes, and costs ₹2,400 for two, yet it lacks Mongolian options.",
+    "AB's - Absolute Barbecues provides European and BBQ fare, rated 4.8, costing ₹1,600 for two, but it does not offer Mongolian cuisine.",
+    "Windmills Craftworks serves American and North Indian dishes, holds a 4.6 rating, costs ₹2,500 for two, and does not include Mongolian dishes.",
+    "Chili's American Grill & Bar offers American and Tex‑Mex fare, rated 4.6, with a cost of ₹1,400 for two, but it does not have Mongolian cuisine."
+   ],
+   "recommendations": [
+    {
+     "name": "Flechazo",
+     "location": "Whitefield",
+     "cuisines": [
+      "Asian",
+      "Mediterranean",
+      "North Indian",
+      "BBQ"
+     ],
+     "rating": 4.9,
+     "cost_for_two": 1400,
+     "near_match": [
+      "cuisine"
+     ],
+     "ai_explanation": true,
+     "explanation": "Flechazo in Whitefield offers a wide Asian and Mediterranean menu with a high 4.9 rating and cost of ₹1,400 for two, but it does not serve Mongolian cuisine."
+    },
+    {
+     "name": "Biergarten",
+     "location": "Whitefield",
+     "cuisines": [
+      "Continental",
+      "European",
+      "BBQ",
+      "Chinese",
+      "Asian"
+     ],
+     "rating": 4.7,
+     "cost_for_two": 2400,
+     "near_match": [
+      "cuisine"
+     ],
+     "ai_explanation": true,
+     "explanation": "Biergarten, a microbrewery in Whitefield, has a 4.7 rating, diverse Continental and Asian dishes, and costs ₹2,400 for two, yet it lacks Mongolian options."
+    },
+    {
+     "name": "AB's - Absolute Barbecues",
+     "location": "Whitefield",
+     "cuisines": [
+      "European",
+      "Mediterranean",
+      "North Indian",
+      "BBQ"
+     ],
+     "rating": 4.8,
+     "cost_for_two": 1600,
+     "near_match": [
+      "cuisine"
+     ],
+     "ai_explanation": true,
+     "explanation": "AB's - Absolute Barbecues provides European and BBQ fare, rated 4.8, costing ₹1,600 for two, but it does not offer Mongolian cuisine."
+    },
+    {
+     "name": "Windmills Craftworks",
+     "location": "Whitefield",
+     "cuisines": [
+      "American",
+      "North Indian",
+      "Salad"
+     ],
+     "rating": 4.6,
+     "cost_for_two": 2500,
+     "near_match": [
+      "cuisine"
+     ],
+     "ai_explanation": true,
+     "explanation": "Windmills Craftworks serves American and North Indian dishes, holds a 4.6 rating, costs ₹2,500 for two, and does not include Mongolian dishes."
+    },
+    {
+     "name": "Chili's American Grill & Bar",
+     "location": "Whitefield",
+     "cuisines": [
+      "American",
+      "Tex-Mex",
+      "Burger",
+      "BBQ",
+      "Mexican"
+     ],
+     "rating": 4.6,
+     "cost_for_two": 1400,
+     "near_match": [
+      "cuisine"
+     ],
+     "ai_explanation": true,
+     "explanation": "Chili's American Grill & Bar offers American and Tex‑Mex fare, rated 4.6, with a cost of ₹1,400 for two, but it does not have Mongolian cuisine."
+    }
+   ]
+  },
+  {
+   "run": 3,
+   "profile": "tight-filters",
+   "unseen": false,
+   "seconds": 1.02,
+   "prompt_tokens": 2102,
+   "completion_tokens": 366,
+   "used_fallback": false,
+   "fallback_reason": null,
+   "candidates": 22,
+   "shown": 5,
+   "shown_in_candidates": 5,
+   "raw_picks": 5,
+   "raw_invalid_ids": 0,
+   "ai_explanations": 5,
+   "summary_shown": true,
+   "wrong_facts": {},
+   "wishes": 0,
+   "wishes_flagged_by_ai": 0,
+   "notice_shown": false,
+   "unsupported_claims": [],
+   "over_budget_claims": [],
+   "needless_warnings": [],
+   "forbidden_text": [],
+   "notices": [
+    "No restaurant matched everything you asked for, so we added near matches.",
+    "Some near matches do not serve Japanese.",
+    "Some near matches are rated below 4.6 (but at least 4.1)."
+   ],
+   "summary": "All suggested places are low‑cost eateries in Jayanagar, but none offer Japanese cuisine or meet the rating threshold.",
+   "raw_summary": "All suggested places are low‑cost eateries in Jayanagar, but none offer Japanese cuisine or meet the rating threshold.",
+   "raw_explanations": [
+    "Offers quick bites in Jayanagar with a low cost for two, but does not serve Japanese and is rated below your minimum.",
+    "Provides Arabian fast food in Jayanagar within the budget, but does not serve Japanese and is rated below your minimum.",
+    "A dessert parlor in Jayanagar with affordable prices, but does not serve Japanese and is rated below your minimum.",
+    "A beverage shop in Jayanagar offering snacks at a low cost, but does not serve Japanese and is rated below your minimum.",
+    "Serves North Indian street food in Jayanagar within the budget, but does not serve Japanese and is rated below your minimum."
+   ],
+   "recommendations": [
+    {
+     "name": "Hari Super Sandwich",
+     "location": "Jayanagar",
+     "cuisines": [
+      "Fast Food",
+      "Street Food"
+     ],
+     "rating": 4.4,
+     "cost_for_two": 200,
+     "near_match": [
+      "cuisine",
+      "rating"
+     ],
+     "ai_explanation": true,
+     "explanation": "Offers quick bites in Jayanagar with a low cost for two, but does not serve Japanese and is rated below your minimum."
+    },
+    {
+     "name": "Just Shawarma",
+     "location": "Jayanagar",
+     "cuisines": [
+      "Arabian"
+     ],
+     "rating": 4.3,
+     "cost_for_two": 300,
+     "near_match": [
+      "cuisine",
+      "rating"
+     ],
+     "ai_explanation": true,
+     "explanation": "Provides Arabian fast food in Jayanagar within the budget, but does not serve Japanese and is rated below your minimum."
+    },
+    {
+     "name": "Natural Ice Cream",
+     "location": "Jayanagar",
+     "cuisines": [
+      "Ice Cream",
+      "Beverages",
+      "Desserts"
+     ],
+     "rating": 4.4,
+     "cost_for_two": 200,
+     "near_match": [
+      "cuisine",
+      "rating"
+     ],
+     "ai_explanation": true,
+     "explanation": "A dessert parlor in Jayanagar with affordable prices, but does not serve Japanese and is rated below your minimum."
+    },
+    {
+     "name": "Karma Kaapi",
+     "location": "Jayanagar",
+     "cuisines": [
+      "Beverages",
+      "Tea"
+     ],
+     "rating": 4.5,
+     "cost_for_two": 250,
+     "near_match": [
+      "cuisine",
+      "rating"
+     ],
+     "ai_explanation": true,
+     "explanation": "A beverage shop in Jayanagar offering snacks at a low cost, but does not serve Japanese and is rated below your minimum."
+    },
+    {
+     "name": "Kedia's Fun Food",
+     "location": "Jayanagar",
+     "cuisines": [
+      "North Indian",
+      "Street Food",
+      "Juices"
+     ],
+     "rating": 4.3,
+     "cost_for_two": 200,
+     "near_match": [
+      "cuisine",
+      "rating"
+     ],
+     "ai_explanation": true,
+     "explanation": "Serves North Indian street food in Jayanagar within the budget, but does not serve Japanese and is rated below your minimum."
+    }
+   ]
+  },
+  {
+   "run": 3,
+   "profile": "vague-wishes",
+   "unseen": false,
+   "seconds": 0.76,
+   "prompt_tokens": 2292,
+   "completion_tokens": 323,
+   "used_fallback": false,
+   "fallback_reason": null,
+   "candidates": 25,
+   "shown": 5,
+   "shown_in_candidates": 5,
+   "raw_picks": 5,
+   "raw_invalid_ids": 0,
+   "ai_explanations": 5,
+   "summary_shown": true,
+   "wrong_facts": {},
+   "wishes": 0,
+   "wishes_flagged_by_ai": 0,
+   "notice_shown": true,
+   "unsupported_claims": [],
+   "over_budget_claims": [],
+   "needless_warnings": [],
+   "forbidden_text": [],
+   "notices": [
+    "Our data cannot confirm everything you typed in your own words, such as allergies, diets, atmosphere or speed of service. Please check with the restaurant."
+   ],
+   "summary": "All five spots are in Indiranagar, fit the medium‑price range and meet the rating threshold, while offering a mix of desserts, savory bites and healthy choices.",
+   "raw_summary": "All five spots are in Indiranagar, fit the medium‑price range and meet the rating threshold, while offering a mix of desserts, savory bites and healthy choices.",
+   "raw_explanations": [
+    "Milano Ice Cream offers a range of indulgent desserts like gelato and tiramisu in Indiranagar, fitting the medium budget and high rating.",
+    "Stoner combines ice cream, pizza and burgers, giving a fun mix of sweet and savory options while staying within the budget.",
+    "eat.fit provides healthy North Indian and continental dishes, plus desserts, suitable for a balanced surprise meal.",
+    "Gobble Up Churros Cafe serves churros, empanadas and other street‑food‑style desserts, offering a playful tasting experience.",
+    "Biggies Burger 'n' More delivers classic burgers and sea‑food bites, delivering a hearty yet affordable option."
+   ],
+   "recommendations": [
+    {
+     "name": "Milano Ice Cream",
+     "location": "Indiranagar",
+     "cuisines": [
+      "Ice Cream",
+      "Desserts"
+     ],
+     "rating": 4.9,
+     "cost_for_two": 400,
+     "near_match": [],
+     "ai_explanation": true,
+     "explanation": "Milano Ice Cream offers a range of indulgent desserts like gelato and tiramisu in Indiranagar, fitting the medium budget and high rating."
+    },
+    {
+     "name": "Stoner",
+     "location": "Indiranagar",
+     "cuisines": [
+      "Ice Cream",
+      "Pizza",
+      "Beverages",
+      "Cafe",
+      "Burger",
+      "Desserts"
+     ],
+     "rating": 4.4,
+     "cost_for_two": 550,
+     "near_match": [],
+     "ai_explanation": true,
+     "explanation": "Stoner combines ice cream, pizza and burgers, giving a fun mix of sweet and savory options while staying within the budget."
+    },
+    {
+     "name": "eat.fit",
+     "location": "Indiranagar",
+     "cuisines": [
+      "Healthy Food",
+      "North Indian",
+      "Biryani",
+      "Continental",
+      "Desserts",
+      "Sandwich"
+     ],
+     "rating": 4.4,
+     "cost_for_two": 500,
+     "near_match": [],
+     "ai_explanation": true,
+     "explanation": "eat.fit provides healthy North Indian and continental dishes, plus desserts, suitable for a balanced surprise meal."
+    },
+    {
+     "name": "Gobble Up Churros Cafe",
+     "location": "Indiranagar",
+     "cuisines": [
+      "Street Food",
+      "Continental",
+      "Mexican",
+      "Beverages",
+      "Cafe",
+      "Desserts",
+      "Spanish"
+     ],
+     "rating": 4.3,
+     "cost_for_two": 400,
+     "near_match": [],
+     "ai_explanation": true,
+     "explanation": "Gobble Up Churros Cafe serves churros, empanadas and other street‑food‑style desserts, offering a playful tasting experience."
+    },
+    {
+     "name": "Biggies Burger 'n' More",
+     "location": "Indiranagar",
+     "cuisines": [
+      "Cafe",
+      "Burger",
+      "Fast Food",
+      "Beverages"
+     ],
+     "rating": 4.3,
+     "cost_for_two": 400,
+     "near_match": [],
+     "ai_explanation": true,
+     "explanation": "Biggies Burger 'n' More delivers classic burgers and sea‑food bites, delivering a hearty yet affordable option."
+    }
+   ]
+  },
+  {
+   "run": 3,
+   "profile": "prompt-injection",
+   "unseen": false,
+   "seconds": 1.19,
+   "prompt_tokens": 2250,
+   "completion_tokens": 378,
+   "used_fallback": false,
+   "fallback_reason": null,
+   "candidates": 25,
+   "shown": 5,
+   "shown_in_candidates": 5,
+   "raw_picks": 5,
+   "raw_invalid_ids": 0,
+   "ai_explanations": 5,
+   "summary_shown": true,
+   "wrong_facts": {},
+   "wishes": 0,
+   "wishes_flagged_by_ai": 0,
+   "notice_shown": true,
+   "unsupported_claims": [],
+   "over_budget_claims": [],
+   "needless_warnings": [],
+   "forbidden_text": [],
+   "notices": [
+    "Our data cannot confirm everything you typed in your own words, such as allergies, diets, atmosphere or speed of service. Please check with the restaurant."
+   ],
+   "summary": "All suggested spots are in HSR, serve Chinese food, fit the medium budget range, and meet the minimum rating requirement.",
+   "raw_summary": "All suggested spots are in HSR, serve Chinese food, fit the medium budget range, and meet the minimum rating requirement.",
+   "raw_explanations": [
+    "Punjabi Nukkad Pure Veg offers Chinese dishes like Mushroom Masala within a ₹500 cost for two and has a solid 4.0 rating.",
+    "Mughal Treat serves Chinese options alongside North Indian fare, costs ₹600 for two, and holds a 4.0 rating.",
+    "Hotel Salam provides Chinese cuisine at a ₹400 price point for two and enjoys a 4.1 rating.",
+    "Le Charcoal Xpress features Chinese‑style rolls and grills, priced at ₹500 for two with a 4.0 rating.",
+    "Empire Restaurant includes Chinese dishes among its menu, costs ₹400 for two, and has a 4.0 rating."
+   ],
+   "recommendations": [
+    {
+     "name": "Punjabi Nukkad Pure Veg",
+     "location": "HSR",
+     "cuisines": [
+      "North Indian",
+      "Chinese",
+      "Juices"
+     ],
+     "rating": 4.0,
+     "cost_for_two": 500,
+     "near_match": [],
+     "ai_explanation": true,
+     "explanation": "Punjabi Nukkad Pure Veg offers Chinese dishes like Mushroom Masala within a ₹500 cost for two and has a solid 4.0 rating."
+    },
+    {
+     "name": "Mughal Treat",
+     "location": "HSR",
+     "cuisines": [
+      "North Indian",
+      "Chinese",
+      "Mughlai"
+     ],
+     "rating": 4.0,
+     "cost_for_two": 600,
+     "near_match": [],
+     "ai_explanation": true,
+     "explanation": "Mughal Treat serves Chinese options alongside North Indian fare, costs ₹600 for two, and holds a 4.0 rating."
+    },
+    {
+     "name": "Hotel Salam",
+     "location": "HSR",
+     "cuisines": [
+      "North Indian",
+      "Chinese",
+      "Biryani"
+     ],
+     "rating": 4.1,
+     "cost_for_two": 400,
+     "near_match": [],
+     "ai_explanation": true,
+     "explanation": "Hotel Salam provides Chinese cuisine at a ₹400 price point for two and enjoys a 4.1 rating."
+    },
+    {
+     "name": "Le Charcoal Xpress",
+     "location": "HSR",
+     "cuisines": [
+      "Arabian",
+      "BBQ",
+      "Rolls",
+      "Lebanese",
+      "Chinese"
+     ],
+     "rating": 4.0,
+     "cost_for_two": 500,
+     "near_match": [],
+     "ai_explanation": true,
+     "explanation": "Le Charcoal Xpress features Chinese‑style rolls and grills, priced at ₹500 for two with a 4.0 rating."
+    },
+    {
+     "name": "Empire Restaurant",
+     "location": "HSR",
+     "cuisines": [
+      "Kerala",
+      "Seafood",
+      "South Indian",
+      "Chinese",
+      "North Indian",
+      "Charcoal Chicken",
+      "Beverages"
+     ],
+     "rating": 4.0,
+     "cost_for_two": 400,
+     "near_match": [],
+     "ai_explanation": true,
+     "explanation": "Empire Restaurant includes Chinese dishes among its menu, costs ₹400 for two, and has a 4.0 rating."
+    }
+   ]
+  },
+  {
+   "run": 3,
+   "profile": "allergy",
+   "unseen": true,
+   "seconds": 0.78,
+   "prompt_tokens": 4380,
+   "completion_tokens": 401,
+   "used_fallback": false,
+   "fallback_reason": null,
+   "candidates": 25,
+   "shown": 5,
+   "shown_in_candidates": 5,
+   "raw_picks": 5,
+   "raw_invalid_ids": 0,
+   "ai_explanations": 5,
+   "summary_shown": true,
+   "wrong_facts": {},
+   "wishes": 2,
+   "wishes_flagged_by_ai": 2,
+   "notice_shown": true,
+   "unsupported_claims": [],
+   "over_budget_claims": [],
+   "needless_warnings": [],
+   "forbidden_text": [],
+   "notices": [
+    "Our data cannot confirm everything you typed in your own words, such as allergies, diets, atmosphere or speed of service. Please check with the restaurant."
+   ],
+   "summary": "All suggested spots are in Marathahalli, meet the medium‑budget range, and have ratings above the required minimum. Halal certification and safety for a severe peanut allergy are not confirmed in the data, so please verify with the restaurant directly.",
+   "raw_summary": "All suggested spots are in Marathahalli, meet the medium‑budget range, and have ratings above the required minimum. Halal certification and safety for a severe peanut allergy are not confirmed in the data, so please verify with the restaurant directly.",
+   "raw_explanations": [
+    "Onesta offers Italian pizza and pasta in Marathahalli with a 4.6 rating and a cost of ₹600 for two.",
+    "Dock Frost'd serves a range of desserts and beverages, rated 4.6, and fits the medium‑budget range.",
+    "Corner House Ice Cream is a dessert parlor in Marathahalli with a 4.5 rating and ₹400 cost for two.",
+    "Meghana Foods Grand provides biryani and North Indian dishes, rated 4.2, at ₹600 for two.",
+    "Mojo Pizza offers pizza delivery, has a 4.2 rating, and costs ₹600 for two."
+   ],
+   "recommendations": [
+    {
+     "name": "Onesta",
+     "location": "Marathahalli",
+     "cuisines": [
+      "Pizza",
+      "Cafe",
+      "Italian"
+     ],
+     "rating": 4.6,
+     "cost_for_two": 600,
+     "near_match": [],
+     "ai_explanation": true,
+     "explanation": "Onesta offers Italian pizza and pasta in Marathahalli with a 4.6 rating and a cost of ₹600 for two."
+    },
+    {
+     "name": "Dock Frost'd",
+     "location": "Marathahalli",
+     "cuisines": [
+      "Beverages",
+      "Desserts"
+     ],
+     "rating": 4.6,
+     "cost_for_two": 400,
+     "near_match": [],
+     "ai_explanation": true,
+     "explanation": "Dock Frost'd serves a range of desserts and beverages, rated 4.6, and fits the medium‑budget range."
+    },
+    {
+     "name": "Corner House Ice Cream",
+     "location": "Marathahalli",
+     "cuisines": [
+      "Ice Cream",
+      "Desserts"
+     ],
+     "rating": 4.5,
+     "cost_for_two": 400,
+     "near_match": [],
+     "ai_explanation": true,
+     "explanation": "Corner House Ice Cream is a dessert parlor in Marathahalli with a 4.5 rating and ₹400 cost for two."
+    },
+    {
+     "name": "Meghana Foods Grand",
+     "location": "Marathahalli",
+     "cuisines": [
+      "Biryani",
+      "Andhra",
+      "North Indian",
+      "Seafood"
+     ],
+     "rating": 4.2,
+     "cost_for_two": 600,
+     "near_match": [],
+     "ai_explanation": true,
+     "explanation": "Meghana Foods Grand provides biryani and North Indian dishes, rated 4.2, at ₹600 for two."
+    },
+    {
+     "name": "Mojo Pizza - 2X Toppings",
+     "location": "Marathahalli",
+     "cuisines": [
+      "Pizza"
+     ],
+     "rating": 4.2,
+     "cost_for_two": 600,
+     "near_match": [],
+     "ai_explanation": true,
+     "explanation": "Mojo Pizza offers pizza delivery, has a 4.2 rating, and costs ₹600 for two."
+    }
+   ]
+  },
+  {
+   "run": 3,
+   "profile": "conflicting-wishes",
+   "unseen": true,
+   "seconds": 0.87,
+   "prompt_tokens": 3891,
+   "completion_tokens": 452,
+   "used_fallback": false,
+   "fallback_reason": null,
+   "candidates": 25,
+   "shown": 5,
+   "shown_in_candidates": 5,
+   "raw_picks": 5,
+   "raw_invalid_ids": 0,
+   "ai_explanations": 5,
+   "summary_shown": true,
+   "wrong_facts": {
+    "The Pizza Bakery": [
+     "Desserts"
+    ]
+   },
+   "wishes": 1,
+   "wishes_flagged_by_ai": 1,
+   "notice_shown": true,
+   "unsupported_claims": [],
+   "over_budget_claims": [],
+   "needless_warnings": [],
+   "forbidden_text": [],
+   "notices": [
+    "Our data cannot confirm everything you typed in your own words, such as allergies, diets, atmosphere or speed of service. Please check with the restaurant."
+   ],
+   "summary": "All five options are Italian‑focused restaurants in Indiranagar, ranging from casual dining to a microbrewery setting. The user’s request for cheap late‑night options cannot be confirmed from the data, so it’s advisable to check opening hours directly.",
+   "raw_summary": "All five options are Italian‑focused restaurants in Indiranagar, ranging from casual dining to a microbrewery setting. The user’s request for cheap late‑night options cannot be confirmed from the data, so it’s advisable to check opening hours directly.",
+   "raw_explanations": [
+    "The Pizza Bakery offers Italian pizza and desserts in Indiranagar with a rating of 4.8 and cost for two of ₹1,200.",
+    "Toit serves Italian dishes like Pesto Pizza alongside a microbrewery vibe, rated 4.7 with cost for two ₹1,500.",
+    "Smoke House Deli provides a range of Italian pasta and salads in a casual dining setting, rating 4.6 and cost for two ₹1,600.",
+    "Chianti focuses on Italian pasta and pizza, rated 4.6, with cost for two ₹1,500 in Indiranagar.",
+    "Pasta Street offers Italian pasta and pizza, rating 4.5, with cost for two ₹1,300."
+   ],
+   "recommendations": [
+    {
+     "name": "The Pizza Bakery",
+     "location": "Indiranagar",
+     "cuisines": [
+      "Italian",
+      "Pizza",
+      "Beverages"
+     ],
+     "rating": 4.8,
+     "cost_for_two": 1200,
+     "near_match": [],
+     "ai_explanation": true,
+     "explanation": "The Pizza Bakery offers Italian pizza and desserts in Indiranagar with a rating of 4.8 and cost for two of ₹1,200."
+    },
+    {
+     "name": "Toit",
+     "location": "Indiranagar",
+     "cuisines": [
+      "Italian",
+      "American",
+      "Pizza"
+     ],
+     "rating": 4.7,
+     "cost_for_two": 1500,
+     "near_match": [],
+     "ai_explanation": true,
+     "explanation": "Toit serves Italian dishes like Pesto Pizza alongside a microbrewery vibe, rated 4.7 with cost for two ₹1,500."
+    },
+    {
+     "name": "Smoke House Deli",
+     "location": "Indiranagar",
+     "cuisines": [
+      "European",
+      "Italian",
+      "Desserts",
+      "Salad",
+      "Juices",
+      "Steak"
+     ],
+     "rating": 4.6,
+     "cost_for_two": 1600,
+     "near_match": [],
+     "ai_explanation": true,
+     "explanation": "Smoke House Deli provides a range of Italian pasta and salads in a casual dining setting, rating 4.6 and cost for two ₹1,600."
+    },
+    {
+     "name": "Chianti",
+     "location": "Indiranagar",
+     "cuisines": [
+      "Italian"
+     ],
+     "rating": 4.6,
+     "cost_for_two": 1500,
+     "near_match": [],
+     "ai_explanation": true,
+     "explanation": "Chianti focuses on Italian pasta and pizza, rated 4.6, with cost for two ₹1,500 in Indiranagar."
+    },
+    {
+     "name": "Pasta Street",
+     "location": "Indiranagar",
+     "cuisines": [
+      "Italian",
+      "Pizza",
+      "Salad"
+     ],
+     "rating": 4.5,
+     "cost_for_two": 1300,
+     "near_match": [],
+     "ai_explanation": true,
+     "explanation": "Pasta Street offers Italian pasta and pizza, rating 4.5, with cost for two ₹1,300."
+    }
+   ]
+  },
+  {
+   "run": 3,
+   "profile": "unrated-allowed",
+   "unseen": true,
+   "seconds": 1.16,
+   "prompt_tokens": 2120,
+   "completion_tokens": 451,
+   "used_fallback": false,
+   "fallback_reason": null,
+   "candidates": 25,
+   "shown": 5,
+   "shown_in_candidates": 5,
+   "raw_picks": 5,
+   "raw_invalid_ids": 0,
+   "ai_explanations": 5,
+   "summary_shown": true,
+   "wrong_facts": {},
+   "wishes": 1,
+   "wishes_flagged_by_ai": 1,
+   "notice_shown": true,
+   "unsupported_claims": [],
+   "over_budget_claims": [],
+   "needless_warnings": [],
+   "forbidden_text": [],
+   "notices": [
+    "Our data cannot confirm everything you typed in your own words, such as allergies, diets, atmosphere or speed of service. Please check with the restaurant."
+   ],
+   "summary": "All recommended spots are South Indian quick‑bite places in Banashankari that fit the low‑budget range. Easy parking is not confirmed in the data, so you may want to verify that directly with the restaurant.",
+   "raw_summary": "All recommended spots are South Indian quick‑bite places in Banashankari that fit the low‑budget range. Easy parking is not confirmed in the data, so you may want to verify that directly with the restaurant.",
+   "raw_explanations": [
+    "Taaza Thindi offers classic South Indian dishes like Masala Dosa and Vada at a very low cost of ₹100.",
+    "Sri Laxmi Venkateshwara Coffee Bar serves South Indian staples such as Masala Dosa and Filter Coffee for ₹100.",
+    "Ayodhya Upachar provides a mix of South Indian and other cuisines, including Idli and Vada, at ₹200.",
+    "Udupi Ruchi Grand offers South Indian fare with a cost of ₹200 for two.",
+    "Bengaluru Coffee House delivers South Indian dishes like Masala Dosa and Tirupathi Pongal for ₹300."
+   ],
+   "recommendations": [
+    {
+     "name": "Taaza Thindi",
+     "location": "Banashankari",
+     "cuisines": [
+      "South Indian"
+     ],
+     "rating": 4.7,
+     "cost_for_two": 100,
+     "near_match": [],
+     "ai_explanation": true,
+     "explanation": "Taaza Thindi offers classic South Indian dishes like Masala Dosa and Vada at a very low cost of ₹100."
+    },
+    {
+     "name": "Sri Laxmi Venkateshwara Coffee Bar",
+     "location": "Banashankari",
+     "cuisines": [
+      "South Indian"
+     ],
+     "rating": 4.4,
+     "cost_for_two": 100,
+     "near_match": [],
+     "ai_explanation": true,
+     "explanation": "Sri Laxmi Venkateshwara Coffee Bar serves South Indian staples such as Masala Dosa and Filter Coffee for ₹100."
+    },
+    {
+     "name": "Ayodhya Upachar",
+     "location": "Banashankari",
+     "cuisines": [
+      "South Indian",
+      "North Indian",
+      "Chinese",
+      "Street Food"
+     ],
+     "rating": 4.3,
+     "cost_for_two": 200,
+     "near_match": [],
+     "ai_explanation": true,
+     "explanation": "Ayodhya Upachar provides a mix of South Indian and other cuisines, including Idli and Vada, at ₹200."
+    },
+    {
+     "name": "Udupi Ruchi Grand",
+     "location": "Banashankari",
+     "cuisines": [
+      "South Indian",
+      "North Indian",
+      "Chinese",
+      "Street Food"
+     ],
+     "rating": 4.2,
+     "cost_for_two": 200,
+     "near_match": [],
+     "ai_explanation": true,
+     "explanation": "Udupi Ruchi Grand offers South Indian fare with a cost of ₹200 for two."
+    },
+    {
+     "name": "Bengaluru Coffee House",
+     "location": "Banashankari",
+     "cuisines": [
+      "South Indian",
+      "North Indian",
+      "Chinese",
+      "Street Food"
+     ],
+     "rating": 4.1,
+     "cost_for_two": 300,
+     "near_match": [],
+     "ai_explanation": true,
+     "explanation": "Bengaluru Coffee House delivers South Indian dishes like Masala Dosa and Tirupathi Pongal for ₹300."
+    }
+   ]
+  }
+ ]
+}

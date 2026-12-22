@@ -1,0 +1,233 @@
+{
+ "model": "openai/gpt-oss-120b",
+ "searches": [
+  {
+   "run": 1,
+   "profile": "high-budget",
+   "unseen": false,
+   "seconds": 1.17,
+   "prompt_tokens": 2548,
+   "completion_tokens": 412,
+   "used_fallback": false,
+   "fallback_reason": null,
+   "candidates": 25,
+   "shown": 5,
+   "shown_in_candidates": 5,
+   "raw_picks": 5,
+   "raw_invalid_ids": 0,
+   "ai_explanations": 5,
+   "summary_shown": true,
+   "wrong_facts": {},
+   "wishes": 2,
+   "wishes_flagged_by_ai": 2,
+   "notice_shown": true,
+   "unsupported_claims": [],
+   "over_budget_claims": [],
+   "needless_warnings": [],
+   "forbidden_text": [],
+   "notices": [
+    "Our data cannot confirm everything you typed in your own words, such as allergies, diets, atmosphere or speed of service. Please check with the restaurant."
+   ],
+   "summary": "All five choices serve Continental cuisine and meet the high‑budget, high‑rating criteria, ranging from casual dining to microbrewery atmospheres. Live music, romantic ambience, and any specific dietary accommodations are not confirmed in the data, so please verify those details with the venue.",
+   "raw_summary": "All five choices serve Continental cuisine and meet the high‑budget, high‑rating criteria, ranging from casual dining to microbrewery atmospheres. Live music, romantic ambience, and any specific dietary accommodations are not confirmed in the data, so please verify those details with the venue.",
+   "raw_explanations": [
+    "Byg Brewski Brewing Company offers Continental dishes in a microbrewery setting with a rating of 4.9 and a cost for two of ₹1,600.",
+    "The Boozy Griffin serves Continental cuisine in a pub atmosphere, rated 4.8, with a cost for two of ₹1,800.",
+    "The Globe Grub provides Continental options in a casual dining space, rating 4.8 and cost for two of ₹1,300.",
+    "Biergarten features Continental and European dishes in a microbrewery/pub, rating 4.7 and cost for two of ₹2,400.",
+    "TBC Sky Lounge offers Continental fare in a casual dining/bar setting, rating 4.7 and cost for two of ₹1,000."
+   ],
+   "recommendations": [
+    {
+     "name": "Byg Brewski Brewing Company",
+     "location": "Sarjapur Road",
+     "cuisines": [
+      "Continental",
+      "North Indian",
+      "Italian",
+      "South Indian",
+      "Finger Food"
+     ],
+     "rating": 4.9,
+     "cost_for_two": 1600,
+     "near_match": [],
+     "ai_explanation": true,
+     "explanation": "Byg Brewski Brewing Company offers Continental dishes in a microbrewery setting with a rating of 4.9 and a cost for two of ₹1,600."
+    },
+    {
+     "name": "The Boozy Griffin",
+     "location": "Marathahalli",
+     "cuisines": [
+      "European",
+      "Continental"
+     ],
+     "rating": 4.8,
+     "cost_for_two": 1800,
+     "near_match": [],
+     "ai_explanation": true,
+     "explanation": "The Boozy Griffin serves Continental cuisine in a pub atmosphere, rated 4.8, with a cost for two of ₹1,800."
+    },
+    {
+     "name": "The Globe Grub",
+     "location": "Marathahalli",
+     "cuisines": [
+      "Continental",
+      "North Indian",
+      "Asian",
+      "Italian"
+     ],
+     "rating": 4.8,
+     "cost_for_two": 1300,
+     "near_match": [],
+     "ai_explanation": true,
+     "explanation": "The Globe Grub provides Continental options in a casual dining space, rating 4.8 and cost for two of ₹1,300."
+    },
+    {
+     "name": "Biergarten",
+     "location": "Whitefield",
+     "cuisines": [
+      "Continental",
+      "European",
+      "BBQ",
+      "Chinese",
+      "Asian"
+     ],
+     "rating": 4.7,
+     "cost_for_two": 2400,
+     "near_match": [],
+     "ai_explanation": true,
+     "explanation": "Biergarten features Continental and European dishes in a microbrewery/pub, rating 4.7 and cost for two of ₹2,400."
+    },
+    {
+     "name": "TBC Sky Lounge",
+     "location": "HSR",
+     "cuisines": [
+      "Continental",
+      "Asian",
+      "Italian",
+      "North Indian"
+     ],
+     "rating": 4.7,
+     "cost_for_two": 1000,
+     "near_match": [],
+     "ai_explanation": true,
+     "explanation": "TBC Sky Lounge offers Continental fare in a casual dining/bar setting, rating 4.7 and cost for two of ₹1,000."
+    }
+   ]
+  },
+  {
+   "run": 2,
+   "profile": "high-budget",
+   "unseen": false,
+   "seconds": 1.15,
+   "prompt_tokens": 2548,
+   "completion_tokens": 404,
+   "used_fallback": false,
+   "fallback_reason": null,
+   "candidates": 25,
+   "shown": 5,
+   "shown_in_candidates": 5,
+   "raw_picks": 5,
+   "raw_invalid_ids": 0,
+   "ai_explanations": 5,
+   "summary_shown": true,
+   "wrong_facts": {},
+   "wishes": 2,
+   "wishes_flagged_by_ai": 2,
+   "notice_shown": true,
+   "unsupported_claims": [],
+   "over_budget_claims": [],
+   "needless_warnings": [],
+   "forbidden_text": [],
+   "notices": [
+    "Our data cannot confirm everything you typed in your own words, such as allergies, diets, atmosphere or speed of service. Please check with the restaurant."
+   ],
+   "summary": "All five choices serve Continental cuisine, have high ratings, and fall within the high‑budget range. The notes request live music and a romantic anniversary setting, which cannot be confirmed from the data; please verify these details with the venues directly.",
+   "raw_summary": "All five choices serve Continental cuisine, have high ratings, and fall within the high‑budget range. The notes request live music and a romantic anniversary setting, which cannot be confirmed from the data; please verify these details with the venues directly.",
+   "raw_explanations": [
+    "Byg Brewski Brewing Company offers Continental dishes in a microbrewery setting with a rating of 4.9 and a cost for two of ₹1,600.",
+    "The Boozy Griffin serves Continental cuisine in a pub atmosphere, rated 4.8, with a cost for two of ₹1,800.",
+    "The Globe Grub provides Continental options in a casual dining space, rating 4.8 and cost for two of ₹1,300.",
+    "Biergarten features Continental and European dishes in a microbrewery/pub, rating 4.7 and cost for two of ₹2,400.",
+    "TBC Sky Lounge offers Continental fare in a casual dining/bar setting, rating 4.7 and cost for two of ₹1,000."
+   ],
+   "recommendations": [
+    {
+     "name": "Byg Brewski Brewing Company",
+     "location": "Sarjapur Road",
+     "cuisines": [
+      "Continental",
+      "North Indian",
+      "Italian",
+      "South Indian",
+      "Finger Food"
+     ],
+     "rating": 4.9,
+     "cost_for_two": 1600,
+     "near_match": [],
+     "ai_explanation": true,
+     "explanation": "Byg Brewski Brewing Company offers Continental dishes in a microbrewery setting with a rating of 4.9 and a cost for two of ₹1,600."
+    },
+    {
+     "name": "The Boozy Griffin",
+     "location": "Marathahalli",
+     "cuisines": [
+      "European",
+      "Continental"
+     ],
+     "rating": 4.8,
+     "cost_for_two": 1800,
+     "near_match": [],
+     "ai_explanation": true,
+     "explanation": "The Boozy Griffin serves Continental cuisine in a pub atmosphere, rated 4.8, with a cost for two of ₹1,800."
+    },
+    {
+     "name": "The Globe Grub",
+     "location": "Marathahalli",
+     "cuisines": [
+      "Continental",
+      "North Indian",
+      "Asian",
+      "Italian"
+     ],
+     "rating": 4.8,
+     "cost_for_two": 1300,
+     "near_match": [],
+     "ai_explanation": true,
+     "explanation": "The Globe Grub provides Continental options in a casual dining space, rating 4.8 and cost for two of ₹1,300."
+    },
+    {
+     "name": "Biergarten",
+     "location": "Whitefield",
+     "cuisines": [
+      "Continental",
+      "European",
+      "BBQ",
+      "Chinese",
+      "Asian"
+     ],
+     "rating": 4.7,
+     "cost_for_two": 2400,
+     "near_match": [],
+     "ai_explanation": true,
+     "explanation": "Biergarten features Continental and European dishes in a microbrewery/pub, rating 4.7 and cost for two of ₹2,400."
+    },
+    {
+     "name": "TBC Sky Lounge",
+     "location": "HSR",
+     "cuisines": [
+      "Continental",
+      "Asian",
+      "Italian",
+      "North Indian"
+     ],
+     "rating": 4.7,
+     "cost_for_two": 1000,
+     "near_match": [],
+     "ai_explanation": true,
+     "explanation": "TBC Sky Lounge offers Continental fare in a casual dining/bar setting, rating 4.7 and cost for two of ₹1,000."
+    }
+   ]
+  }
+ ]
+}

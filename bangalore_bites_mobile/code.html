@@ -1,0 +1,663 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Bangalore Bites — Mobile</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'background': '#0F1115',
+        'on-background': '#E8EAED',
+        'surface': '#181B22',
+        'surface-elevated': '#1F232C',
+        'on-surface': '#E8EAED',
+        'on-surface-muted': '#9AA0A6',
+        'outline': '#2A2F3A',
+        'outline-focus': '#F5A524',
+        'primary': '#F5A524',
+        'on-primary': '#0F1115',
+        'primary-container': '#2A1800',
+        'on-primary-container': '#FFDDB5',
+        'info': '#5B9DFF',
+        'on-info': '#0F1115',
+        'info-container': '#0E1C33',
+        'on-info-container': '#D6E3FF',
+        'warning': '#F5A524',
+        'on-warning': '#0F1115',
+        'warning-container': '#2A1800',
+        'on-warning-container': '#FFDDB5',
+        'near-match': '#FF8A4C',
+        'on-near-match': '#0F1115',
+        'near-match-container': '#351000',
+        'on-near-match-container': '#FFDBCB',
+        'success': '#34D399',
+        'on-success': '#0F1115',
+        'success-container': '#002114',
+        'on-success-container': '#68FCBF',
+      },
+      borderRadius: {
+        'sm': '8px',
+        'DEFAULT': '12px',
+        'md': '12px',
+        'lg': '16px',
+        'full': '9999px',
+      },
+      spacing: {
+        'xs': '4px',
+        'sm': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        '2xl': '32px',
+        '3xl': '48px',
+      },
+      fontFamily: {
+        'headline': ['"Inter"', 'sans-serif'],
+        'title': ['"Inter"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+      },
+      fontSize: {
+        'headline-lg': ['24px', { lineHeight: '32px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'headline-md': ['20px', { lineHeight: '28px', letterSpacing: '-0.2px', fontWeight: '600' }],
+        'title-lg': ['18px', { lineHeight: '26px', letterSpacing: '-0.1px', fontWeight: '600' }],
+        'title-md': ['15px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['15px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '21px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '500' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.1px', fontWeight: '500' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '150ms',
+        'surface-enter': '220ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+    input[type="range"] {
+      accent-color: #F5A524;
+    }
+    @keyframes shimmerPulse {
+      0%, 100% { opacity: 0.45; }
+      50% { opacity: 0.85; }
+    }
+    .skeleton-shimmer {
+      animation: shimmerPulse 1.5s ease-in-out infinite;
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .skeleton-shimmer { animation: none; opacity: 0.6; }
+    }
+  </style>
+</head>
+<body class="bg-background text-on-background font-body min-h-[884px] antialiased overflow-x-hidden" data-stitch-vh="min-h-[884px]===min-h-screen">
+  <div class="min-h-[884px] flex flex-col w-full" data-stitch-vh="min-h-[884px]===min-h-screen">
+    <!-- Slim Top Bar -->
+    <header class="border-b border-outline bg-surface">
+      <div class="w-full px-lg py-md flex items-center justify-between gap-md">
+        <div class="flex items-center gap-sm min-w-0">
+          <span class="material-symbols-outlined text-title-lg text-primary shrink-0" aria-hidden="true">restaurant</span>
+          <span class="font-headline text-title-lg text-on-surface" data-design-text-token="title-lg">Bangalore Bites</span>
+        </div>
+        <span data-component-id="chip-with-icon" data-component-type="chip" data-component-variant="with-icon" class="inline-flex items-center gap-xs px-md py-xs rounded-full bg-surface-elevated border border-outline text-on-surface-muted font-label text-label-md shrink-0">
+          <span class="material-symbols-outlined text-label-lg text-primary" aria-hidden="true">location_on</span>
+          <span data-design-text-token="label-md">Bangalore only</span>
+        </span>
+      </div>
+    </header>
+
+    <!-- Single-Column Mobile Layout -->
+    <main class="flex-1 w-full px-lg py-xl flex flex-col gap-xl">
+      <!-- Search Panel on Top -->
+      <section aria-labelledby="mobile-search-title" class="w-full bg-surface border border-outline rounded-md p-lg shadow-lg flex flex-col gap-lg">
+        <div class="flex items-center justify-between gap-md">
+          <h1 id="mobile-search-title" class="font-headline text-headline-md text-on-surface text-balance" data-design-text-token="headline-md">
+            Find a place to eat
+          </h1>
+          <button id="reset-btn" type="button" class="font-label text-label-md text-on-surface-muted hover:text-on-surface rounded-sm px-sm py-xs transition-colors duration-state-change ease-state-change focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-outline-focus">
+            Reset
+          </button>
+        </div>
+
+        <form id="search-form" class="flex flex-col gap-lg" novalidate>
+          <!-- 1. Area -->
+          <div class="flex flex-col gap-sm relative">
+            <label for="area-input" class="font-label text-label-lg text-on-surface" data-design-text-token="label-lg">Area</label>
+            <div class="relative flex items-center">
+              <span class="material-symbols-outlined text-title-md text-on-surface-muted absolute left-md pointer-events-none" aria-hidden="true">location_on</span>
+              <input id="area-input" type="text" value="Koramangala" autocomplete="off" role="combobox" aria-expanded="false" aria-controls="area-listbox" placeholder="Search Bangalore areas…" class="w-full rounded-md bg-background border border-outline pl-2xl pr-2xl py-md text-body-md text-on-surface placeholder:text-on-surface-muted focus:border-outline-focus focus:ring-2 focus:ring-outline-focus/30 focus:outline-none">
+              <button id="area-toggle" type="button" aria-label="Toggle area options" class="absolute right-sm p-xs rounded-sm text-on-surface-muted hover:text-on-surface focus-visible:outline focus-visible:outline-2 focus-visible:outline-outline-focus">
+                <span class="material-symbols-outlined text-title-md" aria-hidden="true">expand_more</span>
+              </button>
+            </div>
+            <ul id="area-listbox" role="listbox" class="hidden absolute top-full left-0 right-0 mt-xs z-20 max-h-48 overflow-y-auto rounded-md bg-surface-elevated border border-outline shadow-xl py-xs"></ul>
+          </div>
+
+          <!-- 2. Budget for two -->
+          <fieldset class="flex flex-col gap-sm">
+            <legend class="font-label text-label-lg text-on-surface mb-xs" data-design-text-token="label-lg">Budget for two</legend>
+            <div class="grid grid-cols-1 gap-sm" role="radiogroup" aria-label="Budget for two">
+              <button type="button" data-budget="Low" aria-pressed="false" class="budget-btn w-full flex items-center justify-between px-lg py-md rounded-sm border border-outline bg-background text-on-surface hover:bg-surface-elevated transition-colors duration-state-change ease-state-change focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-outline-focus">
+                <span class="font-label text-label-md" data-design-text-token="label-md">Low</span>
+                <span class="font-body text-label-md text-on-surface-muted tabular-nums" data-design-text-token="label-md">up to ₹300</span>
+              </button>
+              <button type="button" data-budget="Medium" aria-pressed="true" class="budget-btn w-full flex items-center justify-between px-lg py-md rounded-sm border border-primary bg-primary text-on-primary transition-colors duration-state-change ease-state-change focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-outline-focus">
+                <span class="font-label text-label-md" data-design-text-token="label-md">Medium</span>
+                <span class="font-body text-label-md text-on-primary tabular-nums" data-design-text-token="label-md">₹301–600</span>
+              </button>
+              <button type="button" data-budget="High" aria-pressed="false" class="budget-btn w-full flex items-center justify-between px-lg py-md rounded-sm border border-outline bg-background text-on-surface hover:bg-surface-elevated transition-colors duration-state-change ease-state-change focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-outline-focus">
+                <span class="font-label text-label-md" data-design-text-token="label-md">High</span>
+                <span class="font-body text-label-md text-on-surface-muted tabular-nums" data-design-text-token="label-md">₹601 or more</span>
+              </button>
+            </div>
+          </fieldset>
+
+          <!-- 3. Cuisines -->
+          <div class="flex flex-col gap-sm">
+            <span class="font-label text-label-lg text-on-surface" data-design-text-token="label-lg">Cuisines</span>
+            <div id="selected-cuisines" class="flex flex-wrap gap-sm" aria-label="Selected cuisines"></div>
+            <div id="available-cuisines" class="flex flex-wrap gap-xs pt-xs" aria-label="Add cuisines"></div>
+          </div>
+
+          <!-- 4. Minimum rating -->
+          <div class="flex flex-col gap-sm">
+            <div class="flex items-center justify-between gap-md">
+              <label for="rating-slider" class="font-label text-label-lg text-on-surface" data-design-text-token="label-lg">Minimum rating</label>
+              <span class="inline-flex items-center gap-xs font-label text-label-lg text-on-surface tabular-nums">
+                <span class="material-symbols-outlined text-title-md text-primary" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">star</span>
+                <span id="rating-value">4.0</span>
+              </span>
+            </div>
+            <input id="rating-slider" type="range" min="0" max="5" step="0.1" value="4.0" class="w-full h-2 rounded-full bg-background cursor-pointer focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-outline-focus">
+            <div class="flex justify-between text-label-sm text-on-surface-muted tabular-nums">
+              <span>0.0</span>
+              <span>2.5</span>
+              <span>5.0</span>
+            </div>
+          </div>
+
+          <!-- 5. Checkbox -->
+          <label class="inline-flex items-center gap-md cursor-pointer select-none">
+            <input id="include-unrated" type="checkbox" class="w-4 h-4 rounded-sm bg-background border-outline text-primary focus:ring-2 focus:ring-outline-focus focus:ring-offset-0">
+            <span class="font-body text-body-md text-on-surface" data-design-text-token="body-md">Include restaurants with no rating yet</span>
+          </label>
+
+          <!-- 6. Anything else? -->
+          <div class="flex flex-col gap-sm">
+            <div class="flex items-center justify-between gap-md">
+              <label for="extra-wishes" class="font-label text-label-lg text-on-surface" data-design-text-token="label-lg">Anything else?</label>
+              <span id="char-counter" class="font-label text-label-md text-on-surface-muted tabular-nums">0 / 300</span>
+            </div>
+            <textarea id="extra-wishes" rows="3" maxlength="300" placeholder="e.g. family-friendly, quiet, good for groups" aria-describedby="ai-privacy-note" class="w-full rounded-md bg-background border border-outline px-lg py-md text-body-md text-on-surface placeholder:text-on-surface-muted resize-none focus:border-outline-focus focus:ring-2 focus:ring-outline-focus/30 focus:outline-none"></textarea>
+            <p id="ai-privacy-note" class="font-body text-label-md text-on-surface-muted" data-design-text-token="label-md">
+              Sent to an AI service. Please don&#39;t include personal details.
+            </p>
+          </div>
+
+          <!-- 7. Easy-to-tap full-width button -->
+          <button id="submit-btn" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" type="submit" class="w-full min-h-[48px] inline-flex items-center justify-center gap-sm px-xl py-md rounded-md bg-primary text-on-primary font-label text-label-lg transition-colors duration-state-change ease-state-change hover:opacity-90 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-outline-focus">
+            <span data-design-text-token="label-lg">Get recommendations</span>
+          </button>
+        </form>
+      </section>
+
+      <!-- Results Area Below -->
+      <section id="results-region" aria-live="polite" class="w-full flex flex-col gap-lg"></section>
+    </main>
+  </div>
+
+  <script>
+    const AREAS = [
+      'All of Bangalore',
+      'Koramangala',
+      'Indiranagar',
+      'HSR',
+      'Whitefield',
+      'Jayanagar',
+      'Sadashivanagar',
+      'MG Road',
+      'JP Nagar',
+      'Malleshwaram'
+    ];
+
+    const ALL_CUISINES = ['Italian', 'North Indian', 'South Indian', 'Chinese', 'Cafe', 'Pizza', 'Continental'];
+
+    const SAMPLE_RESTAURANTS = [
+      {
+        rank: 1,
+        name: 'Banyan & Basil',
+        area: 'Koramangala 5th Block',
+        type: 'Casual Dining',
+        cuisines: ['Italian', 'Pizza', 'Cafe'],
+        rating: '4.4',
+        votes: '9,085',
+        cost: '₹600',
+        nearMatch: false,
+        reason: 'Known across Koramangala for thin-crust Neapolitan pizzas and quiet corner tables. Portions are generous for two without stretching past the ₹600 mark.'
+      },
+      {
+        rank: 2,
+        name: 'Courtyard Oven',
+        area: 'Koramangala 4th Block',
+        type: 'Bistro',
+        cuisines: ['Italian', 'Pasta', 'Cafe'],
+        rating: '4.3',
+        votes: '3,420',
+        cost: '₹550',
+        nearMatch: false,
+        reason: 'Shaded outdoor seating and a focused menu of fresh pastas and garlic breads make it easygoing for groups. Service stays steady even on weekend evenings.'
+      },
+      {
+        rank: 3,
+        name: 'Nook & Knead',
+        area: 'Koramangala 6th Block',
+        type: 'Cafe',
+        cuisines: ['Italian', 'Cafe', 'Pizza'],
+        rating: '4.1',
+        votes: '1,890',
+        cost: '₹500',
+        nearMatch: false,
+        reason: 'A calm neighbourhood cafe with warm lighting, baked lasagne, and filter coffee. Works well if you want unhurried conversation over dinner.'
+      },
+      {
+        rank: 4,
+        name: 'Terracotta Table',
+        area: 'Koramangala 1st Block',
+        type: 'Casual Dining',
+        cuisines: ['Italian', 'Continental', 'Pizza'],
+        rating: '4.2',
+        votes: '2,615',
+        cost: '₹850',
+        nearMatch: true,
+        reason: 'Slightly above your medium budget, but worth considering for its hand-rolled ravioli and spacious family booths. Sharing two mains keeps the bill modest.'
+      },
+      {
+        rank: 5,
+        name: '80 Feet Osteria',
+        area: 'Koramangala 7th Block',
+        type: 'Casual Dining',
+        cuisines: ['Italian', 'Pizza', 'Cafe'],
+        rating: '3.9',
+        votes: '1,140',
+        cost: '₹580',
+        nearMatch: false,
+        reason: 'Just below your 4.0 rating filter, included because diners praise its crisp sourdough crusts and relaxed acoustic level for weeknight dinners.'
+      }
+    ];
+
+    let state = {
+      area: 'Koramangala',
+      budget: 'Medium',
+      cuisines: ['Italian'],
+      minRating: 4.0,
+      includeUnrated: false,
+      wishes: '',
+      view: 'results'
+    };
+
+    const areaInput = document.getElementById('area-input');
+    const areaListbox = document.getElementById('area-listbox');
+    const areaToggle = document.getElementById('area-toggle');
+    const budgetBtns = document.querySelectorAll('.budget-btn');
+    const selectedCuisinesEl = document.getElementById('selected-cuisines');
+    const availableCuisinesEl = document.getElementById('available-cuisines');
+    const ratingSlider = document.getElementById('rating-slider');
+    const ratingValue = document.getElementById('rating-value');
+    const extraWishes = document.getElementById('extra-wishes');
+    const charCounter = document.getElementById('char-counter');
+    const submitBtn = document.getElementById('submit-btn');
+    const resetBtn = document.getElementById('reset-btn');
+    const resultsRegion = document.getElementById('results-region');
+
+    function renderAreaOptions(filter = '') {
+      const q = filter.trim().toLowerCase();
+      const matches = AREAS.filter(a => a.toLowerCase().includes(q));
+      areaListbox.innerHTML = matches.length
+        ? matches.map(area => `
+            <li role="option" data-area="${area}" class="px-lg py-sm text-body-md text-on-surface hover:bg-surface cursor-pointer flex items-center justify-between">
+              <span>${area}</span>
+              ${area === state.area ? '<span class="material-symbols-outlined text-label-lg text-primary" aria-hidden="true">check</span>' : ''}
+            </li>
+          `).join('')
+        : '<li class="px-lg py-sm text-body-md text-on-surface-muted">No matching areas</li>';
+    }
+
+    function openAreaDropdown() {
+      renderAreaOptions('');
+      areaListbox.classList.remove('hidden');
+      areaInput.setAttribute('aria-expanded', 'true');
+    }
+
+    function closeAreaDropdown() {
+      areaListbox.classList.add('hidden');
+      areaInput.setAttribute('aria-expanded', 'false');
+    }
+
+    areaInput.addEventListener('focus', () => openAreaDropdown());
+    areaInput.addEventListener('input', (e) => {
+      renderAreaOptions(e.target.value);
+      areaListbox.classList.remove('hidden');
+    });
+    areaToggle.addEventListener('click', () => {
+      if (areaListbox.classList.contains('hidden')) openAreaDropdown();
+      else closeAreaDropdown();
+    });
+    areaListbox.addEventListener('click', (e) => {
+      const li = e.target.closest('[data-area]');
+      if (!li) return;
+      state.area = li.dataset.area;
+      areaInput.value = state.area;
+      closeAreaDropdown();
+    });
+    document.addEventListener('click', (e) => {
+      if (!e.target.closest('#area-input') && !e.target.closest('#area-listbox') && !e.target.closest('#area-toggle')) {
+        closeAreaDropdown();
+      }
+    });
+
+    budgetBtns.forEach(btn => {
+      btn.addEventListener('click', () => {
+        state.budget = btn.dataset.budget;
+        budgetBtns.forEach(b => {
+          const active = b.dataset.budget === state.budget;
+          b.setAttribute('aria-pressed', active ? 'true' : 'false');
+          b.classList.toggle('bg-primary', active);
+          b.classList.toggle('text-on-primary', active);
+          b.classList.toggle('border-primary', active);
+          b.classList.toggle('bg-background', !active);
+          b.classList.toggle('text-on-surface', !active);
+          b.classList.toggle('border-outline', !active);
+          const sub = b.querySelector('span:last-child');
+          sub.classList.toggle('text-on-primary', active);
+          sub.classList.toggle('text-on-surface-muted', !active);
+        });
+      });
+    });
+
+    function renderCuisines() {
+      selectedCuisinesEl.innerHTML = state.cuisines.map(c => `
+        <span
+          data-component-id="chip-input"
+          data-component-type="chip"
+          data-component-variant="input"
+          class="inline-flex items-center gap-xs pl-md pr-sm py-xs rounded-full bg-primary text-on-primary font-label text-label-md"
+        >
+          <span data-design-text-token="label-md">${c}</span>
+          <button
+            type="button"
+            data-remove-cuisine="${c}"
+            aria-label="Remove ${c}"
+            class="inline-flex items-center justify-center rounded-full p-xs hover:bg-background/20 focus-visible:outline focus-visible:outline-2 focus-visible:outline-on-primary"
+          >
+            <span class="material-symbols-outlined text-label-lg" aria-hidden="true">close</span>
+          </button>
+        </span>
+      `).join('');
+
+      const remaining = ALL_CUISINES.filter(c => !state.cuisines.includes(c));
+      availableCuisinesEl.innerHTML = remaining.map(c => `
+        <button
+          type="button"
+          data-add-cuisine="${c}"
+          class="inline-flex items-center gap-xs px-md py-xs rounded-full bg-background border border-outline text-on-surface-muted hover:text-on-surface hover:border-on-surface-muted font-label text-label-md transition-colors duration-state-change ease-state-change focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-outline-focus"
+        >
+          <span>+ ${c}</span>
+        </button>
+      `).join('');
+    }
+
+    selectedCuisinesEl.addEventListener('click', (e) => {
+      const btn = e.target.closest('[data-remove-cuisine]');
+      if (!btn) return;
+      state.cuisines = state.cuisines.filter(c => c !== btn.dataset.removeCuisine);
+      renderCuisines();
+    });
+
+    availableCuisinesEl.addEventListener('click', (e) => {
+      const btn = e.target.closest('[data-add-cuisine]');
+      if (!btn) return;
+      state.cuisines.push(btn.dataset.addCuisine);
+      renderCuisines();
+    });
+
+    ratingSlider.addEventListener('input', (e) => {
+      state.minRating = parseFloat(e.target.value);
+      ratingValue.textContent = state.minRating.toFixed(1);
+    });
+
+    extraWishes.addEventListener('input', (e) => {
+      state.wishes = e.target.value;
+      charCounter.textContent = `${state.wishes.length} / 300`;
+    });
+
+    function renderRestaurantCards(isFallback = false) {
+      return SAMPLE_RESTAURANTS.map(r => `
+        <article
+          data-component-id="card-elevated"
+          data-component-type="card"
+          data-component-variant="elevated"
+          class="w-full bg-surface border border-outline rounded-md p-lg shadow-lg flex flex-col gap-md"
+        >
+          <header class="flex flex-col items-start gap-sm">
+            <div class="flex items-center gap-md w-full">
+              <span class="inline-flex items-center justify-center w-8 h-8 rounded-full bg-primary text-on-primary font-label text-label-lg tabular-nums shrink-0">${r.rank}</span>
+              <h3 class="font-headline text-title-lg text-on-surface" data-design-text-token="title-lg">${r.name}</h3>
+            </div>
+            ${r.nearMatch ? `
+              <span class="inline-flex items-center px-md py-xs rounded-full bg-near-match-container text-on-near-match-container border border-near-match/30 font-label text-label-md" data-design-text-token="label-md">
+                Near match: different budget
+              </span>
+            ` : ''}
+          </header>
+
+          <p class="font-body text-body-md text-on-surface-muted flex items-center gap-xs" data-design-text-token="body-md">
+            <span class="material-symbols-outlined text-title-md shrink-0" aria-hidden="true">location_on</span>
+            <span>${r.area} · ${r.type}</span>
+          </p>
+
+          <div class="flex flex-wrap gap-sm">
+            ${r.cuisines.map(c => `
+              <span class="inline-flex items-center px-md py-xs rounded-full bg-surface-elevated text-on-surface border border-outline font-label text-label-md" data-design-text-token="label-md">${c}</span>
+            `).join('')}
+          </div>
+
+          <div class="flex flex-col gap-xs pt-xs text-body-md text-on-surface tabular-nums">
+            <span class="inline-flex items-center gap-xs">
+              <span class="material-symbols-outlined text-title-md text-primary" style="font-variation-settings: 'FILL' 1;" aria-hidden="true">star</span>
+              <span>${r.rating} out of 5 (${r.votes} votes)</span>
+            </span>
+            <span class="inline-flex items-center gap-xs text-on-surface-muted">
+              <span class="material-symbols-outlined text-title-md" aria-hidden="true">currency_rupee</span>
+              <span>${r.cost.replace('₹', '')} estimated for two</span>
+            </span>
+          </div>
+
+          <div class="border-t border-outline pt-md flex flex-col gap-xs">
+            <div class="flex items-center gap-xs font-label text-label-md text-on-surface-muted">
+              <span class="material-symbols-outlined text-label-lg ${isFallback ? 'text-on-surface-muted' : 'text-primary'}" aria-hidden="true">
+                ${isFallback ? 'database' : 'auto_awesome'}
+              </span>
+              <span data-design-text-token="label-md">${isFallback ? 'From the restaurant data' : 'Why it fits (AI)'}</span>
+            </div>
+            <p class="font-body text-body-md text-on-surface text-pretty" data-design-text-token="body-md">
+              ${r.reason}
+            </p>
+          </div>
+        </article>
+      `).join('');
+    }
+
+    function renderResultsRegion() {
+      const areaLabel = state.area || 'All of Bangalore';
+      const cuisineLabel = state.cuisines.length ? state.cuisines.join(', ') : 'Any cuisine';
+      const summaryText = `Search: ${areaLabel} · ${state.budget} · ${cuisineLabel} · ${state.minRating.toFixed(1)}+ stars`;
+
+      if (state.view === 'empty') {
+        resultsRegion.innerHTML = `
+          <div class="w-full bg-surface border border-outline rounded-md p-2xl flex flex-col items-center justify-center text-center min-h-[220px]">
+            <p class="font-body text-body-md text-on-surface-muted text-pretty" data-design-text-token="body-md">
+              Pick your preferences and press Get recommendations.
+            </p>
+          </div>
+        `;
+        return;
+      }
+
+      if (state.view === 'loading') {
+        resultsRegion.innerHTML = `
+          <p class="font-label text-label-md text-on-surface-muted tabular-nums">${summaryText}</p>
+          <div class="flex flex-col gap-lg" aria-label="Loading recommendations">
+            ${[1, 2, 3, 4, 5].map(() => `
+              <div class="w-full bg-surface border border-outline rounded-md p-lg flex flex-col gap-md skeleton-shimmer">
+                <div class="flex items-center gap-md">
+                  <div class="w-8 h-8 rounded-full bg-surface-elevated"></div>
+                  <div class="h-5 w-40 rounded-sm bg-surface-elevated"></div>
+                </div>
+                <div class="h-4 w-52 rounded-sm bg-surface-elevated"></div>
+                <div class="h-4 w-full rounded-sm bg-surface-elevated"></div>
+                <div class="h-4 w-4/5 rounded-sm bg-surface-elevated"></div>
+              </div>
+            `).join('')}
+          </div>
+        `;
+        return;
+      }
+
+      if (state.view === 'no-matches') {
+        resultsRegion.innerHTML = `
+          <p class="font-label text-label-md text-on-surface-muted tabular-nums">${summaryText}</p>
+          <div class="w-full bg-surface border border-outline rounded-md p-2xl flex flex-col items-center justify-center text-center min-h-[220px]">
+            <p class="font-body text-body-md text-on-surface-muted text-pretty" data-design-text-token="body-md">
+              No restaurants match these choices. Try a wider area, another budget or a lower rating.
+            </p>
+          </div>
+        `;
+        return;
+      }
+
+      const isFallback = state.view === 'fallback';
+      resultsRegion.innerHTML = `
+        <p id="search-summary-line" class="font-label text-label-md text-on-surface-muted tabular-nums" data-design-text-token="label-md">
+          ${summaryText}
+        </p>
+
+        <div id="banners-stack" class="flex flex-col gap-md">
+          ${isFallback ? `
+            <div role="region" aria-label="Fallback warning" data-component-id="banner-warning" data-component-type="banner" data-component-variant="warning" class="flex items-start gap-md p-lg rounded-md bg-warning-container border border-warning/30 text-on-warning-container">
+              <span class="material-symbols-outlined text-title-lg text-warning shrink-0" aria-hidden="true">warning</span>
+              <p class="font-body text-body-md text-on-warning-container text-pretty" data-design-text-token="body-md">
+                AI recommendations are unavailable right now, so these are ranked by rating, popularity and cuisine match.
+              </p>
+            </div>
+          ` : `
+            <div role="region" aria-label="Rating notice" data-component-id="banner-info" data-component-type="banner" data-component-variant="info" class="flex items-start gap-md p-lg rounded-md bg-info-container border border-info/30 text-on-info-container">
+              <span class="material-symbols-outlined text-title-lg text-info shrink-0" aria-hidden="true">info</span>
+              <p class="font-body text-body-md text-on-info-container text-pretty" data-design-text-token="body-md">
+                Few exact matches, so we also included restaurants rated slightly lower.
+              </p>
+            </div>
+          `}
+          <div role="region" aria-label="Data disclaimer" data-component-id="banner-info" data-component-type="banner" data-component-variant="info" class="flex items-start gap-md p-lg rounded-md bg-info-container border border-info/30 text-on-info-container">
+            <span class="material-symbols-outlined text-title-lg text-info shrink-0" aria-hidden="true">info</span>
+            <p class="font-body text-body-md text-on-info-container text-pretty" data-design-text-token="body-md">
+              Our data can't confirm everything you typed, such as allergies, diets, atmosphere or speed of service. Please check with the restaurant.
+            </p>
+          </div>
+        </div>
+
+        ${isFallback ? '' : `
+          <article id="ai-summary-card" data-component-id="card-outlined" data-component-type="card" data-component-variant="outlined" class="w-full bg-surface border border-outline rounded-md p-lg flex flex-col gap-sm">
+            <header class="flex items-center gap-sm">
+              <span class="material-symbols-outlined text-title-md text-primary" aria-hidden="true">auto_awesome</span>
+              <h2 class="font-title text-title-md text-on-surface" data-design-text-token="title-md">AI summary</h2>
+            </header>
+            <p class="font-body text-body-md text-on-surface-muted text-pretty" data-design-text-token="body-md">
+              Koramangala has a strong cluster of relaxed Italian kitchens around 4th to 7th Block. These five picks balance wood-fired pizzas, handmade pastas, and comfortable seating within or near your ₹301–600 range for two.
+            </p>
+          </article>
+        `}
+
+        <div id="restaurant-list" class="flex flex-col gap-lg">
+          ${renderRestaurantCards(isFallback)}
+        </div>
+      `;
+    }
+
+    function setButtonLoading(loading) {
+      submitBtn.disabled = loading;
+      if (loading) {
+        submitBtn.className = 'w-full min-h-[48px] inline-flex items-center justify-center gap-sm px-xl py-md rounded-md bg-surface-elevated text-on-surface-muted border border-outline font-label text-label-lg cursor-not-allowed';
+        submitBtn.innerHTML = '<span class="material-symbols-outlined text-title-lg animate-spin" aria-hidden="true">progress_activity</span><span data-design-text-token="label-lg">Searching…</span>';
+      } else {
+        submitBtn.className = 'w-full min-h-[48px] inline-flex items-center justify-center gap-sm px-xl py-md rounded-md bg-primary text-on-primary font-label text-label-lg transition-colors duration-state-change ease-state-change hover:opacity-90 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-outline-focus';
+        submitBtn.innerHTML = '<span data-design-text-token="label-lg">Get recommendations</span>';
+      }
+    }
+
+    document.getElementById('search-form').addEventListener('submit', (e) => {
+      e.preventDefault();
+      state.view = 'loading';
+      setButtonLoading(true);
+      renderResultsRegion();
+      setTimeout(() => {
+        setButtonLoading(false);
+        if (state.minRating >= 4.8) {
+          state.view = 'no-matches';
+        } else if (state.wishes.toLowerCase().includes('fallback') || state.wishes.toLowerCase().includes('offline')) {
+          state.view = 'fallback';
+        } else {
+          state.view = 'results';
+        }
+        renderResultsRegion();
+      }, 700);
+    });
+
+    resetBtn.addEventListener('click', () => {
+      state.area = 'All of Bangalore';
+      areaInput.value = state.area;
+      state.minRating = 3.5;
+      ratingSlider.value = '3.5';
+      ratingValue.textContent = '3.5';
+      state.cuisines = [];
+      state.wishes = '';
+      extraWishes.value = '';
+      charCounter.textContent = '0 / 300';
+      state.view = 'empty';
+      renderCuisines();
+      renderResultsRegion();
+    });
+
+    renderCuisines();
+    renderResultsRegion();
+  </script>
+
+
+</body></html>
