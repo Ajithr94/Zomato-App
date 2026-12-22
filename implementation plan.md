@@ -242,10 +242,12 @@ Measured: a full 25-candidate request uses about 2,300 prompt and 500 completion
 
 Build this only if another application needs the service. Streamlit can call `recommender.py` directly.
 
-- [ ] Add `POST /recommendations`, `GET /meta/locations`, `GET /meta/cuisines` and `GET /health`, following section 6 of `architecture.md`.
-- [ ] Add FastAPI and Uvicorn to `requirements.txt`, and test valid, invalid and no-match requests.
+- [x] Add `POST /recommendations`, `GET /meta/locations`, `GET /meta/cuisines` and `GET /health`, following section 6 of `architecture.md`. Built under `/api/` for Vercel, plus `GET /api/meta/budgets`.
+- [x] Add FastAPI to `requirements.txt` (Uvicorn and httpx went to `requirements-dev.txt`, since Vercel does not need them), and test valid, invalid and no-match requests.
 
 **Done when:** the endpoints match the documented contract and their tests pass.
+
+**Status:** done, as part of the Vercel work in `deployment plan.md`. `src/api/server.py` holds the API, `tests/test_api.py` its 13 tests, and `public/` a static web page that uses it.
 
 ## 11. Risks
 

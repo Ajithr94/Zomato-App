@@ -10,5 +10,12 @@ __pycache__/
 *.py[cod]
 .pytest_cache/
 
-# Downloaded and generated data (rebuild with scripts/build_dataset.py)
-data/
+# Downloaded and generated data (rebuild with scripts/build_dataset.py).
+# Only the processed file is committed, because the Vercel API reads it.
+data/*
+!data/processed/
+data/processed/*
+!data/processed/restaurants.parquet
+
+# Vercel CLI project link
+.vercel/
