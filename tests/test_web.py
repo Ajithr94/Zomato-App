@@ -97,3 +97,16 @@ def test_deploy_requirements_leave_out_dev_tools():
 
 def test_python_version_matches_vercel_default():
     assert (ROOT / ".python-version").read_text(encoding="utf-8").strip() == "3.12"
+
+
+def test_photos_the_script_uses_exist_and_are_small():
+    photos = set(re.findall(r'"(/images/[\w.-]+)"', APP_JS))
+    assert photos, "app.js should name its illustrative photos"
+    for photo in photos:
+        path = PUBLIC / photo.lstrip("/")
+        assert path.is_file(), photo
+        assert path.stat().st_size < 200_000, f"{photo} is too large for a page image"
+
+
+def test_cards_label_photos_as_illustrative():
+    assert "Illustrative photo" in APP_JS

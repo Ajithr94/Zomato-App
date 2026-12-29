@@ -271,6 +271,7 @@ Set these in `.env`. The other settings, such as budget limits, are in `src/conf
 
 - **Bangalore only.** The data has no other cities.
 - **Fixed snapshot.** Ratings and prices are not live, and a restaurant may have closed.
+- **No restaurant photos.** The web version's photos are illustrative and labelled as such. "Nearby areas" come from a fixed neighbourhood list, not from distances, and saved places stay in your browser only.
 - **No opening hours, distances or table availability,** so "open now" and "near me" don't work.
 - **Allergies and diets can't be checked.** The same goes for wishes such as "family-friendly" or "quiet". The app says so, but always ask the restaurant.
 - **AI wording can be wrong.** Code checks that every restaurant is real, that ratings, votes and prices are correct, and that common promises such as "live music" aren't made without evidence. Other wording isn't checked.
@@ -298,7 +299,7 @@ Set these in `.env`. The other settings, such as budget limits, are in `src/conf
 | `src/recommender.py` | Runs the whole flow |
 | `src/app/` | Streamlit interface: `ui.py` (form and flow), `views.py` (result cards), `style.py` (dark theme CSS) |
 | `src/api/server.py`, `main.py` | REST API for the web version; `main.py` is Vercel's entrypoint |
-| `public/` | Web version's page: `index.html`, `styles.css`, `app.js` (form and results), `motion.js` (GSAP animations) |
+| `public/` | Web version's page: `index.html`, `styles.css`, `app.js` (hero search, form, results, saved places), `motion.js` (GSAP animations), `images/` (illustrative food photos) |
 | `vercel.json`, `requirements.txt` | Vercel setup and the packages deployed; `requirements-dev.txt` adds local tools |
 | `scripts/` | Commands to build, search and evaluate |
 

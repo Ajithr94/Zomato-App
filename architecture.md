@@ -101,7 +101,7 @@ This describes the system as built. `implementation plan.md` records why some ch
 │   │   ├── motion.js         # GSAP animations
 │   │   └── vendor/gsap/      # GSAP 3.15.1, unchanged
 │   └── api/server.py         # FastAPI routes for the web version
-├── public/                   # web version: index.html, styles.css, app.js, motion.js, vendor/gsap
+├── public/                   # web version: index.html, styles.css, app.js, motion.js, images/, vendor/gsap
 ├── scripts/
 │   ├── build_dataset.py      # runs ingestion end to end
 │   ├── recommend_cli.py      # one search from the command line
