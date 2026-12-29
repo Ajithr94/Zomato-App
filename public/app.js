@@ -1,4 +1,4 @@
-/* Bangalore Bites, web version: form, API calls and results.
+/* Bangalore Bites, web version: hero search, form, API calls, results, saved places.
  *
  * Safety rule: every value from the API (restaurant names, AI text, notices) goes into the
  * page as text, through h() and textContent. Nothing here parses a string as HTML, so no value can add
@@ -7,7 +7,7 @@
 "use strict";
 
 (() => {
-  // Material Symbols paths, the same as src/app/style.py.
+  // Material Symbols paths, the same as src/app/style.py, plus a few for this page.
   const ICONS = {
     restaurant: "M11 9H9V2H7v7H5V2H3v7c0 2.12 1.66 3.84 3.75 3.97V22h2.5v-9.03C11.34 12.84 13 11.12 13 9V2h-2v7zm5-3v8h2.5v8H21V2c-2.76 0-5 2.24-5 4z",
     location: "M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zM7 9c0-2.76 2.24-5 5-5s5 2.24 5 5c0 2.88-2.88 7.19-5 9.88C9.92 16.21 7 11.85 7 9zm5 2.5a2.5 2.5 0 1 0 0-5 2.5 2.5 0 0 0 0 5z",
@@ -22,18 +22,58 @@
     expand: "M16.59 8.59 12 13.17 7.41 8.59 6 10l6 6 6-6z",
     close: "M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z",
     progress: "M12 2a10 10 0 1 0 10 10h-2a8 8 0 1 1-8-8V2z",
+    bookmark: "M17 3H7c-1.1 0-1.99.9-1.99 2L5 21l7-3 7 3V5c0-1.1-.9-2-2-2zm0 15-5-2.18L7 18V5h10v13z",
+    bookmarked: "M17 3H7c-1.1 0-1.99.9-1.99 2L5 21l7-3 7 3V5c0-1.1-.9-2-2-2z",
+    arrow: "M12 4l-1.41 1.41L16.17 11H4v2h12.17l-5.58 5.59L12 20l8-8z",
   };
 
   const DEFAULTS = {
     location: "Bangalore", budget: "medium", cuisines: [], minRating: 3.5,
     includeUnrated: false, extra: "",
   };
-  // One-click searches on the welcome screen. Shown only if the data has the area and cuisines.
-  const EXAMPLES = [
-    ["Italian in Koramangala", { location: "Koramangala", cuisines: ["Italian"] }],
-    ["Cafes in Indiranagar", { location: "Indiranagar", cuisines: ["Cafe"] }],
-    ["Budget biryani in BTM", { location: "BTM", budget: "low", cuisines: ["Biryani"] }],
+  // One-click searches under the hero bar. Shown only if the data has the area they name.
+  const VIBES = [
+    ["Date night", "Italian dinner in Indiranagar for a date night"],
+    ["Breakfast darshini", "South Indian breakfast in Jayanagar under ₹300"],
+    ["Quiet Italian", "Quiet Italian dinner in Koramangala under ₹600"],
+    ["Filter coffee", "Cafe in Malleshwaram with good filter coffee"],
+    ["Group dinner", "North Indian dinner in Indiranagar for a big group"],
+    ["Biryani run", "Biryani in BTM under ₹300"],
   ];
+  // Popular cuisines offered as one-tap chips under the cuisine box.
+  const POPULAR_CUISINES = ["North Indian", "South Indian", "Chinese", "Biryani", "Cafe", "Italian", "Continental", "Desserts"];
+  // Words people type for a cuisine the data names differently.
+  const CUISINE_WORDS = [
+    [/\b(dosas?|idlis?|vadas?|darshini|tiffin|breakfast)\b/, "South Indian"],
+    [/\b(momos?|dumplings?)\b/, "Momos"],
+    [/\b(noodles?|ramen|hakka)\b/, "Chinese"],
+    [/\b(coffee|espresso|latte)\b/, "Cafe"],
+    [/\bbiriyani\b/, "Biryani"],
+    [/\b(sweets?|dessert)\b/, "Desserts"],
+  ];
+  // Neighbouring areas, by common Bangalore geography. Used only to suggest other searches.
+  const NEIGHBOURS = {
+    Koramangala: ["HSR", "BTM", "Ejipura", "Indiranagar", "Domlur", "Jayanagar"],
+    Indiranagar: ["Domlur", "Ulsoor", "Old Airport Road", "CV Raman Nagar", "Koramangala", "Kammanahalli"],
+    HSR: ["Koramangala", "BTM", "Bellandur", "Sarjapur Road", "Bommanahalli", "Electronic City"],
+    BTM: ["Koramangala", "HSR", "JP Nagar", "Jayanagar", "Bannerghatta Road", "Bommanahalli"],
+    Jayanagar: ["JP Nagar", "Basavanagudi", "BTM", "Banashankari", "Wilson Garden", "Koramangala"],
+    "JP Nagar": ["Jayanagar", "BTM", "Bannerghatta Road", "Banashankari", "Kumaraswamy Layout", "Uttarahalli"],
+    Whitefield: ["Marathahalli", "Brookefield", "KR Puram", "ITPL Main Road, Whitefield", "Varthur Main Road, Whitefield", "Old Airport Road"],
+    Marathahalli: ["Whitefield", "Bellandur", "Brookefield", "Old Airport Road", "Kaggadasapura", "Sarjapur Road"],
+    "MG Road": ["Brigade Road", "Church Street", "Residency Road", "St. Marks Road", "Ulsoor", "Lavelle Road"],
+    "Brigade Road": ["MG Road", "Church Street", "Residency Road", "Richmond Road", "St. Marks Road", "Lavelle Road"],
+    Malleshwaram: ["Rajajinagar", "Seshadripuram", "Sadashiv Nagar", "Yeshwantpur", "Vasanth Nagar", "Basaveshwara Nagar"],
+    Bellandur: ["Sarjapur Road", "Marathahalli", "HSR", "Koramangala", "Brookefield", "Kaggadasapura"],
+  };
+  const POPULAR_AREAS = ["Koramangala", "Indiranagar", "HSR", "Jayanagar", "Whitefield", "MG Road", "Malleshwaram", "BTM"];
+  // Illustrative photos. The data has no restaurant photos, so cards say so.
+  const PHOTOS = {
+    south: "/images/dosa.webp", italian: "/images/pizza.webp", general: "/images/courtyard.webp",
+  };
+  const CROPS = ["50% 55%", "28% 60%", "72% 50%", "45% 72%", "62% 40%", "35% 45%"];
+  const SAVED_KEY = "bb-saved-v1";
+
   const PHONE = window.matchMedia("(max-width: 640px)");
   const STILL = window.matchMedia("(prefers-reduced-motion: reduce)");
 
@@ -45,6 +85,7 @@
   let meta = { city: "Bangalore", locations: [], cuisines: [], budgets: [] };
   let state = { ...DEFAULTS, cuisines: [] };
   let busy = false;
+  let saved = loadSaved();
 
   // ---------- Building blocks ----------
 
@@ -78,6 +119,8 @@
   const areaLabel = (area) => (area === meta.city ? `All of ${meta.city}` : area);
   const capitalize = (text) => text.charAt(0).toUpperCase() + text.slice(1);
   const number = (value) => Number(value).toLocaleString("en-US");
+  const escapeRegExp = (text) => text.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+  const scrollBehavior = () => (STILL.matches ? "auto" : "smooth");
 
   function describeSearch(prefs) {
     const parts = [
@@ -122,6 +165,54 @@
     });
     const body = await response.json().catch(() => ({}));
     return { status: response.status, body };
+  }
+
+  // ---------- Saved places (this device only) ----------
+
+  function loadSaved() {
+    try {
+      const list = JSON.parse(localStorage.getItem(SAVED_KEY) || "[]");
+      return Array.isArray(list)
+        ? list.filter((item) => item && typeof item.id === "string" && typeof item.name === "string")
+        : [];
+    } catch {
+      return [];
+    }
+  }
+
+  function storeSaved() {
+    try { localStorage.setItem(SAVED_KEY, JSON.stringify(saved)); } catch { /* storage may be off */ }
+  }
+
+  const isSaved = (id) => saved.some((item) => item.id === id);
+
+  function drawSavedCount(bump = false) {
+    const badge = $("saved-count");
+    badge.textContent = String(saved.length);
+    if (bump && !STILL.matches) {
+      badge.classList.remove("bb-bump");
+      void badge.offsetWidth;  // restart the animation
+      badge.classList.add("bb-bump");
+    }
+  }
+
+  function saveButton(item) {
+    const button = h("button", { type: "button", class: "bb-save" });
+    const draw = () => {
+      const on = isSaved(item.id);
+      button.setAttribute("aria-pressed", on ? "true" : "false");
+      button.setAttribute("aria-label", on ? `Remove ${item.name} from saved` : `Save ${item.name}`);
+      button.replaceChildren(icon(on ? "bookmarked" : "bookmark"));
+    };
+    button.addEventListener("click", () => {
+      saved = isSaved(item.id) ? saved.filter((s) => s.id !== item.id) : [...saved, { ...item }];
+      storeSaved();
+      draw();
+      drawSavedCount(true);
+      if (results.dataset.view === "saved") showSaved();
+    });
+    draw();
+    return button;
   }
 
   // ---------- Combobox (area and cuisines) ----------
@@ -182,6 +273,104 @@
     return { close };
   }
 
+  // ---------- Hero: sentence search, budget pills, popular searches ----------
+
+  /** Upper price limits of the low and medium tiers, read from the budget labels. */
+  function budgetLimits() {
+    const numbers = (tier) => (meta.budgets.find((b) => b.value === tier)?.range.match(/\d[\d,]*/g) || [])
+      .map((n) => Number(n.replace(/,/g, "")));
+    return { low: numbers("low").at(-1) ?? 300, medium: numbers("medium").at(-1) ?? 600 };
+  }
+
+  /** Pick an area, cuisines and a budget out of a sentence. Anything not found stays unset. */
+  function parseSentence(text) {
+    const lower = ` ${text.toLowerCase()} `;
+    const found = {};
+    const word = (phrase) => new RegExp(`(^|[^a-z0-9])${escapeRegExp(phrase.toLowerCase())}(e?s)?([^a-z0-9]|$)`);
+
+    const areas = meta.locations.filter((a) => a !== meta.city).sort((a, b) => b.length - a.length);
+    const area = areas.find((a) => word(a).test(lower));
+    if (area) found.location = area;
+    else if (/\b(anywhere|all of bangalore|bengaluru|bangalore)\b/.test(lower)) found.location = meta.city;
+
+    const cuisines = meta.cuisines.filter((c) => word(c).test(lower));
+    for (const [pattern, cuisine] of CUISINE_WORDS) {
+      if (pattern.test(lower) && meta.cuisines.includes(cuisine)) cuisines.push(cuisine);
+    }
+    found.cuisines = [...new Set(cuisines)].slice(0, 20);
+
+    const limits = budgetLimits();
+    const price = lower.match(/(?:under|below|less than|up ?to|within|max)\s*(?:₹|rs\.?|inr)?\s*(\d[\d,]{1,6})/);
+    if (price) {
+      const amount = Number(price[1].replace(/,/g, ""));
+      found.budget = amount <= limits.low ? "low" : amount <= limits.medium ? "medium" : "high";
+    } else if (/\b(cheap|budget|inexpensive|affordable|pocket[- ]friendly)\b/.test(lower)) {
+      found.budget = "low";
+    } else if (/\b(fancy|upscale|fine dining|splurge|luxury|premium)\b/.test(lower)) {
+      found.budget = "high";
+    }
+    return found;
+  }
+
+  function buildHero() {
+    const select = $("hero-area");
+    select.replaceChildren(...meta.locations.map((area) => h("option", { value: area }, areaLabel(area))));
+    select.addEventListener("change", () => { state.location = select.value; $("area-input").value = areaLabel(state.location); });
+
+    const pills = meta.budgets.map((tier) =>
+      h("button", {
+        type: "button", class: "bb-chip-btn", "data-budget": tier.value, "aria-pressed": "false",
+        "aria-label": `${tier.label} budget, ${tier.range}`,
+        onclick: () => { state.budget = tier.value; syncBudget(); },
+      }, tier.range));
+    $("hero-budgets").append(...pills);
+
+    const vibes = VIBES.filter(([, sentence]) => parseSentence(sentence).location);
+    $("vibes").replaceChildren(...vibes.map(([label, sentence]) =>
+      h("button", {
+        type: "button", class: "bb-chip-btn", "aria-pressed": "false",
+        onclick: (event) => {
+          $("sentence-input").value = sentence;
+          $("vibes").querySelectorAll("button").forEach((b) => b.setAttribute("aria-pressed", b === event.currentTarget ? "true" : "false"));
+          heroSearch();
+        },
+      }, label)));
+
+    $("sentence-form").addEventListener("submit", (event) => { event.preventDefault(); heroSearch(); });
+    $("sentence-input").addEventListener("input", () => {
+      $("vibes").querySelectorAll("button").forEach((b) => b.setAttribute("aria-pressed", "false"));
+    });
+  }
+
+  function heroSearch() {
+    if (busy) return;
+    const sentence = $("sentence-input").value.split(/\s+/).filter(Boolean).join(" ").slice(0, 300);
+    if (sentence) {
+      const found = parseSentence(sentence);
+      fillForm({
+        ...state,
+        location: found.location ?? state.location,
+        budget: found.budget ?? state.budget,
+        cuisines: found.cuisines,
+        extra: sentence,
+      });
+    }
+    $("smart-picks").scrollIntoView({ behavior: scrollBehavior(), block: "start" });
+    runSearch();
+  }
+
+  /** Keep the hero's area and budget in step with the search panel. */
+  function syncHero() {
+    $("hero-area").value = state.location;
+    syncBudget();
+  }
+
+  function syncBudget() {
+    form.querySelectorAll('input[name="budget"]').forEach((radio) => { radio.checked = radio.value === state.budget; });
+    $("hero-budgets").querySelectorAll("button").forEach((pill) =>
+      pill.setAttribute("aria-pressed", pill.dataset.budget === state.budget ? "true" : "false"));
+  }
+
   // ---------- Form ----------
 
   function buildForm() {
@@ -193,12 +382,12 @@
         h("span", { class: "bb-tile-label" }, tier.label),
         h("span", { class: "bb-tile-range" }, tier.range)));
     $("budget-tiles").replaceChildren(...tiles);
-    $("budget-tiles").addEventListener("change", (event) => { state.budget = event.target.value; });
+    $("budget-tiles").addEventListener("change", (event) => { state.budget = event.target.value; syncBudget(); });
 
     const area = $("area-input");
     combobox({
       input: area, list: $("area-list"), options: () => meta.locations, label: areaLabel,
-      onPick: (value) => { state.location = value; area.value = areaLabel(value); },
+      onPick: (value) => { state.location = value; area.value = areaLabel(value); syncHero(); },
     });
     area.addEventListener("blur", () => setTimeout(() => { area.value = areaLabel(state.location); }, 120));
 
@@ -206,7 +395,7 @@
     combobox({
       input: cuisineInput, list: $("cuisine-list"), keepOpen: true,
       options: () => meta.cuisines.filter((c) => !state.cuisines.includes(c)),
-      onPick: (value) => { state.cuisines = [...state.cuisines, value]; drawCuisines(); },
+      onPick: (value) => addCuisine(value),
     });
     cuisineInput.addEventListener("keydown", (event) => {
       if (event.key === "Backspace" && !cuisineInput.value && state.cuisines.length) {
@@ -226,7 +415,22 @@
     });
 
     form.addEventListener("submit", (event) => { event.preventDefault(); runSearch(); });
-    $("reset").addEventListener("click", () => { fillForm(DEFAULTS); showWelcome(); });
+    $("reset").addEventListener("click", () => {
+      fillForm(DEFAULTS);
+      $("sentence-input").value = "";
+      $("vibes").querySelectorAll("button").forEach((b) => b.setAttribute("aria-pressed", "false"));
+      showWelcome();
+    });
+    $("saved-link").addEventListener("click", () => {
+      showSaved();
+      $("smart-picks").scrollIntoView({ behavior: scrollBehavior(), block: "start" });
+    });
+  }
+
+  function addCuisine(name) {
+    if (state.cuisines.includes(name) || state.cuisines.length >= 20) return;
+    state.cuisines = [...state.cuisines, name];
+    drawCuisines();
   }
 
   function drawCuisines() {
@@ -238,24 +442,28 @@
         }, icon("close"))));
     $("cuisine-chips").replaceChildren(...chips);
     $("cuisine-input").placeholder = state.cuisines.length ? "Add another" : "Any cuisine";
+    const offers = POPULAR_CUISINES.filter((c) => meta.cuisines.includes(c) && !state.cuisines.includes(c)).slice(0, 6);
+    $("cuisine-suggest").replaceChildren(...offers.map((name) =>
+      h("button", { type: "button", "aria-label": `Add ${name}`, onclick: () => addCuisine(name) }, `+ ${name}`)));
   }
 
   function fillForm(values) {
     state = { ...DEFAULTS, ...values, cuisines: [...(values.cuisines || [])] };
     $("area-input").value = areaLabel(state.location);
-    form.querySelectorAll('input[name="budget"]').forEach((radio) => { radio.checked = radio.value === state.budget; });
     drawCuisines();
     $("rating").value = String(state.minRating);
     $("rating-value").textContent = state.minRating.toFixed(1);
     $("include-unrated").checked = state.includeUnrated;
     $("extra").value = state.extra;
     $("extra-count").textContent = `${state.extra.length} / 300`;
+    syncHero();
   }
 
   function setBusy(value) {
     busy = value;
     submit.disabled = value;
     $("reset").disabled = value;
+    $("hero-submit").disabled = value;
     submit.replaceChildren(...(value
       ? [icon("progress", "bb-spinner"), "Searching…"]
       : ["Get recommendations"]));
@@ -281,10 +489,18 @@
     ];
   }
 
-  function card(item) {
+  function photoFor(item) {
+    const kinds = item.cuisines.map((c) => c.toLowerCase());
+    const has = (...names) => kinds.some((k) => names.some((n) => k.includes(n)));
+    if (has("south indian", "andhra", "kerala", "chettinad", "biryani", "udupi", "mangalorean", "hyderabadi")) return PHOTOS.south;
+    if (has("italian", "pizza", "continental", "european", "mediterranean", "cafe", "bakery")) return PHOTOS.italian;
+    return PHOTOS.general;
+  }
+
+  function card(item, { savedView = false } = {}) {
     let badge = null;
-    if (item.unmet.length) badge = h("span", { class: "bb-near" }, `Near match: different ${item.unmet.join(" and ")}`);
-    else if (item.rank === 1) badge = h("span", { class: "bb-top" }, icon("star"), "Top pick");
+    if (!savedView && item.unmet.length) badge = h("span", { class: "bb-near" }, `Near match: different ${item.unmet.join(" and ")}`);
+    else if (!savedView && item.rank === 1) badge = h("span", { class: "bb-top" }, icon("star"), "Top pick");
     const place = [item.location, item.rest_type].filter(Boolean).join(" · ");
     const cost = item.cost_for_two === null
       ? ["Cost not available"]
@@ -293,45 +509,108 @@
       ? [icon("sparkle", "bb-accent"), "Why it fits (AI)"]
       : [icon("database"), "From the restaurant data"];
     return h("article", { class: "bb-card bb-result" },
-      h("div", { class: "bb-card-head" },
-        h("div", { class: "bb-name" }, h("span", { class: "bb-rank" }, item.rank), h("h3", {}, item.name)),
-        badge),
-      h("p", { class: "bb-meta" }, icon("location"), h("span", {}, place)),
-      h("div", { class: "bb-chips" }, item.cuisines.map((c) => h("span", { class: "bb-chip" }, c))),
-      h("div", { class: "bb-facts" },
-        h("span", { class: "bb-fact" }, icon("star", "bb-accent"), h("span", {}, ...ratingText(item.rating, item.votes))),
-        h("span", { class: "bb-fact bb-fact-muted" }, icon("rupee"), h("span", {}, ...cost))),
-      h("div", { class: "bb-why" },
-        h("div", { class: "bb-why-label" }, ...why),
-        h("p", { class: "bb-text" }, item.explanation)));
+      h("div", { class: "bb-photo" },
+        h("img", {
+          src: photoFor(item), alt: "", loading: "lazy", width: "1200", height: "670",
+          style: `object-position:${CROPS[(item.rank - 1) % CROPS.length]}`,
+        }),
+        h("span", { class: "bb-photo-tag" }, "Illustrative photo")),
+      h("div", { class: "bb-result-body" },
+        h("div", { class: "bb-card-head" },
+          h("div", { class: "bb-name" }, h("span", { class: "bb-rank" }, item.rank), h("h3", {}, item.name)),
+          h("div", { class: "bb-card-actions" }, badge, saveButton(item))),
+        h("p", { class: "bb-meta" }, icon("location"), h("span", {}, place)),
+        h("div", { class: "bb-chips" }, item.cuisines.map((c) => h("span", { class: "bb-chip" }, c))),
+        h("div", { class: "bb-facts" },
+          h("span", { class: "bb-fact" }, icon("star", "bb-accent"), h("span", {}, ...ratingText(item.rating, item.votes))),
+          h("span", { class: "bb-fact bb-fact-muted" }, icon("rupee"), h("span", {}, ...cost))),
+        h("div", { class: "bb-why" },
+          h("div", { class: "bb-why-label" }, ...why),
+          h("p", { class: "bb-text" }, item.explanation))));
+  }
+
+  function nearbyAreas(location) {
+    const group = Object.keys(NEIGHBOURS).find((name) => location === name || location.startsWith(`${name} `));
+    const list = (group ? NEIGHBOURS[group] : POPULAR_AREAS)
+      .filter((area) => meta.locations.includes(area) && area !== location && area !== group);
+    return { areas: list.slice(0, 6), near: Boolean(group) };
+  }
+
+  function nearbySection(prefs) {
+    const { areas, near } = nearbyAreas(prefs.location);
+    if (!areas.length) return null;
+    const photos = [PHOTOS.general, PHOTOS.south, PHOTOS.italian];
+    return h("section", { class: "bb-nearby", "aria-labelledby": "nearby-title" },
+      h("div", {},
+        h("h2", { class: "bb-nearby-title", id: "nearby-title" }, near ? "Nearby areas to explore" : "Popular areas to explore"),
+        h("p", { class: "bb-nearby-note" }, near
+          ? `The same search in neighbourhoods close to ${prefs.location}.`
+          : "The same search in another well-loved neighbourhood.")),
+      h("div", { class: "bb-strip" }, areas.map((area, index) =>
+        h("button", {
+          type: "button", class: "bb-area-card", "aria-label": `Run the same search in ${area}`,
+          onclick: () => {
+            fillForm({ ...state, location: area });
+            $("smart-picks").scrollIntoView({ behavior: scrollBehavior(), block: "start" });
+            runSearch();
+          },
+        },
+          h("img", { src: photos[index % photos.length], alt: "", loading: "lazy", width: "1200", height: "670",
+            style: `object-position:${CROPS[(index + 2) % CROPS.length]}` }),
+          h("span", { class: "bb-area-card-body" },
+            h("span", { class: "bb-area-name" }, area),
+            h("span", { class: "bb-area-sub" }, `${capitalize(prefs.budget)} · ${prefs.cuisines.join(", ") || "Any cuisine"}`),
+            h("span", { class: "bb-area-go" }, `Search ${area}`, icon("arrow")))))));
+  }
+
+  function setView(name, ...children) {
+    results.dataset.view = name;
+    results.replaceChildren(...children);
   }
 
   function showWelcome() {
     const steps = [
-      ["location", "Pick an area and a budget for two."],
-      ["restaurant", "Add cuisines and a minimum rating, if you like."],
-      ["sparkle", "Tell us anything else. The AI explains why each place fits."],
+      ["sparkle", "Describe what you feel like in the search bar above."],
+      ["location", "Or pick an area, a budget and cuisines in this panel."],
+      ["restaurant", "The AI explains why each place fits. Save the ones you like."],
     ];
-    const examples = EXAMPLES.filter(([, values]) =>
-      meta.locations.includes(values.location) && values.cuisines.every((c) => meta.cuisines.includes(c)));
-    results.replaceChildren(h("div", { class: "bb-welcome" },
+    setView("welcome", h("div", { class: "bb-welcome" },
       h("div", { class: "bb-intro" },
         h("div", { class: "bb-hero-icon" }, icon("restaurant")),
         h("h2", { class: "bb-intro-title" }, "Where shall we eat?"),
         h("p", { class: "bb-intro-text" }, "Pick your preferences and press Get recommendations."),
         h("ol", { class: "bb-steps" }, steps.map(([name, words]) => h("li", {}, icon(name, "bb-accent"), h("span", {}, words)))),
-        h("p", { class: "bb-note" }, `Covers ${meta.city} only. Ratings and prices are a fixed snapshot, so check with the restaurant before you go.`)),
-      examples.length ? h("p", { class: "bb-try" }, "Or try a popular search") : null,
-      examples.length ? h("div", { class: "bb-examples" }, examples.map(([label, values]) =>
-        h("button", { type: "button", onclick: () => { fillForm(values); runSearch(); } }, label))) : null));
+        h("p", { class: "bb-note" }, `Covers ${meta.city} only. Ratings and prices are a fixed snapshot, so check with the restaurant before you go.`))));
+  }
+
+  function showSaved() {
+    if (!saved.length) {
+      setView("saved", h("div", { class: "bb-welcome" },
+        h("div", { class: "bb-intro" },
+          h("div", { class: "bb-hero-icon" }, icon("bookmark")),
+          h("h2", { class: "bb-intro-title", tabindex: "-1" }, "No saved places yet"),
+          h("p", { class: "bb-intro-text" }, "Tap the bookmark on any restaurant to keep it here."),
+          h("p", { class: "bb-note" }, "Saved places stay in this browser only."))));
+      return afterResults();
+    }
+    setView("saved", h("div", { class: "bb-stack bb-stagger" },
+      h("div", { class: "bb-results-head bb-anchor" },
+        h("div", {},
+          h("h2", { class: "bb-results-title", tabindex: "-1" }, `Saved places (${saved.length})`),
+          h("p", { class: "bb-search" }, "Kept in this browser only.")),
+        h("a", { class: "bb-edit", href: "#find-a-place" }, icon("tune"), "New search")),
+      saved.map((item, index) => card({ ...item, rank: index + 1 }, { savedView: true }))));
+    afterResults();
   }
 
   function showLoading(prefs) {
     const bone = (width, extra = "") => h("div", { class: "bb-bone", style: `width:${width};${extra}` });
     const skeleton = () => h("div", { class: "bb-card bb-skeleton" },
-      h("div", { style: "display:flex;gap:12px;align-items:center" }, bone("32px", "height:32px;border-radius:9999px"), bone("12rem")),
-      bone("16rem"), bone("100%"), bone("80%"));
-    results.replaceChildren(h("div", { class: "bb-stack bb-anchor", role: "status" },
+      h("div", { class: "bb-skeleton-photo" }),
+      h("div", { class: "bb-skeleton-body" },
+        h("div", { style: "display:flex;gap:12px;align-items:center" }, bone("36px", "height:36px;border-radius:9999px"), bone("12rem")),
+        bone("16rem"), bone("100%"), bone("80%")));
+    setView("loading", h("div", { class: "bb-stack bb-anchor", role: "status" },
       h("div", {},
         h("p", { class: "bb-loading-title" }, "Finding and comparing restaurants",
           h("span", { class: "bb-dots", "aria-hidden": "true" }, h("span", {}, "."), h("span", {}, "."), h("span", {}, "."))),
@@ -343,18 +622,19 @@
     if (!body.recommendations.length) {
       const message = body.notices.map((n) => n.text).join(" ")
         || "No restaurants match these choices. Try a wider area, another budget or a lower rating.";
-      results.replaceChildren(h("div", { class: "bb-stack bb-stagger" },
+      setView("results", h("div", { class: "bb-stack bb-stagger" },
         searchLine(prefs),
         h("div", { class: "bb-card bb-empty bb-anchor" },
           h("div", { class: "bb-hero-icon bb-hero-muted" }, icon("search")),
           h("h2", { class: "bb-intro-title", tabindex: "-1" }, "No matches"),
-          h("p", {}, message))));
+          h("p", {}, message)),
+        nearbySection(prefs)));
       return afterResults();
     }
     const count = body.recommendations.length;
     const order = ["relaxed", "unconfirmed", "fallback"];
     const notices = [...body.notices].sort((a, b) => order.indexOf(a.kind) - order.indexOf(b.kind));
-    results.replaceChildren(h("div", { class: "bb-stack bb-stagger" },
+    setView("results", h("div", { class: "bb-stack bb-stagger" },
       h("div", { class: "bb-results-head bb-anchor" },
         h("div", {},
           h("h2", { class: "bb-results-title", tabindex: "-1" }, count === 1 ? "Your top pick" : `Your top ${count} picks`),
@@ -362,14 +642,15 @@
         h("a", { class: "bb-edit", href: "#find-a-place" }, icon("tune"), "Edit search")),
       notices.map((n) => banner(n.text, n.kind === "fallback" ? "warning" : "info")),
       body.summary ? h("div", { class: "bb-card bb-card-quiet" },
-        h("h2", { class: "bb-card-title" }, icon("sparkle", "bb-accent"), "AI summary"),
+        h("h2", { class: "bb-card-title" }, h("span", { class: "bb-badge-icon" }, icon("sparkle")), "AI summary"),
         h("p", { class: "bb-text bb-text-muted" }, body.summary)) : null,
-      body.recommendations.map(card)));
+      body.recommendations.map((item) => card(item)),
+      nearbySection(prefs)));
     afterResults();
   }
 
   function showError(prefs, message) {
-    results.replaceChildren(h("div", { class: "bb-stack bb-stagger" },
+    setView("error", h("div", { class: "bb-stack bb-stagger" },
       prefs ? searchLine(prefs) : null,
       h("div", { class: "bb-anchor" }, banner(message, "warning"))));
     afterResults();
@@ -380,7 +661,7 @@
     const heading = results.querySelector("[tabindex='-1']");
     heading?.focus({ preventScroll: true });
     if (PHONE.matches) {
-      results.querySelector(".bb-anchor")?.scrollIntoView({ behavior: STILL.matches ? "auto" : "smooth", block: "start" });
+      results.querySelector(".bb-anchor")?.scrollIntoView({ behavior: scrollBehavior(), block: "start" });
     }
   }
 
@@ -407,6 +688,7 @@
   // ---------- Start ----------
 
   document.querySelectorAll("[data-icon]").forEach((slot) => slot.replaceChildren(icon(slot.dataset.icon)));
+  drawSavedCount();
 
   async function start() {
     setBusy(true);
@@ -417,6 +699,7 @@
       submit.replaceChildren("Unavailable");
       return;
     }
+    buildHero();
     buildForm();
     fillForm(DEFAULTS);
     setBusy(false);

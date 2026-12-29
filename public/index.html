@@ -8,83 +8,150 @@
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E🍽️%3C/text%3E%3C/svg%3E">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="/styles.css">
 </head>
 <body>
+  <a class="bb-skip" href="#find-a-place">Skip to the search form</a>
+
   <header class="bb-topbar">
     <div class="bb-topbar-inner">
-      <div class="bb-brand"><span class="bb-icon-slot bb-accent" data-icon="restaurant"></span>Bangalore Bites</div>
-      <span class="bb-pill"><span class="bb-icon-slot bb-accent" data-icon="location"></span><span id="city-only">Bangalore only</span></span>
+      <a class="bb-brand" href="#hero">
+        <span class="bb-brand-mark bb-icon-slot" data-icon="restaurant"></span>
+        <span>Bangalore Bites</span>
+      </a>
+      <nav class="bb-nav" aria-label="Primary">
+        <a href="#hero">Explore</a>
+        <a href="#smart-picks">Smart Picks</a>
+        <button type="button" id="saved-link" class="bb-nav-saved">
+          Saved <span id="saved-count" class="bb-count-badge">0</span>
+        </button>
+      </nav>
+      <div class="bb-topbar-actions">
+        <span class="bb-pill"><span class="bb-icon-slot bb-accent" data-icon="location"></span><span id="city-only">Bangalore only</span></span>
+        <a class="bb-cta" href="#find-a-place" id="find-table">Find a table</a>
+      </div>
     </div>
   </header>
 
-  <main class="bb-main">
-    <section class="bb-panel" aria-labelledby="find-a-place">
-      <div class="bb-panel-head">
-        <h1 class="bb-panel-title" id="find-a-place">Find a place to eat</h1>
-        <button type="button" class="bb-link-button" id="reset">Reset</button>
+  <section id="hero" class="bb-hero" aria-labelledby="hero-heading">
+    <div class="bb-hero-inner">
+      <div class="bb-hero-copy">
+        <h1 id="hero-heading" class="bb-hero-title">Hungry?<br>We’ve <span class="bb-accent">Got You</span></h1>
+        <p class="bb-hero-lead">Find the places you’ll love across Bangalore, tailored to your mood.</p>
+
+        <form id="sentence-form" class="bb-searchbar" role="search" novalidate>
+          <span class="bb-searchbar-icon bb-icon-slot" data-icon="sparkle"></span>
+          <label class="bb-sr" for="sentence-input">Describe what you feel like eating</label>
+          <input id="sentence-input" type="search" maxlength="300" autocomplete="off"
+                 placeholder="e.g. Quiet Italian dinner in Koramangala under ₹600">
+          <span class="bb-searchbar-area">
+            <span class="bb-icon-slot" data-icon="location"></span>
+            <label class="bb-sr" for="hero-area">Area</label>
+            <select id="hero-area"></select>
+          </span>
+          <button type="submit" id="hero-submit" class="bb-searchbar-go">
+            <span class="bb-icon-slot" data-icon="search"></span><span>Search</span>
+          </button>
+        </form>
+        <p class="bb-hero-note">We pick the area, cuisines and budget out of your sentence. The sentence also goes to our AI provider, Groq, so please leave out personal details.</p>
+
+        <div class="bb-pill-row" id="hero-budgets" role="group" aria-label="Budget for two">
+          <span class="bb-eyebrow">Budget for two</span>
+        </div>
+        <div class="bb-pill-row" id="vibes" role="group" aria-label="Popular searches"></div>
       </div>
 
-      <form id="search-form" class="bb-form" novalidate>
-        <div class="bb-field">
-          <label class="bb-label" for="area-input">Area</label>
-          <div class="bb-combo">
-            <input id="area-input" class="bb-input" type="text" role="combobox" autocomplete="off"
-                   aria-autocomplete="list" aria-expanded="false" aria-controls="area-list"
-                   placeholder="Type to search areas">
-            <span class="bb-combo-caret bb-icon-slot" data-icon="expand"></span>
-            <ul id="area-list" class="bb-listbox" role="listbox" hidden></ul>
-          </div>
+      <div class="bb-collage" aria-hidden="true">
+        <img class="bb-collage-a" src="/images/dosa.webp" alt="" width="1200" height="670">
+        <img class="bb-collage-b" src="/images/courtyard.webp" alt="" width="1200" height="670">
+        <img class="bb-collage-c" src="/images/pizza.webp" alt="" width="1200" height="670">
+      </div>
+    </div>
+  </section>
+
+  <main id="smart-picks" class="bb-main">
+    <div class="bb-section-head">
+      <div>
+        <p class="bb-eyebrow bb-accent"><span class="bb-icon-slot" data-icon="sparkle"></span>Real Zomato ratings · AI explanations</p>
+        <h2 class="bb-section-title">Smart Picks for you</h2>
+      </div>
+      <p class="bb-section-note">Fine-tune area, budget, cuisines and minimum rating in the search panel.</p>
+    </div>
+
+    <div class="bb-layout">
+      <section class="bb-panel" aria-labelledby="find-a-place">
+        <div class="bb-panel-head">
+          <h2 class="bb-panel-title" id="find-a-place" tabindex="-1">Find a place to eat</h2>
+          <button type="button" class="bb-link-button" id="reset">Reset</button>
         </div>
 
-        <fieldset class="bb-field">
-          <legend class="bb-label">Budget for two</legend>
-          <div id="budget-tiles" class="bb-tiles"></div>
-        </fieldset>
-
-        <div class="bb-field">
-          <label class="bb-label" for="cuisine-input">Cuisines</label>
-          <div class="bb-combo bb-chips-input">
-            <div id="cuisine-chips" class="bb-selected" aria-label="Selected cuisines"></div>
-            <input id="cuisine-input" class="bb-input bb-input-bare" type="text" role="combobox"
-                   autocomplete="off" aria-autocomplete="list" aria-expanded="false"
-                   aria-controls="cuisine-list" placeholder="Any cuisine">
-            <ul id="cuisine-list" class="bb-listbox" role="listbox" hidden></ul>
+        <form id="search-form" class="bb-form" novalidate>
+          <div class="bb-field">
+            <label class="bb-label" for="area-input">Area</label>
+            <div class="bb-combo bb-combo-area">
+              <span class="bb-combo-lead bb-icon-slot" data-icon="location"></span>
+              <input id="area-input" class="bb-input" type="text" role="combobox" autocomplete="off"
+                     aria-autocomplete="list" aria-expanded="false" aria-controls="area-list"
+                     placeholder="Search Bangalore areas…">
+              <span class="bb-combo-caret bb-icon-slot" data-icon="expand"></span>
+              <ul id="area-list" class="bb-listbox" role="listbox" hidden></ul>
+            </div>
           </div>
-        </div>
 
-        <div class="bb-field">
-          <div class="bb-label-row">
-            <label class="bb-label" for="rating">Minimum rating</label>
-            <span class="bb-rating-value"><span class="bb-icon-slot bb-accent" data-icon="star"></span><output id="rating-value" for="rating">3.5</output></span>
+          <fieldset class="bb-field">
+            <legend class="bb-label">Budget for two</legend>
+            <div id="budget-tiles" class="bb-tiles"></div>
+          </fieldset>
+
+          <div class="bb-field">
+            <label class="bb-label" for="cuisine-input">Cuisines</label>
+            <div class="bb-combo bb-chips-input">
+              <div id="cuisine-chips" class="bb-selected" aria-label="Selected cuisines"></div>
+              <input id="cuisine-input" class="bb-input bb-input-bare" type="text" role="combobox"
+                     autocomplete="off" aria-autocomplete="list" aria-expanded="false"
+                     aria-controls="cuisine-list" placeholder="Any cuisine">
+              <ul id="cuisine-list" class="bb-listbox" role="listbox" hidden></ul>
+            </div>
+            <div id="cuisine-suggest" class="bb-suggest" aria-label="Popular cuisines"></div>
           </div>
-          <input id="rating" class="bb-range" type="range" min="0" max="5" step="0.1" value="3.5">
-          <div class="bb-range-scale" aria-hidden="true"><span>0.0</span><span>2.5</span><span>5.0</span></div>
-        </div>
 
-        <label class="bb-check">
-          <input id="include-unrated" type="checkbox">
-          <span>Include restaurants with no rating yet</span>
-        </label>
-
-        <div class="bb-field">
-          <div class="bb-label-row">
-            <label class="bb-label" for="extra">Anything else?</label>
-            <span id="extra-count" class="bb-count">0 / 300</span>
+          <div class="bb-field">
+            <div class="bb-label-row">
+              <label class="bb-label" for="rating">Minimum rating</label>
+              <span class="bb-rating-value"><span class="bb-icon-slot bb-accent" data-icon="star"></span><output id="rating-value" for="rating">3.5</output></span>
+            </div>
+            <input id="rating" class="bb-range" type="range" min="0" max="5" step="0.1" value="3.5">
+            <div class="bb-range-scale" aria-hidden="true"><span>0.0</span><span>2.5</span><span>5.0</span></div>
           </div>
-          <textarea id="extra" class="bb-input bb-textarea" rows="3" maxlength="300"
-                    placeholder="e.g. family-friendly, quiet, good for groups"
-                    aria-describedby="privacy-note"></textarea>
-          <p id="privacy-note" class="bb-caption">Sent to our AI provider, Groq. Please don't include personal details.</p>
-        </div>
 
-        <button id="submit" type="submit" class="bb-primary">Get recommendations</button>
-      </form>
-    </section>
+          <label class="bb-check">
+            <input id="include-unrated" type="checkbox">
+            <span>Include restaurants with no rating yet</span>
+          </label>
 
-    <section id="results" class="bb-results" aria-live="polite"></section>
+          <div class="bb-field">
+            <div class="bb-label-row">
+              <label class="bb-label" for="extra">Anything else?</label>
+              <span id="extra-count" class="bb-count">0 / 300</span>
+            </div>
+            <textarea id="extra" class="bb-input bb-textarea" rows="3" maxlength="300"
+                      placeholder="e.g. family-friendly, quiet, good for groups"
+                      aria-describedby="privacy-note"></textarea>
+            <p id="privacy-note" class="bb-caption">Sent to our AI provider, Groq. Please don't include personal details.</p>
+          </div>
+
+          <button id="submit" type="submit" class="bb-primary">Get recommendations</button>
+        </form>
+      </section>
+
+      <section id="results" class="bb-results" aria-live="polite"></section>
+    </div>
   </main>
+
+  <footer class="bb-footer">
+    <p>Ratings and prices are a fixed snapshot of Zomato data for Bangalore. Photos are illustrative. Check with the restaurant before you go.</p>
+  </footer>
 
   <noscript><p class="bb-noscript">This page needs JavaScript to search for restaurants.</p></noscript>
 
